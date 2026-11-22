@@ -1,0 +1,278 @@
+round,order,song,window_start,window_end,bars,entry_type,entry_move,transition_seconds,stretch_outgoing_percent,stretch_incoming_percent,entry_ratio,exit_ratio,glide_bars,max_tempo_change_percent_per_beat,beat_lock_max_ms,beat_lock_median_ms,entry_point,main_start
+1,1,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:00,01:32,45.9,intro,,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,1.40,1.40
+1,2,Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B..mp3,00:00,01:04,36.1,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,100.0,0.32,0.32
+1,3,song7 Gori Nache.mp3,00:00,01:36,55.3,intro,echo_cut_drop,12.35,0.00,0.00,1.0000,1.0000,0.00,0.000,100.0,40.0,0.00,0.00
+1,4,Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music.mp3,00:01,01:21,46.9,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,110.0,40.0,0.60,0.60
+1,5,Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit.mp3,00:01,01:24,47.2,intro,echo_cut_drop,12.00,0.00,0.00,1.0000,0.9779,8.00,0.108,180.0,80.0,1.18,1.18
+1,6,"Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya.mp3",00:00,01:25,46.1,intro,echo_cut_drop,12.35,-2.21,2.31,1.0231,1.0000,8.00,0.113,165.7,139.3,0.04,0.04
+1,7,JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music.mp3,00:00,01:21,43.9,intro,filter_sweep_bass_kill_drop,12.92,0.00,-0.00,1.0000,1.0000,0.00,0.000,10.0,10.0,0.24,0.24
+1,8,song2 Sadi Gali.mp3,00:00,01:35,50.9,intro,echo_cut_drop,5.54,0.00,0.00,1.0000,1.0000,0.00,0.000,40.0,10.0,0.58,6.12
+1,9,"Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh.mp3",00:00,01:27,47.5,intro,echo_cut_drop,12.92,0.38,-0.38,1.0000,0.9733,8.00,0.131,40.0,20.0,0.26,0.26
+1,10,Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024.mp3,00:04,01:32,45.7,intro,echo_cut_drop,12.82,-2.67,2.83,1.0283,1.0000,8.00,0.139,64.7,7.8,3.58,3.58
+1,11,Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek.mp3,00:00,01:22,47.9,intro,echo_cut_drop,11.61,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,90.0,0.00,0.00
+1,12,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,01:37,45.4,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,90.0,7.36,7.36
+1,13,Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024.mp3,00:05,01:36,45.2,intro,echo_cut_drop,11.80,-0.82,0.83,1.0000,1.0000,0.00,0.000,90.0,50.0,5.20,5.20
+1,14,song3 Hero Honda.mp3,00:07,02:11,61.8,intro,echo_cut_drop,12.00,0.00,0.00,1.0000,1.0291,8.00,0.143,220.0,20.0,5.64,19.50
+1,15,song5 SOLID BODY.mp3,00:03,01:52,58.0,intro,echo_cut_drop,12.00,2.91,-2.75,0.9725,1.0000,8.00,0.135,21.9,7.0,2.62,2.62
+1,16,Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3,00:01,01:30,46.0,intro,long_crossfade,11.34,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,80.0,0.50,0.50
+1,17,Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song.mp3,00:14,01:42,45.8,intro,echo_cut_drop,11.71,0.81,-0.80,1.0000,0.9800,8.00,0.098,120.0,60.0,13.88,13.88
+1,18,White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies.mp3,00:02,01:24,41.2,intro,filter_sweep_bass_kill_drop,11.52,-2.00,2.08,1.0208,1.0000,8.00,0.102,19.6,0.8,1.64,1.64
+1,19,"Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy.mp3",00:04,01:44,48.0,intro,echo_cut_drop,4.15,0.00,0.00,1.0000,0.9582,8.00,0.205,200.0,40.0,2.14,8.10
+1,20,song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3,00:00,01:43,45.5,intro,echo_cut_drop,12.45,-4.18,4.56,1.0456,1.0000,8.00,0.224,154.0,132.7,0.06,0.06
+1,21,Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3,00:01,02:02,45.4,intro,long_crossfade,11.33,0.00,0.00,1.0000,1.0166,8.00,0.081,270.0,130.0,0.78,0.78
+1,22,Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3,00:01,01:58,45.3,intro,echo_cut_drop,13.33,1.66,-1.61,0.9839,1.0000,8.00,0.079,23.9,8.3,1.04,1.04
+1,23,song1 yoyo.mp3,00:00,01:50,46.0,intro,long_crossfade,12.91,0.00,0.00,1.0000,1.0250,8.00,0.122,290.0,110.0,0.06,0.06
+1,24,KAMAR DJ PE (Lyrical Video) Bali Sharma ｜ Manish Sonipat Aala ｜ Ishika Rajput ｜ Haryanvi Song 2026.mp3,00:01,01:13,31.3,intro,echo_cut_drop,12.00,2.50,-2.38,0.9762,1.0000,8.00,0.117,33.9,8.5,1.06,1.06
+1,25,song3 Kajra Re.mp3,00:23,02:28,49.9,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,80.0,0.10,34.42
+1,26,"Kajra Re ｜ Full Song ｜ Bunty Aur Babli ｜ Aishwarya, Abhishek, Amitabh Bachchan ｜ Shankar-Ehsaan-Loy.mp3",00:19,02:24,49.8,intro,long_crossfade,12.52,0.00,0.00,1.0000,1.0000,0.00,0.000,260.0,130.0,0.10,31.94
+1,27,"Lyrical ： AAPKA KYA HOGA (DHANNO) ｜ Housefull ｜ Akshay Kumar ｜ Mika Singh, Sunidhi Chauhan.mp3",00:03,01:38,43.6,intro,echo_cut_drop,12.52,0.00,0.00,1.0000,1.0000,0.00,0.000,250.0,150.0,2.52,2.52
+1,28,song5 tamma.mp3,00:02,01:33,46.8,intro,echo_cut_drop,7.81,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,100.0,1.62,9.60
+1,29,HIGH HEELS OFFICIAL VIDEO - JAZ DHAMI FT YO YO HONEY SINGH.mp3,00:02,01:31,48.1,intro,echo_cut_drop,3.70,0.00,0.00,1.0000,1.0000,0.00,0.000,80.0,40.0,1.50,5.22
+1,30,ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song.mp3,00:05,01:30,46.0,intro,echo_cut_drop,11.10,0.12,-0.12,1.0000,1.0192,8.00,0.094,20.0,0.0,4.94,4.94
+1,31,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:25,46.9,intro,echo_cut_drop,11.08,1.92,-1.85,0.9815,1.0000,8.00,0.091,28.7,11.2,1.16,1.16
+1,32,song4 Abhi Toh Party.mp3,00:00,01:05,36.8,intro,echo_cut_drop,12.45,0.16,-0.16,1.0000,1.0000,0.00,0.000,74.0,34.0,0.14,0.14
+1,33,Nagin Dance - 8K⧸4K Music Video ｜ Anmol Malik ｜ Maryam Zakaria & Scarlett Wilson ｜ Bajatey Raho.mp3,00:00,01:02,34.8,intro,echo_cut_drop,12.40,0.22,-0.22,1.0000,1.0217,8.00,0.106,80.0,20.0,0.24,0.24
+1,34,Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3,00:00,01:18,46.1,intro,filter_sweep_bass_kill_drop,12.35,2.17,-2.08,0.9792,1.0000,8.00,0.102,17.7,7.2,0.18,0.18
+1,35,"Dilliwali Girlfriend Full Song Yeh Jawaani Hai Deewani ｜ Ranbir Kapoor, Deepika Padukone ｜ Pritam.mp3",00:00,01:17,46.2,intro,echo_cut_drop,11.84,0.64,-0.63,1.0000,1.0000,0.00,0.000,70.0,30.0,0.10,0.10
+1,36,"Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka.mp3",00:00,01:12,43.7,intro,echo_cut_drop,11.69,0.46,-0.46,1.0000,1.0000,0.00,0.000,107.2,47.2,0.14,0.14
+1,37,song2 Fortuner.mp3,00:05,01:30,48.7,intro,echo_cut_drop,6.95,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,4.60,12.00
+1,38,Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum.mp3,00:01,00:59,35.4,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,0.54,0.54
+1,39,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:23,01:35,41.1,intro,echo_cut_drop,11.54,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,0.28,34.14
+1,40,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:34,46.0,intro,long_crossfade,12.26,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,120.0,0.04,0.04
+1,41,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:34,45.8,intro,echo_cut_drop,12.20,0.00,0.00,1.0000,0.9714,8.00,0.140,160.0,40.0,0.14,0.14
+1,42,Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3,00:04,01:43,45.5,intro,echo_cut_drop,12.34,-2.86,3.03,1.0303,1.0000,8.00,0.148,35.7,9.8,4.12,4.12
+1,43,song6 UDI UDI.mp3,00:00,01:26,45.2,intro,long_crossfade,13.09,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,120.0,0.04,0.04
+1,44,"Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3",00:03,01:42,44.5,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,80.0,3.24,3.24
+1,45,Dilruba O Ruba.mp3,00:00,01:44,39.9,intro,echo_cut_drop,11.11,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,130.0,0.28,0.28
+1,46,"Queen： London Thumakda Full Video Song ｜ Kangana Ranaut, Raj Kumar Rao.mp3",00:01,01:15,46.4,intro,long_crossfade,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,0.10,1.26
+1,47,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:02,01:28,52.4,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,0.9831,8.00,0.083,190.0,50.0,0.28,11.46
+1,48,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:23,47.0,intro,echo_cut_drop,11.59,-1.69,1.74,1.0174,1.0000,8.00,0.086,28.6,11.6,2.46,2.46
+1,49,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:20,01:37,49.1,intro,echo_cut_drop,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,50.0,19.76,32.06
+1,50,"Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul.mp3",00:01,01:12,46.7,intro,long_crossfade,1.51,0.00,0.00,1.0000,1.0000,0.00,0.000,20.0,10.0,1.30,2.84
+1,51,DHOL JAGEERO DA (OLD CUT) - PANJABI MC FT. MASTER SALEEM (2003).mp3,00:05,01:23,52.6,intro,echo_cut_drop,7.41,0.00,0.00,1.0000,0.9478,8.00,0.256,80.0,20.0,5.08,12.90
+1,52,गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori.mp3,00:01,01:18,46.8,intro,echo_cut_drop,11.85,-5.22,5.83,1.0583,0.9687,8.00,0.286,41.0,10.1,0.78,0.78
+1,53,Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal.mp3,00:04,01:27,47.1,intro,echo_cut_drop,11.58,-3.13,3.34,1.0334,1.0000,8.00,0.164,63.2,14.4,3.70,3.70
+1,54,"The Disco Song Full Song - SOTY｜Alia Bhatt,Sidharth Malhotra,Varun Dhawan｜Sunidhi Chauhan.mp3",00:06,01:27,43.9,intro,echo_cut_drop,12.35,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,130.0,5.60,5.60
+1,55,Just Chill Full HD Video Song ｜ Maine Pyaar Kyun Kiya ｜ Salmaan Khan ｜ Katreena Kaif.mp3,00:02,01:24,44.9,intro,echo_cut_drop,5.50,0.00,0.00,1.0000,1.0000,0.00,0.000,60.0,40.0,0.06,7.30
+1,56,Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid.mp3,00:00,01:24,43.3,intro,echo_cut_drop,3.85,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,40.0,0.22,4.28
+1,57,song1 52 GAJ.mp3,00:01,01:59,54.3,intro,long_crossfade,2.18,0.00,0.00,1.0000,1.0226,8.00,0.111,170.0,60.0,0.04,2.88
+1,58,तागड़ी # Tagdi # Ajay Hooda # New DJ Song 2018 # Gagan & Anu Kadyan # Mor Music.mp3,00:05,01:40,45.6,intro,echo_cut_drop,13.09,2.26,-2.16,0.9784,1.0000,8.00,0.106,34.0,8.4,4.96,4.96
+1,59,"DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3",00:20,02:16,50.7,intro,echo_cut_drop,12.52,0.00,0.00,1.0000,0.9472,8.00,0.259,240.0,80.0,0.10,32.38
+1,60,Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3,00:03,02:00,45.7,intro,echo_cut_drop,11.42,-5.28,5.90,1.0590,0.9787,8.00,0.289,32.3,7.8,3.30,3.30
+1,61,Daru Badnaam ｜ Kamal Kahlon & Param Singh ｜ Official Video ｜ Pratik Studio ｜ Latest Punjabi Songs.mp3,00:32,02:31,44.7,intro,echo_cut_drop,12.77,-2.13,2.22,1.0222,1.0000,8.00,0.109,20.4,7.9,32.18,32.18
+1,62,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:27,02:38,45.9,intro,echo_cut_drop,13.33,0.00,0.00,1.0000,1.0000,0.00,0.000,330.0,50.0,0.28,40.36
+1,63,"Vishal & Shekhar, Shahid Mallya, Nisha Mascarenhas, Marianne D'cruz Aiman - Kukkad.mp3",00:03,01:23,48.8,intro,long_crossfade,1.65,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,140.0,1.02,4.30
+1,64,"Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul.mp3",00:11,01:38,48.0,intro,echo_cut_drop,11.52,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,60.0,1.04,22.28
+1,65,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:35,46.2,intro,echo_cut_drop,2.00,0.00,0.00,1.0000,1.0208,8.00,0.102,210.0,70.0,1.52,5.00
+1,66,song4 Tu Cheez Lajwaab.mp3,00:07,01:28,42.3,intro,echo_cut_drop,12.00,2.08,-2.00,0.9800,1.0000,8.00,0.098,20.4,0.0,6.98,6.98
+1,67,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:33,49.7,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,70.0,4.34,9.72
+1,68,Imran Khan - Amplifier (Official Music Video).mp3,00:03,02:10,43.5,intro,long_crossfade,12.44,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,100.0,3.06,3.06
+1,69,Haldi Lagegi Kangna Bandhega.mp3,00:01,01:23,42.4,intro,echo_cut_drop,11.71,0.00,0.00,1.0000,1.0000,0.00,0.000,340.0,160.0,0.56,0.56
+1,70,"Full Song： Garmi ｜ Street Dancer 3D ｜ Varun D, Nora F, Badshah, Neha K ｜ Remo D.mp3",00:00,01:42,46.1,intro,echo_cut_drop,4.42,0.00,0.00,1.0000,1.0000,0.00,0.000,260.0,160.0,0.04,4.70
+2,71,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:35,46.7,intro,echo_cut_drop,11.06,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,140.0,1.40,1.40
+2,72,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,01:36,45.2,intro,echo_cut_drop,12.00,0.83,-0.82,1.0000,1.0000,0.00,0.000,180.0,60.0,7.36,7.36
+2,73,Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song.mp3,00:14,01:44,46.9,intro,echo_cut_drop,11.80,1.23,-1.20,1.0000,1.0200,8.00,0.098,240.0,100.0,13.88,13.88
+2,74,"Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya.mp3",00:00,01:27,47.1,intro,echo_cut_drop,11.52,2.00,-1.92,0.9808,1.0000,8.00,0.094,149.8,125.5,0.04,0.04
+2,75,song6 UDI UDI.mp3,00:00,01:41,52.8,intro,long_crossfade,12.92,0.00,0.00,1.0000,1.0159,8.00,0.078,200.0,110.0,0.04,0.04
+2,76,JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music.mp3,00:00,01:27,47.2,intro,echo_cut_drop,11.43,1.59,-1.54,0.9846,1.0000,8.00,0.076,20.4,5.7,0.24,0.24
+2,77,Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3,00:01,01:29,45.2,intro,long_crossfade,12.92,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,90.0,0.50,0.50
+2,78,Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024.mp3,00:05,01:31,42.9,intro,long_crossfade,11.71,0.00,0.00,1.0000,1.0000,0.00,0.000,150.0,70.0,5.20,5.20
+2,79,song2 Fortuner.mp3,00:05,01:37,52.9,intro,echo_cut_drop,6.95,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,4.60,12.00
+2,80,ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song.mp3,00:05,01:31,46.5,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,70.0,4.94,4.94
+2,81,song5 SOLID BODY.mp3,00:03,01:46,54.9,intro,echo_cut_drop,11.08,-1.16,1.19,1.0000,1.0000,0.00,0.000,140.0,60.0,2.62,2.62
+2,82,Just Chill Full HD Video Song ｜ Maine Pyaar Kyun Kiya ｜ Salmaan Khan ｜ Katreena Kaif.mp3,00:02,01:26,46.1,intro,echo_cut_drop,5.50,0.00,0.00,1.0000,1.0000,0.00,0.000,120.0,40.0,0.06,7.30
+2,83,song2 Sadi Gali.mp3,00:00,01:31,49.2,intro,echo_cut_drop,5.54,0.00,0.00,1.0000,1.0000,0.00,0.000,40.0,0.0,0.58,6.12
+2,84,Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music.mp3,00:01,01:22,47.6,intro,long_crossfade,12.92,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,0.60,0.60
+2,85,Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3,00:00,01:19,46.9,intro,echo_cut_drop,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,90.0,50.0,0.18,0.18
+2,86,song7 Gori Nache.mp3,00:29,02:19,62.8,hook,echo_cut_drop,11.84,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,0.00,41.26
+2,87,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:22,01:33,40.4,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,40.0,0.28,34.14
+2,88,Nagin Dance - 8K⧸4K Music Video ｜ Anmol Malik ｜ Maryam Zakaria & Scarlett Wilson ｜ Bajatey Raho.mp3,00:00,01:02,34.8,intro,echo_cut_drop,12.26,0.00,0.00,1.0000,0.9815,8.00,0.091,60.0,20.0,0.24,0.24
+2,89,"Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh.mp3",00:00,01:25,46.4,intro,echo_cut_drop,12.35,-1.85,1.92,1.0192,0.9504,8.00,0.244,65.2,35.0,0.26,0.26
+2,90,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:24,41.2,intro,echo_cut_drop,12.82,-4.96,5.51,1.0551,1.0000,8.00,0.270,77.4,10.0,0.04,0.04
+2,91,"Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy.mp3",00:04,01:44,48.3,intro,echo_cut_drop,4.15,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,40.0,2.14,8.10
+2,92,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:34,45.8,intro,echo_cut_drop,12.45,0.45,-0.45,1.0000,0.9714,8.00,0.140,117.6,37.6,0.14,0.14
+2,93,"Lyrical ： AAPKA KYA HOGA (DHANNO) ｜ Housefull ｜ Akshay Kumar ｜ Mika Singh, Sunidhi Chauhan.mp3",00:03,01:44,46.6,intro,echo_cut_drop,12.34,-2.86,3.03,1.0303,1.0000,8.00,0.148,27.8,7.4,2.52,2.52
+2,94,Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3,00:04,01:43,45.5,intro,echo_cut_drop,13.09,0.00,0.00,1.0000,0.9545,8.00,0.223,40.0,20.0,4.12,4.12
+2,95,song1 yoyo.mp3,00:00,01:47,44.5,intro,echo_cut_drop,13.09,-4.55,5.00,1.0500,1.0000,8.00,0.245,28.6,7.6,0.06,0.06
+2,96,Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3,00:01,01:54,42.6,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,140.0,0.78,0.78
+2,97,DHOL JAGEERO DA (OLD CUT) - PANJABI MC FT. MASTER SALEEM (2003).mp3,00:06,01:23,52.0,intro,echo_cut_drop,7.41,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,100.0,5.08,12.90
+2,98,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:20,01:47,55.6,intro,echo_cut_drop,11.85,0.00,0.00,1.0000,1.0000,0.00,0.000,120.0,20.0,19.76,32.06
+2,99,song3 Hero Honda.mp3,00:07,02:06,59.7,intro,long_crossfade,12.48,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,70.0,5.64,19.50
+2,100,Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal.mp3,00:04,01:25,46.2,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,100.0,3.70,3.70
+2,101,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:24,46.4,intro,echo_cut_drop,12.35,0.00,0.00,1.0000,1.0000,0.00,0.000,80.0,40.0,1.16,1.16
+2,102,तागड़ी # Tagdi # Ajay Hooda # New DJ Song 2018 # Gagan & Anu Kadyan # Mor Music.mp3,00:05,01:32,41.6,intro,echo_cut_drop,12.45,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,110.0,4.96,4.96
+2,103,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:31,44.2,intro,echo_cut_drop,2.00,0.00,0.00,1.0000,1.0000,0.00,0.000,60.0,20.0,1.52,5.00
+2,104,song5 tamma.mp3,00:02,01:40,50.6,intro,echo_cut_drop,7.81,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,70.0,1.62,9.60
+2,105,"DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3",00:21,02:14,49.5,intro,long_crossfade,11.71,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,120.0,0.10,32.38
+2,106,song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3,00:00,01:40,44.1,intro,echo_cut_drop,11.42,0.41,-0.41,1.0000,1.0000,0.00,0.000,50.0,10.0,0.06,0.06
+2,107,Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3,00:01,01:56,44.5,intro,echo_cut_drop,11.33,0.00,0.00,1.0000,1.0000,0.00,0.000,260.0,160.0,1.04,1.04
+2,108,"Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka.mp3",00:00,01:18,47.1,intro,long_crossfade,12.91,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,110.0,0.14,0.14
+2,109,Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum.mp3,00:01,00:59,35.4,intro,echo_cut_drop,11.58,0.18,-0.17,1.0000,1.0000,0.00,0.000,40.0,20.0,0.54,0.54
+2,110,"Dilliwali Girlfriend Full Song Yeh Jawaani Hai Deewani ｜ Ranbir Kapoor, Deepika Padukone ｜ Pritam.mp3",00:00,01:08,40.4,intro,echo_cut_drop,11.54,-0.63,0.64,1.0000,1.0000,0.00,0.000,80.0,40.0,0.10,0.10
+2,111,"Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul.mp3",00:01,01:08,44.4,intro,echo_cut_drop,1.51,0.00,0.00,1.0000,1.0000,0.00,0.000,60.0,0.0,1.30,2.84
+2,112,HIGH HEELS OFFICIAL VIDEO - JAZ DHAMI FT YO YO HONEY SINGH.mp3,00:02,01:31,48.2,intro,echo_cut_drop,3.70,0.00,0.00,1.0000,1.0222,8.00,0.109,160.0,80.0,1.50,5.22
+2,113,song4 Abhi Toh Party.mp3,00:00,01:05,36.8,intro,echo_cut_drop,11.10,2.22,-2.12,0.9788,1.0169,8.00,0.104,37.2,5.5,0.14,0.14
+2,114,Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek.mp3,00:00,01:19,46.0,intro,echo_cut_drop,12.40,1.69,-1.64,0.9836,1.0000,8.00,0.080,25.7,7.8,0.00,0.00
+2,115,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:02,01:28,52.4,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,0.9695,8.00,0.150,200.0,100.0,0.28,11.46
+2,116,Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B..mp3,00:01,01:05,36.6,intro,echo_cut_drop,11.59,-3.05,3.25,1.0325,1.0000,8.00,0.160,26.4,10.0,0.32,0.32
+2,117,गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori.mp3,00:01,01:18,46.5,intro,echo_cut_drop,12.35,0.00,0.00,1.0000,0.9825,8.00,0.086,200.0,110.0,0.78,0.78
+2,118,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:03,01:23,47.0,intro,echo_cut_drop,11.58,-1.75,1.81,1.0181,1.0000,8.00,0.089,40.0,9.8,2.46,2.46
+2,119,Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit.mp3,00:01,01:13,40.9,intro,echo_cut_drop,12.00,-1.43,1.47,1.0000,1.0586,8.00,0.287,210.0,130.0,1.18,1.18
+2,120,"Queen： London Thumakda Full Video Song ｜ Kangana Ranaut, Raj Kumar Rao.mp3",00:01,01:18,48.5,intro,lowcut_layer_bass_swap,0.00,5.86,-5.24,0.9476,1.0000,8.00,0.257,0.0,0.0,0.10,1.26
+2,121,Dilruba O Ruba.mp3,00:00,01:56,44.3,intro,echo_cut_drop,12.64,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,0.28,0.28
+2,122,song3 Kajra Re.mp3,00:21,02:26,49.8,intro,echo_cut_drop,13.06,0.00,0.00,1.0000,1.0478,8.00,0.234,320.0,240.0,0.10,34.42
+2,123,KAMAR DJ PE (Lyrical Video) Bali Sharma ｜ Manish Sonipat Aala ｜ Ishika Rajput ｜ Haryanvi Song 2026.mp3,00:01,01:12,30.8,intro,echo_cut_drop,12.52,4.78,-4.36,0.9564,1.0000,8.00,0.214,24.2,8.5,1.06,1.06
+2,124,"Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3",00:03,01:36,41.7,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,80.0,3.24,3.24
+2,125,song1 52 GAJ.mp3,00:01,02:01,55.0,intro,echo_cut_drop,2.18,0.00,0.00,1.0000,1.0000,0.00,0.000,100.0,70.0,0.04,2.88
+2,126,Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024.mp3,00:04,01:34,46.9,intro,long_crossfade,13.09,0.00,0.00,1.0000,0.9839,8.00,0.079,220.0,140.0,3.58,3.58
+2,127,White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies.mp3,00:02,01:34,46.0,intro,echo_cut_drop,11.61,-1.61,1.66,1.0166,1.0000,8.00,0.082,34.7,11.4,1.64,1.64
+2,128,Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3,00:03,01:58,44.8,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,120.0,3.30,3.30
+2,129,Imran Khan - Amplifier (Official Music Video).mp3,00:03,02:12,44.0,intro,echo_cut_drop,12.77,0.00,0.00,1.0000,1.0489,8.00,0.240,300.0,160.0,3.06,3.06
+2,130,Daru Badnaam ｜ Kamal Kahlon & Param Singh ｜ Official Video ｜ Pratik Studio ｜ Latest Punjabi Songs.mp3,00:32,02:33,45.5,intro,echo_cut_drop,11.71,4.89,-4.46,0.9554,1.0000,8.00,0.219,25.6,10.3,32.18,32.18
+2,131,"Kajra Re ｜ Full Song ｜ Bunty Aur Babli ｜ Aishwarya, Abhishek, Amitabh Bachchan ｜ Shankar-Ehsaan-Loy.mp3",00:19,02:18,47.8,intro,echo_cut_drop,13.33,0.00,0.00,1.0000,1.0000,0.00,0.000,320.0,200.0,0.10,31.94
+2,132,Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid.mp3,00:00,01:23,42.7,intro,echo_cut_drop,3.85,0.00,0.00,1.0000,1.0000,0.00,0.000,80.0,60.0,0.22,4.28
+2,133,"Vishal & Shekhar, Shahid Mallya, Nisha Mascarenhas, Marianne D'cruz Aiman - Kukkad.mp3",00:03,01:17,45.1,intro,long_crossfade,1.65,0.00,0.00,1.0000,1.0000,0.00,0.000,80.0,60.0,1.02,4.30
+2,134,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:32,49.3,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,120.0,4.34,9.72
+2,135,song4 Tu Cheez Lajwaab.mp3,00:07,01:37,46.9,intro,echo_cut_drop,12.44,0.00,0.00,1.0000,1.0208,8.00,0.102,220.0,120.0,6.98,6.98
+2,136,"The Disco Song Full Song - SOTY｜Alia Bhatt,Sidharth Malhotra,Varun Dhawan｜Sunidhi Chauhan.mp3",00:05,01:34,47.8,intro,echo_cut_drop,11.52,2.08,-2.00,0.9800,1.0000,8.00,0.098,42.7,7.3,5.60,5.60
+2,137,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:27,02:45,48.0,intro,long_crossfade,12.90,0.00,0.00,1.0000,1.0000,0.00,0.000,230.0,100.0,0.28,40.36
+2,138,Haldi Lagegi Kangna Bandhega.mp3,00:01,01:31,46.9,intro,long_crossfade,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,350.0,210.0,0.56,0.56
+2,139,"Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul.mp3",00:11,01:39,48.5,intro,echo_cut_drop,11.61,0.00,0.00,1.0000,1.0000,0.00,0.000,310.0,120.0,1.04,22.28
+3,140,Just Chill Full HD Video Song ｜ Maine Pyaar Kyun Kiya ｜ Salmaan Khan ｜ Katreena Kaif.mp3,00:02,01:32,49.3,intro,echo_cut_drop,5.50,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,140.0,0.06,7.30
+3,141,song5 SOLID BODY.mp3,00:03,01:50,57.1,intro,long_crossfade,12.82,0.00,0.00,1.0000,0.9803,8.00,0.096,220.0,90.0,2.62,2.62
+3,142,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,01:39,46.7,intro,lowcut_layer_bass_swap,11.34,-1.97,2.05,1.0205,1.0328,8.00,0.161,18.5,7.5,7.36,7.36
+3,143,"Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya.mp3",00:00,01:27,47.1,intro,echo_cut_drop,11.80,3.28,-3.08,0.9692,1.0000,8.00,0.151,140.0,130.0,0.04,0.04
+3,144,Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit.mp3,00:01,01:24,47.1,intro,long_crossfade,12.92,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,110.0,1.18,1.18
+3,145,song7 Gori Nache.mp3,00:00,01:42,58.8,intro,echo_cut_drop,12.35,0.74,-0.73,1.0000,1.0000,0.00,0.000,120.0,40.0,0.00,0.00
+3,146,Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek.mp3,00:00,01:19,46.2,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,80.0,40.0,0.00,0.00
+3,147,song4 Abhi Toh Party.mp3,00:00,01:05,36.8,intro,echo_cut_drop,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,110.0,0.14,0.14
+3,148,Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3,00:01,01:29,45.2,intro,long_crossfade,12.40,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,120.0,0.50,0.50
+3,149,song3 Hero Honda.mp3,00:08,02:11,61.6,intro,echo_cut_drop,11.71,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,100.0,5.64,19.50
+3,150,Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024.mp3,00:05,01:35,45.0,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,20.0,20.0,5.20,5.20
+3,151,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:33,45.7,intro,lowcut_layer_bass_swap,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,20.0,0.0,1.40,1.40
+3,152,Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B..mp3,00:00,00:51,28.7,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,120.0,0.32,0.32
+3,153,song2 Sadi Gali.mp3,00:00,01:31,49.2,intro,echo_cut_drop,5.54,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,60.0,0.58,6.12
+3,154,ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song.mp3,00:05,01:29,45.4,intro,echo_cut_drop,12.92,-0.00,0.00,1.0000,1.0000,0.00,0.000,20.0,0.0,4.94,4.94
+3,155,"Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh.mp3",00:00,01:28,48.0,intro,echo_cut_drop,11.08,0.38,-0.38,1.0000,0.9733,8.00,0.131,40.0,20.0,0.26,0.26
+3,156,Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024.mp3,00:03,01:34,46.9,intro,echo_cut_drop,12.82,-2.67,2.83,1.0283,0.9758,8.00,0.139,74.0,9.7,3.58,3.58
+3,157,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:34,46.4,intro,echo_cut_drop,11.61,-2.42,2.54,1.0254,1.0000,8.00,0.125,33.4,12.2,0.04,0.04
+3,158,song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3,00:00,01:41,44.7,intro,echo_cut_drop,12.20,0.00,0.00,1.0000,0.9719,8.00,0.138,240.0,100.0,0.06,0.06
+3,159,song1 yoyo.mp3,00:00,01:48,45.2,intro,echo_cut_drop,11.33,-2.81,2.98,1.0298,1.0500,8.00,0.245,24.6,10.6,0.06,0.06
+3,160,"Lyrical ： AAPKA KYA HOGA (DHANNO) ｜ Housefull ｜ Akshay Kumar ｜ Mika Singh, Sunidhi Chauhan.mp3",00:02,01:32,40.9,intro,echo_cut_drop,12.00,5.00,-4.55,0.9545,1.0000,8.00,0.223,32.4,11.4,2.52,2.52
+3,161,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:38,47.3,intro,echo_cut_drop,2.00,0.00,0.00,1.0000,1.0208,8.00,0.102,90.0,50.0,1.52,5.00
+3,162,Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song.mp3,00:14,01:43,46.3,intro,echo_cut_drop,12.00,2.08,-2.00,0.9800,0.9667,8.00,0.164,40.8,20.4,13.88,13.88
+3,163,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:36,46.7,intro,echo_cut_drop,11.52,-3.33,3.57,1.0357,1.0000,8.00,0.175,24.0,11.1,0.14,0.14
+3,164,"DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3",00:20,02:14,50.1,intro,echo_cut_drop,12.34,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,80.0,0.10,32.38
+3,165,Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3,00:01,01:55,44.3,intro,long_crossfade,11.42,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,110.0,1.04,1.04
+3,166,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:27,02:40,46.3,intro,echo_cut_drop,12.91,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,100.0,0.28,40.36
+3,167,song2 Fortuner.mp3,00:05,01:38,53.6,intro,long_crossfade,6.95,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,120.0,4.60,12.00
+3,168,"Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka.mp3",00:00,01:16,46.1,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,0.14,0.14
+3,169,"Dilliwali Girlfriend Full Song Yeh Jawaani Hai Deewani ｜ Ranbir Kapoor, Deepika Padukone ｜ Pritam.mp3",00:00,01:17,46.0,intro,echo_cut_drop,11.58,-0.46,0.46,1.0000,1.0000,0.00,0.000,68.2,11.8,0.10,0.10
+3,170,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:23,47.0,intro,echo_cut_drop,11.69,-1.30,1.33,1.0000,0.9643,8.00,0.175,200.0,80.0,2.46,2.46
+3,171,JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music.mp3,00:00,01:26,46.4,intro,echo_cut_drop,12.00,-3.57,3.84,1.0384,1.0384,8.00,0.188,29.8,9.0,0.24,0.24
+3,172,Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music.mp3,00:00,01:18,45.3,intro,echo_cut_drop,12.92,3.84,-3.57,0.9643,1.0000,8.00,0.175,42.9,7.8,0.60,0.60
+3,173,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:02,01:29,52.9,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,0.9694,8.00,0.150,200.0,80.0,0.28,11.46
+3,174,Nagin Dance - 8K⧸4K Music Video ｜ Anmol Malik ｜ Maryam Zakaria & Scarlett Wilson ｜ Bajatey Raho.mp3,00:00,01:02,34.8,intro,echo_cut_drop,11.59,-3.06,3.25,1.0325,1.0217,8.00,0.160,47.9,7.1,0.24,0.24
+3,175,Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3,00:00,01:19,46.7,intro,filter_sweep_bass_kill_drop,12.35,2.17,-2.08,0.9792,1.0000,8.00,0.102,17.7,7.2,0.18,0.18
+3,176,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:20,01:38,50.1,intro,echo_cut_drop,11.84,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,40.0,19.76,32.06
+3,177,HIGH HEELS OFFICIAL VIDEO - JAZ DHAMI FT YO YO HONEY SINGH.mp3,00:02,01:28,46.6,intro,long_crossfade,3.70,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,80.0,1.50,5.22
+3,178,song5 tamma.mp3,00:02,01:41,50.7,intro,echo_cut_drop,7.81,0.00,0.00,1.0000,1.0000,0.00,0.000,100.0,30.0,1.62,9.60
+3,179,White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies.mp3,00:02,01:25,41.7,intro,echo_cut_drop,11.71,-1.22,1.25,1.0000,1.0000,0.00,0.000,140.0,60.0,1.64,1.64
+3,180,"Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy.mp3",00:04,01:34,43.6,intro,echo_cut_drop,4.15,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,40.0,2.14,8.10
+3,181,song1 52 GAJ.mp3,00:01,02:01,55.0,intro,echo_cut_drop,2.18,0.00,0.00,1.0000,1.0000,0.00,0.000,100.0,90.0,0.04,2.88
+3,182,Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3,00:01,02:01,45.2,intro,long_crossfade,13.09,0.00,0.00,1.0000,1.0222,8.00,0.109,260.0,120.0,0.78,0.78
+3,183,Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3,00:03,01:56,44.3,intro,echo_cut_drop,13.33,2.22,-2.13,0.9787,1.0000,8.00,0.104,33.2,9.1,3.30,3.30
+3,184,song3 Kajra Re.mp3,00:22,02:26,49.8,intro,echo_cut_drop,12.77,0.00,0.00,1.0000,1.0000,0.00,0.000,310.0,70.0,0.10,34.42
+3,185,"Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3",00:03,01:42,44.2,intro,long_crossfade,12.52,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,130.0,3.24,3.24
+3,186,"Kajra Re ｜ Full Song ｜ Bunty Aur Babli ｜ Aishwarya, Abhishek, Amitabh Bachchan ｜ Shankar-Ehsaan-Loy.mp3",00:21,02:22,48.6,intro,long_crossfade,11.11,0.00,0.00,1.0000,0.9795,8.00,0.100,230.0,110.0,0.10,31.94
+3,187,Dilruba O Ruba.mp3,00:00,01:47,40.9,intro,echo_cut_drop,12.52,-2.05,2.14,1.0214,1.0000,8.00,0.105,25.9,12.4,0.28,0.28
+3,188,"Queen： London Thumakda Full Video Song ｜ Kangana Ranaut, Raj Kumar Rao.mp3",00:01,01:18,48.8,intro,echo_cut_drop,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,0.10,1.26
+3,189,song6 UDI UDI.mp3,00:00,01:39,52.2,intro,long_crossfade,12.64,0.00,0.00,1.0000,1.0397,8.00,0.194,200.0,110.0,0.04,0.04
+3,190,Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal.mp3,00:04,01:26,46.7,intro,echo_cut_drop,11.43,3.97,-3.67,0.9633,1.0000,8.00,0.180,56.4,15.7,3.70,3.70
+3,191,Imran Khan - Amplifier (Official Music Video).mp3,00:03,02:02,40.7,intro,echo_cut_drop,12.35,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,140.0,3.06,3.06
+3,192,"Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul.mp3",00:01,01:11,45.9,intro,echo_cut_drop,1.51,0.00,0.00,1.0000,1.0000,0.00,0.000,170.0,170.0,1.30,2.84
+3,193,DHOL JAGEERO DA (OLD CUT) - PANJABI MC FT. MASTER SALEEM (2003).mp3,00:05,01:25,53.9,intro,echo_cut_drop,7.41,0.00,0.00,1.0000,1.0000,0.00,0.000,80.0,20.0,5.08,12.90
+3,194,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:22,01:34,40.9,intro,long_crossfade,11.85,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,100.0,0.28,34.14
+3,195,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:17,42.9,intro,echo_cut_drop,12.26,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,60.0,1.16,1.16
+3,196,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:35,50.8,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,40.0,20.0,4.34,9.72
+3,197,Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum.mp3,00:01,00:59,35.4,intro,echo_cut_drop,12.44,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,100.0,0.54,0.54
+3,198,गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori.mp3,00:01,01:18,46.6,intro,echo_cut_drop,11.54,-0.17,0.17,1.0000,1.0000,0.00,0.000,20.0,0.0,0.78,0.78
+3,199,KAMAR DJ PE (Lyrical Video) Bali Sharma ｜ Manish Sonipat Aala ｜ Ishika Rajput ｜ Haryanvi Song 2026.mp3,00:01,01:15,32.3,intro,long_crossfade,11.58,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,110.0,1.06,1.06
+3,200,तागड़ी # Tagdi # Ajay Hooda # New DJ Song 2018 # Gagan & Anu Kadyan # Mor Music.mp3,00:05,01:42,46.6,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,260.0,130.0,4.96,4.96
+3,201,"The Disco Song Full Song - SOTY｜Alia Bhatt,Sidharth Malhotra,Varun Dhawan｜Sunidhi Chauhan.mp3",00:06,01:32,47.1,intro,long_crossfade,12.52,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,100.0,5.60,5.60
+3,202,song4 Tu Cheez Lajwaab.mp3,00:07,01:27,41.9,intro,echo_cut_drop,12.90,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,70.0,6.98,6.98
+3,203,Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid.mp3,00:00,01:31,47.1,intro,echo_cut_drop,3.85,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,0.0,0.22,4.28
+3,204,Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3,00:04,01:34,41.1,intro,long_crossfade,11.55,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,100.0,4.12,4.12
+3,205,"Full Song： Garmi ｜ Street Dancer 3D ｜ Varun D, Nora F, Badshah, Neha K ｜ Remo D.mp3",00:00,01:42,46.1,intro,echo_cut_drop,4.42,0.00,0.00,1.0000,1.0000,0.00,0.000,120.0,90.0,0.04,4.70
+3,206,Daru Badnaam ｜ Kamal Kahlon & Param Singh ｜ Official Video ｜ Pratik Studio ｜ Latest Punjabi Songs.mp3,00:32,02:33,45.4,intro,long_crossfade,11.06,0.00,0.00,1.0000,1.0000,0.00,0.000,260.0,140.0,32.18,32.18
+3,207,Haldi Lagegi Kangna Bandhega.mp3,00:01,01:19,40.6,intro,echo_cut_drop,13.33,0.00,0.00,1.0000,1.0000,0.00,0.000,300.0,200.0,0.56,0.56
+3,208,"Vishal & Shekhar, Shahid Mallya, Nisha Mascarenhas, Marianne D'cruz Aiman - Kukkad.mp3",00:02,01:22,48.3,intro,long_crossfade,1.65,0.00,0.00,1.0000,1.0000,0.00,0.000,20.0,10.0,1.02,4.30
+4,209,song4 Abhi Toh Party.mp3,00:00,01:05,36.8,intro,long_crossfade,11.52,0.00,0.00,1.0000,0.9799,8.00,0.098,200.0,120.0,0.14,0.14
+4,210,ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song.mp3,00:05,01:27,44.6,intro,echo_cut_drop,12.40,-2.01,2.09,1.0209,1.0000,8.00,0.102,21.9,7.4,4.94,4.94
+4,211,song2 Fortuner.mp3,00:05,01:31,49.4,intro,long_crossfade,6.95,0.00,0.00,1.0000,1.0000,0.00,0.000,170.0,90.0,4.60,12.00
+4,212,Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3,00:00,01:20,47.4,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,0.18,0.18
+4,213,"Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka.mp3",00:00,01:17,46.5,intro,echo_cut_drop,11.84,1.10,-1.08,1.0000,0.9689,8.00,0.153,200.0,100.0,0.14,0.14
+4,214,Nagin Dance - 8K⧸4K Music Video ｜ Anmol Malik ｜ Maryam Zakaria & Scarlett Wilson ｜ Bajatey Raho.mp3,00:00,01:02,34.8,intro,echo_cut_drop,11.58,-3.11,3.32,1.0332,1.0000,8.00,0.163,60.9,9.4,0.24,0.24
+4,215,song2 Sadi Gali.mp3,00:00,01:34,50.7,intro,long_crossfade,5.54,0.00,0.00,1.0000,1.0000,0.00,0.000,120.0,50.0,0.58,6.12
+4,216,Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024.mp3,00:04,01:34,46.8,intro,long_crossfade,12.92,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,90.0,3.58,3.58
+4,217,song5 SOLID BODY.mp3,00:03,01:50,56.7,intro,echo_cut_drop,11.61,1.21,-1.18,1.0000,1.0000,0.00,0.000,120.0,60.0,2.62,2.62
+4,218,Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3,00:01,01:30,46.1,intro,long_crossfade,11.34,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,100.0,0.50,0.50
+4,219,"Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3",00:03,01:44,45.5,intro,echo_cut_drop,11.71,0.00,0.00,1.0000,1.0000,0.00,0.000,230.0,110.0,3.24,3.24
+4,220,"Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya.mp3",00:00,01:25,46.0,intro,long_crossfade,11.11,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,90.0,0.04,0.04
+4,221,song6 UDI UDI.mp3,00:00,01:38,51.7,intro,long_crossfade,12.92,0.00,0.00,1.0000,1.0159,8.00,0.078,220.0,120.0,0.04,0.04
+4,222,JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music.mp3,00:00,01:25,46.1,intro,lowcut_layer_bass_swap,11.43,1.59,-1.54,0.9846,1.0230,8.00,0.113,18.8,6.5,0.24,0.24
+4,223,Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit.mp3,00:01,01:23,46.6,intro,filter_sweep_bass_kill_drop,12.92,2.30,-2.20,0.9780,1.0000,8.00,0.108,18.0,4.4,1.18,1.18
+4,224,Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music.mp3,00:01,01:22,47.6,intro,echo_cut_drop,12.35,1.47,-1.43,1.0000,1.0000,0.00,0.000,200.0,80.0,0.60,0.60
+4,225,Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B..mp3,00:00,01:03,35.8,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,190.0,90.0,0.32,0.32
+4,226,song7 Gori Nache.mp3,00:29,02:23,65.7,hook,echo_cut_drop,12.35,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,40.0,0.00,41.26
+4,227,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,01:36,45.2,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,110.0,7.36,7.36
+4,228,Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024.mp3,00:05,01:29,41.9,intro,echo_cut_drop,11.80,-0.82,0.83,1.0000,1.0000,0.00,0.000,80.0,40.0,5.20,5.20
+4,229,HIGH HEELS OFFICIAL VIDEO - JAZ DHAMI FT YO YO HONEY SINGH.mp3,00:01,01:32,48.8,intro,echo_cut_drop,3.70,0.00,0.00,1.0000,0.9627,8.00,0.183,120.0,60.0,1.50,5.22
+4,230,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:33,45.8,intro,echo_cut_drop,11.10,-3.73,4.03,1.0403,1.0000,8.00,0.198,35.2,6.2,1.40,1.40
+4,231,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:25,41.7,intro,echo_cut_drop,12.00,-0.84,0.85,1.0000,1.0000,0.00,0.000,100.0,40.0,0.04,0.04
+4,232,"Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy.mp3",00:04,01:43,47.6,intro,echo_cut_drop,4.15,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,40.0,2.14,8.10
+4,233,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:34,45.8,intro,echo_cut_drop,12.45,0.45,-0.45,1.0000,0.9714,8.00,0.140,70.0,30.0,0.14,0.14
+4,234,"Lyrical ： AAPKA KYA HOGA (DHANNO) ｜ Housefull ｜ Akshay Kumar ｜ Mika Singh, Sunidhi Chauhan.mp3",00:03,01:42,45.7,intro,echo_cut_drop,12.34,-2.86,3.03,1.0303,1.0000,8.00,0.148,27.8,7.4,2.52,2.52
+4,235,Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3,00:04,01:45,46.1,intro,echo_cut_drop,13.09,0.00,0.00,1.0000,1.0455,8.00,0.223,40.0,0.0,4.12,4.12
+4,236,White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies.mp3,00:02,01:35,46.6,intro,echo_cut_drop,13.09,4.55,-4.17,0.9583,1.0208,8.00,0.204,22.6,7.8,1.64,1.64
+4,237,Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song.mp3,00:14,01:38,43.8,intro,echo_cut_drop,12.00,2.08,-2.00,0.9800,1.0000,8.00,0.098,21.2,19.6,13.88,13.88
+4,238,Just Chill Full HD Video Song ｜ Maine Pyaar Kyun Kiya ｜ Salmaan Khan ｜ Katreena Kaif.mp3,00:02,01:35,50.9,intro,echo_cut_drop,5.50,0.00,0.00,1.0000,1.0000,0.00,0.000,170.0,70.0,0.06,7.30
+4,239,"The Disco Song Full Song - SOTY｜Alia Bhatt,Sidharth Malhotra,Varun Dhawan｜Sunidhi Chauhan.mp3",00:06,01:34,47.8,intro,echo_cut_drop,12.82,0.00,0.00,1.0000,1.0000,0.00,0.000,60.0,20.0,5.60,5.60
+4,240,Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal.mp3,00:04,01:25,46.1,intro,echo_cut_drop,12.90,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,100.0,3.70,3.70
+4,241,"Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh.mp3",00:00,01:27,47.6,intro,echo_cut_drop,12.35,0.00,0.00,1.0000,1.0152,8.00,0.075,220.0,140.0,0.26,0.26
+4,242,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:24,46.7,intro,echo_cut_drop,12.82,1.52,-1.48,1.0000,1.0324,8.00,0.159,103.8,51.5,1.16,1.16
+4,243,"Dilliwali Girlfriend Full Song Yeh Jawaani Hai Deewani ｜ Ranbir Kapoor, Deepika Padukone ｜ Pritam.mp3",00:00,01:07,39.8,intro,echo_cut_drop,12.45,3.24,-3.04,0.9696,1.0285,8.00,0.149,27.8,7.5,0.10,0.10
+4,244,"Queen： London Thumakda Full Video Song ｜ Kangana Ranaut, Raj Kumar Rao.mp3",00:01,01:14,46.4,intro,lowcut_layer_bass_swap,0.00,2.85,-2.69,0.9731,1.0000,8.00,0.132,0.0,0.0,0.10,1.26
+4,245,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:01,01:28,52.5,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,0.9832,8.00,0.083,190.0,50.0,0.28,11.46
+4,246,Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek.mp3,00:00,01:22,47.8,intro,echo_cut_drop,11.59,-1.68,1.74,1.0174,1.0000,8.00,0.085,24.0,8.5,0.00,0.00
+4,247,गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori.mp3,00:01,01:20,47.6,intro,echo_cut_drop,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,0.78,0.78
+4,248,Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum.mp3,00:00,00:59,35.4,intro,echo_cut_drop,11.58,0.17,-0.17,1.0000,1.0000,0.00,0.000,60.0,20.0,0.54,0.54
+4,249,"Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul.mp3",00:01,01:11,46.4,intro,echo_cut_drop,1.51,0.00,0.00,1.0000,1.0000,0.00,0.000,40.0,20.0,1.30,2.84
+4,250,song5 tamma.mp3,00:02,01:41,50.7,intro,echo_cut_drop,7.81,0.00,0.00,1.0000,1.0000,0.00,0.000,170.0,90.0,1.62,9.60
+4,251,song1 yoyo.mp3,00:00,01:49,45.3,intro,long_crossfade,11.71,0.00,0.00,1.0000,1.0298,8.00,0.146,240.0,100.0,0.06,0.06
+4,252,song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3,00:00,01:42,45.2,intro,echo_cut_drop,12.00,2.98,-2.81,0.9719,1.0000,8.00,0.138,24.2,6.5,0.06,0.06
+4,253,"DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3",00:21,02:16,50.4,intro,echo_cut_drop,11.33,0.00,0.00,1.0000,1.0000,0.00,0.000,40.0,20.0,0.10,32.38
+4,254,song3 Kajra Re.mp3,00:23,02:28,49.8,intro,echo_cut_drop,11.42,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,200.0,0.10,34.42
+4,255,Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3,00:03,01:58,44.9,intro,echo_cut_drop,12.52,-0.95,0.97,1.0000,1.0000,0.00,0.000,220.0,100.0,3.30,3.30
+4,256,Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3,00:01,01:59,45.6,intro,echo_cut_drop,12.77,-0.54,0.55,1.0000,1.0000,0.00,0.000,120.0,50.0,1.04,1.04
+4,257,Imran Khan - Amplifier (Official Music Video).mp3,00:03,02:11,43.8,intro,long_crossfade,12.91,0.00,0.00,1.0000,1.0489,8.00,0.240,320.0,170.0,3.06,3.06
+4,258,Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3,00:01,02:01,45.0,intro,echo_cut_drop,11.71,4.89,-4.46,0.9554,1.0000,8.00,0.219,32.0,7.3,0.78,0.78
+4,259,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:21,01:35,42.1,intro,echo_cut_drop,13.33,0.00,0.00,1.0000,1.0000,0.00,0.000,280.0,120.0,0.28,34.14
+4,260,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:20,01:45,54.9,intro,echo_cut_drop,12.26,0.00,0.00,1.0000,0.9549,8.00,0.221,110.0,40.0,19.76,32.06
+4,261,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:13,41.3,intro,echo_cut_drop,12.48,-4.51,4.95,1.0495,1.0000,8.00,0.243,45.6,10.1,2.46,2.46
+4,262,Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid.mp3,00:00,01:24,43.2,intro,echo_cut_drop,3.85,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,120.0,0.22,4.28
+4,263,song1 52 GAJ.mp3,00:01,02:04,56.6,intro,echo_cut_drop,2.18,0.00,0.00,1.0000,1.0000,0.00,0.000,130.0,60.0,0.04,2.88
+4,264,song3 Hero Honda.mp3,00:06,01:55,54.3,intro,echo_cut_drop,13.09,0.00,0.00,1.0000,0.9791,8.00,0.102,220.0,90.0,5.64,19.50
+4,265,तागड़ी # Tagdi # Ajay Hooda # New DJ Song 2018 # Gagan & Anu Kadyan # Mor Music.mp3,00:05,01:41,46.2,intro,echo_cut_drop,12.00,-2.09,2.18,1.0218,1.0000,8.00,0.107,22.7,6.3,4.96,4.96
+4,266,Daru Badnaam ｜ Kamal Kahlon & Param Singh ｜ Official Video ｜ Pratik Studio ｜ Latest Punjabi Songs.mp3,00:32,02:31,44.6,intro,echo_cut_drop,12.52,0.00,0.00,1.0000,1.0000,0.00,0.000,250.0,130.0,32.18,32.18
+4,267,KAMAR DJ PE (Lyrical Video) Bali Sharma ｜ Manish Sonipat Aala ｜ Ishika Rajput ｜ Haryanvi Song 2026.mp3,00:01,01:13,31.6,intro,echo_cut_drop,13.33,0.00,0.00,1.0000,1.0000,0.00,0.000,290.0,110.0,1.06,1.06
+4,268,"Kajra Re ｜ Full Song ｜ Bunty Aur Babli ｜ Aishwarya, Abhishek, Amitabh Bachchan ｜ Shankar-Ehsaan-Loy.mp3",00:21,02:23,49.1,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,290.0,170.0,0.10,31.94
+4,269,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:28,02:47,48.9,intro,long_crossfade,12.52,0.00,0.00,1.0000,1.0472,8.00,0.231,310.0,90.0,0.28,40.36
+4,270,Dilruba O Ruba.mp3,00:00,01:49,41.6,intro,echo_cut_drop,11.43,4.72,-4.31,0.9569,1.0000,8.00,0.211,40.9,11.7,0.28,0.28
+4,271,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:35,50.8,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,110.0,4.34,9.72
+4,272,"Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul.mp3",00:10,01:42,50.7,intro,echo_cut_drop,12.44,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,1.04,22.28
+4,273,DHOL JAGEERO DA (OLD CUT) - PANJABI MC FT. MASTER SALEEM (2003).mp3,00:06,01:15,46.6,intro,long_crossfade,7.41,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,60.0,5.08,12.90
+4,274,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:37,47.0,intro,echo_cut_drop,2.00,0.00,0.00,1.0000,1.0208,8.00,0.102,140.0,120.0,1.52,5.00
+4,275,song4 Tu Cheez Lajwaab.mp3,00:07,01:26,41.3,intro,echo_cut_drop,12.00,2.08,-2.00,0.9800,1.0000,8.00,0.098,20.4,0.0,6.98,6.98
+4,276,"Full Song： Garmi ｜ Street Dancer 3D ｜ Varun D, Nora F, Badshah, Neha K ｜ Remo D.mp3",00:00,01:44,46.7,intro,echo_cut_drop,4.42,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,60.0,0.04,4.70
+4,277,Haldi Lagegi Kangna Bandhega.mp3,00:01,01:20,40.9,intro,long_crossfade,11.06,0.00,0.00,1.0000,1.0000,0.00,0.000,260.0,190.0,0.56,0.56

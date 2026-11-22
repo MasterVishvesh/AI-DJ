@@ -1,0 +1,95 @@
+join 13  Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy.mp3 -> White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies.mp3
+  bpm 115.6 -> 120.0  gap 3.8%
+  stretch out +1.89%  in -1.83%
+  move lowcut_layer_bass_swap
+  length 12.45s  6.00 bars
+  tempo mode meet_middle
+  reliable out yes  in yes
+  vocals out none  in none
+  beat lock max 17.0 ms  median 6.6 ms
+  exit 01:42 (44%)
+  entry 00:02 (1%)
+  downgraded no
+  risky yes
+  plain 01_lowcut_layer_bass_swap_plain.wav
+  clicks 01_lowcut_layer_bass_swap_clicks.wav
+
+join 29  '3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3 -> Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3
+  bpm 84.0 -> 92.9  gap 10.5%
+  stretch out +5.36%  in -4.84%
+  move lowcut_layer_bass_swap
+  length 11.43s  4.00 bars
+  tempo mode meet_middle
+  reliable out yes  in yes
+  vocals out none  in none
+  beat lock max 15.5 ms  median 5.9 ms
+  exit 02:46 (60%)
+  entry 00:01 (0%)
+  downgraded no
+  risky yes
+  plain 02_lowcut_layer_bass_swap_plain.wav
+  clicks 02_lowcut_layer_bass_swap_clicks.wav
+
+join 1  Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3 -> Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3
+  bpm 123.0 -> 108.0  gap 12.2%
+  stretch out +0.00%  in +0.00%
+  move echo_cut_drop
+  length 11.71s  6.00 bars
+  tempo mode own_tempo
+  reliable out yes  in yes
+  vocals out none  in stems
+  beat lock max 220.0 ms  median 120.0 ms
+  exit 01:29 (38%)
+  entry 00:03 (1%)
+  downgraded no
+  risky no
+  plain 03_echo_cut_drop_plain.wav
+  clicks 03_echo_cut_drop_clicks.wav
+
+join 2  Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3 -> song5 SOLID BODY.mp3
+  bpm 108.0 -> 127.0  gap 17.6%
+  stretch out +0.00%  in +0.00%
+  move echo_cut_drop
+  length 11.11s  5.00 bars
+  tempo mode own_tempo
+  reliable out yes  in yes
+  vocals out stems  in stems
+  beat lock max 230.0 ms  median 110.0 ms
+  exit 02:05 (56%)
+  entry 00:03 (1%)
+  downgraded no
+  risky no
+  plain 04_echo_cut_drop_plain.wav
+  clicks 04_echo_cut_drop_clicks.wav
+
+join 4  ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song.mp3 -> song2 Fortuner.mp3
+  bpm 130.0 -> 138.1  gap 6.2%
+  stretch out +0.00%  in +0.00%
+  move long_crossfade
+  length 6.95s  3.77 bars
+  tempo mode own_tempo
+  reliable out yes  in no
+  vocals out none  in stems
+  beat lock max 200.0 ms  median 80.0 ms
+  exit 01:25 (42%)
+  entry 00:05 (3%)
+  downgraded no
+  risky yes
+  plain 05_long_crossfade_plain.wav
+  clicks 05_long_crossfade_clicks.wav
+
+join 17  'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3 -> Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B..mp3
+  bpm 120.0 -> 136.0  gap 13.3%
+  stretch out +0.00%  in +0.00%
+  move long_crossfade
+  length 12.00s  6.00 bars
+  tempo mode own_tempo
+  reliable out yes  in yes
+  vocals out none  in stems
+  beat lock max 220.0 ms  median 110.0 ms
+  exit 01:33 (33%)
+  entry 00:00 (0%)
+  downgraded no
+  risky yes
+  plain 06_long_crossfade_plain.wav
+  clicks 06_long_crossfade_clicks.wav

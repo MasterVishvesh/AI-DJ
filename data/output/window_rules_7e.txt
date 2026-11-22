@@ -1,0 +1,455 @@
+Start cues. Offset is the cue minus the annotated time.
+
+song5 SOLID BODY
+  (a) groove onset: -8.00 s, -4.23 bars (cue 0:04)
+  (b) first vocal onset: -8.00 s, -4.23 bars (cue 0:04)
+  (c) last vocal offset before main_start: -1.00 s, -0.53 bars (cue 0:11)
+  (d) first reliable grid: -9.38 s, -4.96 bars (cue 0:03)
+  (e) nearest 8-bar boundary: +4.82 s, +2.55 bars (cue 0:17)
+  (f) first energy rise: +19.94 s, +10.55 bars (cue 0:32)
+
+song3 Hero Honda
+  (a) groove onset: +14.00 s, +7.00 bars (cue 0:32)
+  (b) first vocal onset: -16.00 s, -8.00 bars (cue 0:02)
+  (c) last vocal offset before main_start: -1.00 s, -0.50 bars (cue 0:17)
+  (d) first reliable grid: -0.02 s, -0.01 bars (cue 0:18)
+  (e) nearest 8-bar boundary: +5.48 s, +2.74 bars (cue 0:23)
+  (f) first energy rise: +29.50 s, +14.75 bars (cue 0:48)
+
+song2 Fortuner
+  (a) groove onset: +5.00 s, +2.88 bars (cue 0:16)
+  (b) first vocal onset: -7.50 s, -4.31 bars (cue 0:04)
+  (c) last vocal offset before main_start: -5.50 s, -3.16 bars (cue 0:06)
+  (d) first reliable grid: -0.28 s, -0.16 bars (cue 0:11)
+  (e) nearest 8-bar boundary: +6.24 s, +3.59 bars (cue 0:17)
+  (f) first energy rise: +4.50 s, +2.59 bars (cue 0:16)
+
+song7 Gori Nache
+  (a) groove onset: +7.00 s, +4.03 bars (cue 0:17)
+  (b) first vocal onset: -9.00 s, -5.18 bars (cue 0:01)
+  (c) last vocal offset before main_start: -1.00 s, -0.58 bars (cue 0:09)
+  (d) first reliable grid: -10.00 s, -5.76 bars (cue 0:00)
+  (e) nearest 8-bar boundary: +0.02 s, +0.01 bars (cue 0:10)
+  (f) first energy rise: +6.98 s, +4.02 bars (cue 0:17)
+
+End cues
+End cue table. A missing max line means the annotation has no max end.
+(a) main_start + 32 bars
+  song5 SOLID BODY
+    preferred -10.52 s, -5.57 bars (cue 1:12)
+    max -37.52 s, -19.85 bars (cue 1:12)
+  song3 Hero Honda
+    preferred -18.00 s, -9.00 bars (cue 1:22)
+  song2 Fortuner
+    preferred -3.36 s, -1.93 bars (cue 1:07)
+  song7 Gori Nache
+    preferred -18.40 s, -10.59 bars (cue 1:06)
+    max -39.40 s, -22.66 bars (cue 1:06)
+(a) main_start + 36 bars
+  song5 SOLID BODY
+    preferred -2.96 s, -1.57 bars (cue 1:20)
+    max -29.96 s, -15.85 bars (cue 1:20)
+  song3 Hero Honda
+    preferred -10.00 s, -5.00 bars (cue 1:30)
+  song2 Fortuner
+    preferred +3.59 s, +2.07 bars (cue 1:14)
+  song7 Gori Nache
+    preferred -11.45 s, -6.59 bars (cue 1:13)
+    max -32.45 s, -18.66 bars (cue 1:13)
+(a) main_start + 40 bars
+  song5 SOLID BODY
+    preferred +4.60 s, +2.43 bars (cue 1:28)
+    max -22.40 s, -11.85 bars (cue 1:28)
+  song3 Hero Honda
+    preferred -2.00 s, -1.00 bars (cue 1:38) within 1 bar
+  song2 Fortuner
+    preferred +10.55 s, +6.07 bars (cue 1:21)
+  song7 Gori Nache
+    preferred -4.50 s, -2.59 bars (cue 1:19)
+    max -25.50 s, -14.67 bars (cue 1:19)
+(a) main_start + 48 bars
+  song5 SOLID BODY
+    preferred +19.72 s, +10.43 bars (cue 1:43)
+    max -7.28 s, -3.85 bars (cue 1:43)
+  song3 Hero Honda
+    preferred +14.00 s, +7.00 bars (cue 1:54)
+  song2 Fortuner
+    preferred +24.46 s, +14.07 bars (cue 1:34)
+  song7 Gori Nache
+    preferred +9.40 s, +5.41 bars (cue 1:33)
+    max -11.60 s, -6.67 bars (cue 1:33)
+(b) nearest section boundary
+  song5 SOLID BODY
+    preferred +8.46 s, +4.48 bars (cue 1:31)
+    max -0.58 s, -0.31 bars (cue 1:49) within 1 bar
+  song3 Hero Honda
+    preferred -2.50 s, -1.25 bars (cue 1:38)
+  song2 Fortuner
+    preferred +18.46 s, +10.62 bars (cue 1:28)
+  song7 Gori Nache
+    preferred -14.92 s, -8.58 bars (cue 1:09)
+    max -35.92 s, -20.66 bars (cue 1:09)
+(c) nearest drum or bass drop
+  song5 SOLID BODY
+    preferred -6.00 s, -3.17 bars (cue 1:17)
+    max -10.00 s, -5.29 bars (cue 1:40)
+  song3 Hero Honda
+    preferred +0.00 s, +0.00 bars (cue 1:40) within 1 bar
+  song2 Fortuner
+    preferred +1.00 s, +0.58 bars (cue 1:11) within 1 bar
+  song7 Gori Nache
+    preferred +0.00 s, +0.00 bars (cue 1:24) within 1 bar
+    max -2.00 s, -1.15 bars (cue 1:43)
+(d) nearest instrumental break
+  song5 SOLID BODY
+    preferred +27.36 s, +14.48 bars (cue 1:50)
+    max +0.36 s, +0.19 bars (cue 1:50) within 1 bar
+  song3 Hero Honda
+    preferred not available
+  song2 Fortuner
+    preferred not available
+  song7 Gori Nache
+    preferred -6.65 s, -3.83 bars (cue 1:17)
+    max -27.65 s, -15.91 bars (cue 1:17)
+(e) nearest vocal gap
+  song5 SOLID BODY
+    preferred +26.50 s, +14.02 bars (cue 1:50)
+    max -0.50 s, -0.26 bars (cue 1:50) within 1 bar
+  song3 Hero Honda
+    preferred +11.50 s, +5.75 bars (cue 1:52)
+  song2 Fortuner
+    preferred -14.00 s, -8.05 bars (cue 0:56)
+  song7 Gori Nache
+    preferred -6.00 s, -3.45 bars (cue 1:18)
+    max +16.50 s, +9.49 bars (cue 2:02)
+(f) nearest energy drop
+  song5 SOLID BODY
+    preferred -5.00 s, -2.65 bars (cue 1:18)
+    max -10.00 s, -5.29 bars (cue 1:40)
+  song3 Hero Honda
+    preferred +0.00 s, +0.00 bars (cue 1:40) within 1 bar
+  song2 Fortuner
+    preferred +2.00 s, +1.15 bars (cue 1:12)
+  song7 Gori Nache
+    preferred +0.00 s, +0.00 bars (cue 1:24) within 1 bar
+    max +7.00 s, +4.03 bars (cue 1:52)
+
+Cues within one bar for at least three of the four songs
+  start (c) last vocal offset before main_start: 3 of 4
+  preferred_end (c) nearest drum or bass drop: 3 of 4
+Closest start cues: (c) last vocal offset before main_start (3), (d) first reliable grid (2), (e) nearest 8-bar boundary (1)
+Closest end cues: (c) nearest drum or bass drop (3), (f) nearest energy drop (2), (a) main_start + 40 bars (1), (e) nearest vocal gap (0)
+
+Fortuner vocal activity. Absolute threshold 0.2, hop 0.5 s.
+  0:00  0.000
+  0:01  0.000
+  0:02  0.000
+  0:03  0.000
+  0:04  0.796
+  0:05  0.979
+  0:06  0.716
+  0:07  0.906
+  0:08  0.915
+  0:09  0.392
+  0:10  0.879
+  0:11  0.731
+  0:12  0.737
+  0:13  0.325
+  0:14  0.897
+  0:15  0.428
+  0:16  0.457
+  0:17  0.470
+  0:18  0.417
+  0:19  0.500
+  0:20  0.403
+  0:21  0.290
+  0:22  0.662
+  0:23  0.575
+  0:24  0.770
+  0:25  0.513
+  0:26  0.832
+  0:27  0.564
+  0:28  0.548
+  0:29  0.653
+  0:30  0.496
+  0:31  0.728
+  0:32  0.854
+  0:33  0.624
+  0:34  0.609
+  0:35  0.564
+  0:36  0.683
+  0:37  0.687
+  0:38  0.262
+  0:39  0.180
+  0:40  0.806
+  0:41  0.741
+  0:42  0.670
+  0:43  0.748
+  0:44  0.718
+  0:45  0.707
+  0:46  0.744
+  0:47  0.809
+  0:48  0.749
+  0:49  0.936
+  0:50  0.806
+  0:51  0.591
+  0:52  0.701
+  0:53  0.836
+  0:54  0.454
+  0:55  0.374
+  0:56  0.197
+  0:57  0.495
+  0:58  0.589
+  0:59  0.517
+  1:00  0.608
+  1:01  0.592
+  1:02  0.686
+  1:03  0.764
+  1:04  0.505
+  1:05  0.732
+  1:06  0.719
+  1:07  0.785
+  1:08  0.671
+  1:09  0.550
+  1:10  0.700
+  1:11  0.570
+  1:12  0.777
+  1:13  0.806
+  1:14  0.768
+  1:15  0.278
+  1:16  0.400
+  1:17  0.410
+  1:18  0.405
+  1:19  0.446
+  1:20  0.583
+  1:21  0.581
+  1:22  0.400
+  1:23  0.389
+  1:24  0.334
+  1:25  0.371
+  1:26  0.378
+  1:27  0.182
+  1:28  0.696
+  1:29  0.693
+  1:30  0.628
+  1:31  0.602
+  1:32  0.617
+  1:33  0.697
+  1:34  0.541
+  1:35  0.795
+  1:36  0.607
+  1:37  0.614
+  1:38  0.653
+  1:39  0.588
+  1:40  0.668
+  1:41  0.494
+  1:42  0.651
+  1:43  0.813
+  1:44  0.755
+  1:45  0.683
+  1:46  0.873
+  1:47  0.557
+  1:48  0.622
+  1:49  0.631
+  1:50  0.563
+  1:51  0.685
+  1:52  0.820
+  1:53  0.604
+  1:54  0.656
+  1:55  0.564
+  1:56  0.694
+  1:57  0.579
+  1:58  0.078
+  1:59  0.143
+  2:00  0.356
+  2:01  0.359
+  2:02  0.416
+  2:03  0.375
+  2:04  0.416
+  2:05  0.567
+  2:06  0.612
+  2:07  0.457
+  2:08  0.466
+  2:09  0.412
+  2:10  0.366
+  2:11  0.318
+  2:12  0.158
+  2:13  0.291
+  2:14  0.808
+  2:15  0.893
+  2:16  0.692
+  2:17  0.881
+  2:18  0.958
+  2:19  0.706
+  2:20  0.878
+  2:21  0.721
+  2:22  0.787
+  2:23  0.562
+  2:24  0.665
+  2:25  0.832
+  2:26  0.692
+  2:27  0.901
+  2:28  0.590
+  2:29  0.644
+  2:30  0.584
+  2:31  0.726
+  2:32  0.628
+  2:33  0.630
+  2:34  0.658
+  2:35  0.949
+  2:36  0.844
+  2:37  0.931
+  2:38  0.733
+  2:39  0.752
+  2:40  0.757
+  2:41  0.725
+  2:42  0.453
+  2:43  0.283
+  2:44  0.142
+  2:45  0.043
+  2:46  0.126
+  2:47  0.029
+  2:48  0.000
+  2:49  0.000
+  2:50  0.000
+  2:51  0.000
+  2:52  0.000
+Lead-vocal phrases
+  0:04–0:06
+  0:06–0:08
+  0:08–0:09
+  0:10–0:10
+  0:11–0:13
+  0:14–0:15
+  0:17–0:18
+  0:19–0:20
+  0:20–0:20
+  0:22–0:38
+  0:40–0:54
+  0:56–1:04
+  1:04–1:14
+  1:16–1:18
+  1:18–1:24
+  1:25–1:26
+  1:28–1:58
+  2:00–2:10
+  2:10–2:11
+  2:14–2:30
+  2:31–2:38
+  2:39–2:42
+Absolute vocal phrases
+  0:04–0:06
+  0:06–0:38
+  0:40–0:56
+  0:56–1:27
+  1:28–1:58
+  2:00–2:12
+  2:13–2:44
+  2:44–2:45
+Lead mode gap near 1:10: no
+
+Usable grid. Before is the stored flag. After uses share >= 0.6
+or two reliable stretches of 16 bars.
+  गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori: True -> True, share 0.686, long stretches 1
+  Vishal & Shekhar, Shahid Mallya, Nisha Mascarenhas, Marianne D'cruz Aiman - Kukkad: False -> False, share 0.453, long stretches 1
+  Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul: True -> True, share 0.782, long stretches 2
+  Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy: True -> True, share 0.781, long stretches 3
+  Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum: True -> True, share 0.650, long stretches 2
+  Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid: True -> True, share 0.671, long stretches 0
+  Full Song： Garmi ｜ Street Dancer 3D ｜ Varun D, Nora F, Badshah, Neha K ｜ Remo D: False -> False, share 0.575, long stretches 0
+  Haldi Lagegi Kangna Bandhega: True -> True, share 0.742, long stretches 0
+  Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul: False -> False, share 0.448, long stretches 0
+
+Structure re-run
+  song1 yoyo
+    beats 26.9s, downbeats 91
+    structure 5.3s, sections 6
+  song3 Kajra Re
+    beats 36.3s, downbeats 226
+    structure 10.1s, sections 8
+  song5 tamma
+    beats 14.2s, downbeats 91
+    structure 3.5s, sections 6
+
+Dhai Litre Dudh Gelya timing
+  stored: beats 15.0s, embedding 510.7s, energy 0.2s, ingest 2.5s, key 2.3s, structure 3.9s
+  re-run total 35.7s
+    load 34.0s
+    resample 0.2s
+    window_0 0.9s
+    window_1 0.3s
+    window_2 0.2s
+
+Best table start: last_offset (3 of 4 within one bar).
+Proposal rule: start=reliable_start, preferred 40 bars (1 of 4 within one bar), max 52 bars.
+The vocal-offset cue is measured from the annotated time. Proposals use the first reliable grid, the strongest start that stands on its own.
+Proposals
+  '3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016 main 00:40 preferred 02:35 max 03:09
+  'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series main 00:01 preferred 01:21 max 01:45
+  'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty main 00:33 preferred 01:43 max 02:04
+  4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021 main 00:01 preferred 01:12 max 01:34
+  Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series main 00:00 preferred 01:21 max 01:46
+  Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit main 00:04 preferred 01:24 max 01:48
+  Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music main 00:09 preferred 01:20 max 01:41
+  Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash main 00:01 preferred 01:10 max 01:30
+  Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song main 00:11 preferred 01:18 max 01:38
+  Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy main 00:32 preferred 01:34 max 01:53
+  Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar main 00:00 preferred 01:22 max 01:47
+  Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B. main 00:00 preferred 01:11 max 01:32
+  Daru Badnaam ｜ Kamal Kahlon & Param Singh ｜ Official Video ｜ Pratik Studio ｜ Latest Punjabi Songs main 00:33 preferred 02:20 max 02:52
+  Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024 main 00:04 preferred 01:21 max 01:44
+  DHOL JAGEERO DA (OLD CUT) - PANJABI MC FT. MASTER SALEEM (2003) main 00:13 preferred 01:12 max 01:30
+  DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh main 00:31 preferred 02:02 max 02:29
+  Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits main 00:00 preferred 01:47 max 02:19
+  Dilliwali Girlfriend Full Song Yeh Jawaani Hai Deewani ｜ Ranbir Kapoor, Deepika Padukone ｜ Pritam main 00:00 preferred 01:07 max 01:27
+  Dilruba O Ruba main 00:00 preferred 01:45 max 02:16
+  Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit main 00:01 preferred 01:11 max 01:33
+  Fortuner (Official Video) Gulshan Music,Jaat Nia,Ruchika Jangid ｜ New Haryanvi Songs Haryanavi 2026 main 00:08 preferred 01:18 max 01:39
+  Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy main 00:08 preferred 01:31 max 01:56
+  Gori Nache Re Nagori Nache main 00:00 preferred 01:10 max 01:30
+  Haldi Lagegi Kangna Bandhega main 00:01 preferred 02:19 max 03:00
+  Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music main 00:01 preferred 01:09 max 01:30
+  HIGH HEELS OFFICIAL VIDEO - JAZ DHAMI FT YO YO HONEY SINGH main 00:04 preferred 01:18 max 01:40
+  Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani main 00:00 preferred 01:08 max 01:28
+  Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh main 00:00 preferred 01:14 max 01:36
+  Imran Khan - Amplifier (Official Music Video) main 00:01 preferred 01:58 max 02:33
+  JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music main 00:00 preferred 01:14 max 01:36
+  Just Chill Full HD Video Song ｜ Maine Pyaar Kyun Kiya ｜ Salmaan Khan ｜ Katreena Kaif main 00:07 preferred 01:21 max 01:43
+  Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S main 00:03 preferred 01:32 max 01:59
+  Kajra Re ｜ Full Song ｜ Bunty Aur Babli ｜ Aishwarya, Abhishek, Amitabh Bachchan ｜ Shankar-Ehsaan-Loy main 00:32 preferred 02:12 max 02:42
+  KAMAR DJ PE (Lyrical Video) Bali Sharma ｜ Manish Sonipat Aala ｜ Ishika Rajput ｜ Haryanvi Song 2026 main 00:00 preferred 01:32 max 01:59
+  Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya main 00:00 preferred 01:14 max 01:36
+  Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024 main 00:05 preferred 01:25 max 01:49
+  Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song main 00:04 preferred 01:31 max 01:58
+  Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music main 00:07 preferred 01:26 max 01:50
+  Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid main 00:04 preferred 01:20 max 01:43
+  Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music main 00:03 preferred 01:45 max 02:16
+  Lyrical ： AAPKA KYA HOGA (DHANNO) ｜ Housefull ｜ Akshay Kumar ｜ Mika Singh, Sunidhi Chauhan main 00:03 preferred 01:30 max 01:57
+  Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum main 00:00 preferred 01:06 max 01:26
+  Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul main 00:02 preferred 01:02 max 01:20
+  Nagin Dance - 8K⧸4K Music Video ｜ Anmol Malik ｜ Maryam Zakaria & Scarlett Wilson ｜ Bajatey Raho main 00:00 preferred 01:11 max 01:32
+  Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka main 00:00 preferred 01:06 max 01:26
+  Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal main 00:04 preferred 01:15 max 01:36
+  Queen： London Thumakda Full Video Song ｜ Kangana Ranaut, Raj Kumar Rao main 00:01 preferred 01:04 max 01:23
+  Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019 main 00:00 preferred 01:18 max 01:41
+  Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek main 00:00 preferred 01:09 max 01:29
+  song1 52 GAJ main 00:03 preferred 00:59 max 01:16
+  song1 yoyo main 00:00 preferred 01:36 max 02:05
+  song2 Fortuner main 00:11 preferred 01:20 max 01:41
+  song2 Sadi Gali main 00:06 preferred 01:19 max 01:42
+  song3 Hero Honda main 00:18 preferred 01:38 max 02:02
+  song3 Kajra Re main 00:34 preferred 02:14 max 02:44
+  song4 Abhi Toh Party main 00:00 preferred 01:11 max 01:32
+  song4 Tu Cheez Lajwaab main 00:07 preferred 01:24 max 01:47
+  song5 SOLID BODY main 00:03 preferred 01:18 max 01:41
+  song5 tamma main 00:09 preferred 01:27 max 01:51
+  song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚 main 00:00 preferred 01:31 max 01:58
+  song6 UDI UDI main 00:00 preferred 01:16 max 01:39
+  song7 Gori Nache main 00:00 preferred 01:10 max 01:30
+  Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song main 00:14 preferred 01:31 max 01:54
+  Tesher - Jalebi Baby (Original Version) (Official Lyric Video) main 00:00 preferred 01:44 max 02:15
+  The Disco Song Full Song - SOTY｜Alia Bhatt,Sidharth Malhotra,Varun Dhawan｜Sunidhi Chauhan main 00:05 preferred 01:19 max 01:42
+  White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies main 00:00 preferred 01:20 max 01:44
+  ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song main 00:04 preferred 01:18 max 01:40
+  गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori main 00:00 preferred 01:06 max 01:26
+  तागड़ी # Tagdi # Ajay Hooda # New DJ Song 2018 # Gagan & Anu Kadyan # Mor Music main 00:05 preferred 01:28 max 01:54

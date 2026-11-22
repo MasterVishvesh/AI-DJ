@@ -1,0 +1,28 @@
+Lag audit. Queue of 74 songs. The socket sends the whole queue about 4 times a second.
+
+queue songs             74
+state bytes             15853
+socket bytes            14586
+messages per second     3.9
+bytes per second        61000
+
+play next state ms      7
+play next audio ms      16000
+skip state ms           20
+skip audio ms           11000
+
+The page state changes immediately. The mix arrives in the buffer 11 to 17 seconds later, because the window is rendered then.
+
+10-minute null live run, parent process. Rubber Band's own process is outside this CPU number when stems are off.
+
+                stems off    stems on
+wall s          602          604
+cpu load        0.04         1.95
+ahead min s     24.34        21.70
+ahead median s  70.29        68.71
+underruns       0            0
+fallbacks       0            0
+
+Both runs had one silence of 0.385 s. Stems did not add underruns. They raised the parent CPU from idle to about two cores and left the look-ahead above 20 s.
+
+The stem job during the run: 46 songs left, about 3.5 hours and 8.3 GB. It paused until the buffer was safe, then resumed.

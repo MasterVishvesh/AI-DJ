@@ -1,0 +1,16 @@
+round,order,song,window_start,window_end,bars,entry_move,transition_seconds,stretch_outgoing_percent,stretch_incoming_percent,entry_ratio,exit_ratio,glide_bars,max_tempo_change_percent_per_beat
+1,1,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:00,01:31,45.7,,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000
+1,2,Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B..mp3,00:00,01:02,35.0,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000
+1,3,song7 Gori Nache.mp3,01:53,03:23,52.0,lowcut_layer_bass_swap,12.35,0.72,-0.71,1.0000,1.0000,0.00,0.000
+1,4,Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music.mp3,01:26,02:24,34.0,lowcut_layer_bass_swap,12.17,0.72,-0.71,1.0000,1.0000,0.00,0.000
+1,5,Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit.mp3,00:01,01:22,46.0,long_crossfade,12.00,0.00,0.00,1.0000,0.9779,8.00,0.108
+1,6,"Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya.mp3",00:00,01:23,45.0,lowcut_layer_bass_swap,12.35,-2.21,2.31,1.0231,1.0000,8.00,0.113
+1,7,JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music.mp3,01:14,02:41,47.0,filter_sweep_bass_kill_drop,12.92,0.00,-0.00,1.0000,1.0000,0.00,0.000
+1,8,song2 Sadi Gali.mp3,00:15,01:42,47.0,buildup_drop,12.92,-0.01,0.01,1.0000,1.0000,0.00,0.000
+1,9,"Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh.mp3",00:00,01:25,46.1,lowcut_layer_bass_swap,12.92,0.38,-0.38,1.0000,0.9733,8.00,0.131
+1,10,Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024.mp3,00:04,01:31,45.0,lowcut_layer_bass_swap,12.82,-2.67,2.83,1.0283,1.0000,8.00,0.139
+1,11,Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek.mp3,00:14,01:34,47.0,echo_cut_drop,11.61,0.00,0.00,1.0000,1.0000,0.00,0.000
+1,12,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,01:36,45.0,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000
+1,13,Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024.mp3,00:05,01:35,45.0,filter_sweep_bass_kill_drop,11.80,-0.82,0.83,1.0000,1.0000,0.00,0.000
+1,14,song3 Hero Honda.mp3,00:23,02:10,53.0,lowcut_layer_bass_swap,12.00,0.00,0.00,1.0000,1.0291,8.00,0.143
+1,15,song5 SOLID BODY.mp3,00:03,01:51,57.5,lowcut_layer_bass_swap,12.00,2.91,-2.75,0.9725,1.0000,8.00,0.135

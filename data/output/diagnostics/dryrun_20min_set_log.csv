@@ -1,0 +1,16 @@
+round,order,song,window_start,window_end,bars,entry_type,entry_move,transition_seconds,stretch_outgoing_percent,stretch_incoming_percent,entry_ratio,exit_ratio,glide_bars,max_tempo_change_percent_per_beat,beat_lock_max_ms,beat_lock_median_ms,entry_point,main_start
+1,1,Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3,00:00,01:29,45.8,intro,,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,0.50,0.50
+1,2,"Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3",00:03,02:05,54.8,intro,echo_cut_drop,11.71,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,120.0,3.24,3.24
+1,3,song5 SOLID BODY.mp3,00:03,01:50,56.7,intro,echo_cut_drop,11.11,0.00,0.00,1.0000,1.0000,0.00,0.000,230.0,110.0,2.62,2.62
+1,4,ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song.mp3,00:05,01:25,43.6,intro,echo_cut_drop,11.34,1.19,-1.16,1.0000,1.0000,0.00,0.000,230.0,110.0,4.94,4.94
+1,5,song2 Fortuner.mp3,00:05,01:22,44.1,intro,long_crossfade,6.95,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,4.60,12.00
+1,6,"Fortuner (Official Video) Gulshan Music,Jaat Nia,Ruchika Jangid ｜ New Haryanvi Songs Haryanavi 2026.mp3",00:05,01:29,48.1,intro,echo_cut_drop,3.48,0.00,0.00,1.0000,1.0000,0.00,0.000,20.0,0.0,4.58,8.48
+1,7,Gori Nache Re Nagori Nache.mp3,00:00,01:23,47.9,intro,echo_cut_drop,12.17,-0.01,0.01,1.0000,1.0000,0.00,0.000,40.0,0.0,0.08,0.08
+1,8,song7 Gori Nache.mp3,00:00,01:38,56.2,intro,echo_cut_drop,12.17,0.00,-0.00,1.0000,1.0000,0.00,0.000,220.0,0.0,0.00,0.00
+1,9,Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek.mp3,00:00,01:40,58.3,intro,echo_cut_drop,12.17,0.00,0.00,1.0000,1.0000,0.00,0.000,60.0,20.0,0.00,0.00
+1,10,Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music.mp3,00:01,01:14,42.9,intro,echo_cut_drop,12.00,-0.01,0.01,1.0000,1.0000,0.00,0.000,40.0,10.0,0.60,0.60
+1,11,song2 Sadi Gali.mp3,00:01,01:34,50.9,intro,echo_cut_drop,5.54,0.00,0.00,1.0000,0.9538,8.00,0.226,200.0,80.0,0.58,6.12
+1,12,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:24,41.4,intro,echo_cut_drop,12.92,-4.62,5.09,1.0509,1.0000,8.00,0.250,25.1,7.4,0.04,0.04
+1,13,"Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy.mp3",00:04,01:42,47.2,intro,echo_cut_drop,4.15,0.00,0.00,1.0000,1.0189,8.00,0.093,220.0,40.0,2.14,8.10
+1,14,White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies.mp3,00:02,01:34,46.0,intro,lowcut_layer_bass_swap,12.45,1.89,-1.83,0.9817,1.0000,8.00,0.090,17.0,6.6,1.64,1.64
+1,15,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,01:27,40.7,intro,echo_cut_drop,12.00,0.83,-0.82,1.0000,1.0000,0.00,0.000,120.0,60.0,7.36,7.36

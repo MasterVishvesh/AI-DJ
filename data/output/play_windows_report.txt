@@ -1,0 +1,382 @@
+Window rule from non-hold-out annotations: start=intro_end end=vocal_phrase
+
+Annotated windows
+  song5 SOLID BODY window 1: preferred 71s (0:12–1:23), max 98s, start 6.8%, end 46.9%, max end 62.2%
+  song3 Hero Honda window 2: preferred 82s (0:18–1:40), max 82s, start 10.1%, end 56.1%
+  song2 Fortuner window 3: preferred 59s (0:11–1:10), max 59s, start 6.4%, end 40.6%
+  song7 Gori Nache window 4: preferred 74s (0:10–1:24), max 95s, start 2.6%, end 21.9%, max end 27.4%
+
+Alignment
+song5 SOLID BODY
+  reading: the annotated start is where the song takes over after the intro. it does not sit on the intro end (0:32) or the first vocal (0:32).
+main_start 0:12 (6.8%)
+  nearest downbeat: -860 ms (-0.46 bars)
+  nearest phrase boundary: +4820 ms
+  section: intro
+  vocal: off; events within 2s: offset 0:11
+  energy: 0.729  slope: -0.039/s
+  local tempo: 126.99
+  reliable region: yes
+  instrumental break: yes
+preferred_end 1:23 (46.9%)
+  nearest downbeat: -40 ms (-0.02 bars)
+  nearest phrase boundary: -5700 ms
+  section: drop
+  vocal: on; events within 2s: none
+  energy: 0.865  slope: +0.038/s
+  local tempo: 126.99
+  reliable region: yes
+  instrumental break: no
+max_end 1:50 (62.2%)
+  nearest downbeat: -580 ms (-0.31 bars)
+  nearest phrase boundary: -580 ms
+  section: drop
+  vocal: off; events within 2s: offset 1:50
+  energy: 0.693  slope: -0.001/s
+  local tempo: 126.99
+  reliable region: yes
+  instrumental break: no
+  (a) first vocal onset after the intro: +20.00 s, +10.58 bars (cue 0:32)
+  (b) start of the first reliable grid: -9.38 s, -4.96 bars (cue 0:03)
+  (c) end of the detected intro: +19.94 s, +10.55 bars (cue 0:32)
+  (d) end of a vocal phrase: +26.50 s, +14.02 bars (cue 1:50)
+  (e) start of a break: +27.36 s, +14.48 bars (cue 1:50)
+
+song3 Hero Honda
+  reading: the annotated start is where the song takes over after the intro. it does not sit on the intro end (0:48) or the first vocal (0:48).
+main_start 0:18 (10.1%)
+  nearest downbeat: -520 ms (-0.26 bars)
+  nearest phrase boundary: +5480 ms
+  section: intro
+  vocal: on; events within 2s: offset 0:17, onset 0:18
+  energy: 0.277  slope: +0.159/s
+  local tempo: 120.00
+  reliable region: yes
+  instrumental break: no
+preferred_end 1:40 (56.1%)
+  nearest downbeat: -500 ms (-0.25 bars)
+  nearest phrase boundary: +3500 ms
+  section: outro
+  vocal: on; events within 2s: none
+  energy: 0.742  slope: -0.023/s
+  local tempo: 120.00
+  reliable region: yes
+  instrumental break: no
+  (a) first vocal onset after the intro: +29.50 s, +14.75 bars (cue 0:48)
+  (b) start of the first reliable grid: -0.02 s, -0.01 bars (cue 0:18)
+  (c) end of the detected intro: +29.50 s, +14.75 bars (cue 0:48)
+  (d) end of a vocal phrase: +11.50 s, +5.75 bars (cue 1:52)
+  (e) start of a break: +61.44 s, +30.72 bars (cue 2:41)
+
+song2 Fortuner
+  reading: the annotated start is where the song takes over after the intro. it does not sit on the intro end (0:16) or the first vocal (0:16).
+main_start 0:11 (6.4%)
+  nearest downbeat: -720 ms (-0.41 bars)
+  nearest phrase boundary: +6240 ms
+  section: intro
+  vocal: on; events within 2s: none
+  energy: 0.398  slope: -0.075/s
+  local tempo: 138.04
+  reliable region: yes
+  instrumental break: no
+preferred_end 1:10 (40.6%)
+  nearest downbeat: -660 ms (-0.38 bars)
+  nearest phrase boundary: +2800 ms
+  section: drop
+  vocal: on; events within 2s: none
+  energy: 0.891  slope: +0.047/s
+  local tempo: 138.07
+  reliable region: yes
+  instrumental break: no
+  (a) first vocal onset after the intro: +4.50 s, +2.59 bars (cue 0:16)
+  (b) start of the first reliable grid: -0.28 s, -0.16 bars (cue 0:11)
+  (c) end of the detected intro: +4.50 s, +2.59 bars (cue 0:16)
+  (d) end of a vocal phrase: -14.00 s, -8.05 bars (cue 0:56)
+  (e) start of a break: not available
+
+song7 Gori Nache
+  reading: the annotated start is where the song takes over after the intro. it fits intro end 0:10 and first vocal 0:11.
+main_start 0:10 (2.6%)
+  nearest downbeat: +20 ms (+0.01 bars)
+  nearest phrase boundary: +20 ms
+  section: intro
+  vocal: on; events within 2s: offset 0:09, onset 0:10, offset 0:10, onset 0:11
+  energy: 0.368  slope: -0.078/s
+  local tempo: 138.13
+  reliable region: yes
+  instrumental break: no
+preferred_end 1:24 (21.9%)
+  nearest downbeat: +740 ms (+0.43 bars)
+  nearest phrase boundary: +2600 ms
+  section: drop
+  vocal: off; events within 2s: none
+  energy: 0.757  slope: -0.041/s
+  local tempo: 138.07
+  reliable region: yes
+  instrumental break: yes
+max_end 1:45 (27.4%)
+  nearest downbeat: +620 ms (+0.36 bars)
+  nearest phrase boundary: -6340 ms
+  section: drop
+  vocal: off; events within 2s: onset 1:46
+  energy: 0.267  slope: +0.045/s
+  local tempo: 138.04
+  reliable region: yes
+  instrumental break: yes
+skip_from 1 0:23 (6.0%)
+  nearest downbeat: -800 ms (-0.46 bars)
+  nearest phrase boundary: -4280 ms
+  section: drop
+  vocal: off; events within 2s: none
+  energy: 0.350  slope: +0.012/s
+  local tempo: 137.75
+  reliable region: yes
+  instrumental break: yes
+skip_to 1 0:30 (7.8%)
+  nearest downbeat: +820 ms (+0.47 bars)
+  nearest phrase boundary: +2560 ms
+  section: drop
+  vocal: off; events within 2s: none
+  energy: 0.694  slope: +0.035/s
+  local tempo: 138.01
+  reliable region: no
+  instrumental break: yes
+  (a) first vocal onset after the intro: +1.00 s, +0.58 bars (cue 0:11)
+  (b) start of the first reliable grid: -10.00 s, -5.76 bars (cue 0:00)
+  (c) end of the detected intro: +0.46 s, +0.26 bars (cue 0:10)
+  (d) end of a vocal phrase: -6.00 s, -3.45 bars (cue 1:18)
+  (e) start of a break: -6.65 s, -3.83 bars (cue 1:17)
+
+Instrumental breaks and vocal phrases
+  song2 Fortuner
+    instrumental breaks: none
+    vocal 0:04–0:06
+    vocal 0:06–0:38
+    vocal 0:40–0:56
+    vocal 0:56–1:27
+    vocal 1:28–1:58
+    vocal 2:00–2:12
+    vocal 2:13–2:44
+    vocal 2:44–2:45
+  song7 Gori Nache
+    break 0:15–0:35 (20s)
+    break 1:17–1:46 (29s)
+    break 2:19–2:39 (20s)
+    break 3:21–3:32 (11s)
+    break 3:34–3:47 (13s)
+    break 4:20–4:33 (13s)
+    break 4:33–4:48 (16s)
+    break 5:21–5:48 (27s)
+    vocal 0:01–0:02
+    vocal 0:04–0:09
+    vocal 0:10–0:10
+    vocal 0:11–0:16
+    vocal 0:34–0:35
+    vocal 0:38–0:38
+    vocal 0:44–1:00
+    vocal 1:02–1:18
+    vocal 1:46–2:02
+    vocal 2:02–2:11
+    vocal 2:12–2:19
+    vocal 2:39–2:40
+    vocal 2:46–3:02
+    vocal 3:04–3:20
+    vocal 3:32–3:33
+    vocal 3:47–4:04
+    vocal 4:04–4:12
+    vocal 4:13–4:20
+    vocal 4:32–4:33
+    vocal 4:48–5:04
+    vocal 5:06–5:14
+    vocal 5:14–5:22
+    vocal 5:48–6:05
+    vocal 6:06–6:22
+  song5 SOLID BODY
+    break 0:10–0:23 (13s)
+    break 0:54–1:03 (9s)
+    break 1:50–2:00 (9s)
+    break 2:45–2:57 (11s)
+    vocal 0:04–0:11
+    vocal 0:22–0:48
+    vocal 0:49–0:53
+    vocal 1:04–1:50
+    vocal 2:00–2:19
+    vocal 2:20–2:42
+    vocal 2:42–2:46
+  song3 Hero Honda
+    instrumental breaks: none
+    vocal 0:02–0:04
+    vocal 0:04–0:07
+    vocal 0:08–0:14
+    vocal 0:15–0:17
+    vocal 0:18–1:04
+    vocal 1:05–1:08
+    vocal 1:09–1:18
+    vocal 1:18–1:52
+    vocal 1:58–2:08
+    vocal 2:08–2:36
+    vocal 2:40–2:58
+  song6 UDI UDI
+    break 0:13–0:25 (11s)
+    vocal 0:02–0:04
+    vocal 0:05–0:06
+    vocal 0:08–0:09
+    vocal 0:10–0:11
+    vocal 0:12–0:12
+    vocal 0:13–0:14
+    vocal 0:25–0:26
+    vocal 0:27–0:28
+    vocal 0:28–0:38
+    vocal 0:38–1:16
+    vocal 1:16–1:30
+    vocal 1:30–1:44
+    vocal 1:44–2:09
+    vocal 2:10–2:26
+    vocal 2:26–2:34
+  song1 52 GAJ
+    break 1:39–1:48 (9s)
+    break 2:48–3:03 (15s)
+    vocal 0:02–0:03
+    vocal 0:04–0:04
+    vocal 0:10–0:10
+    vocal 0:16–0:18
+    vocal 0:18–0:22
+    vocal 0:24–0:30
+    vocal 0:31–0:36
+    vocal 0:36–1:02
+    vocal 1:08–1:12
+    vocal 1:14–1:16
+    vocal 1:18–1:40
+    vocal 1:48–2:10
+    vocal 2:16–2:18
+    vocal 2:20–2:24
+    vocal 2:25–2:34
+    vocal 2:34–2:48
+    vocal 3:02–3:07
+    vocal 3:08–3:10
+  song4 Abhi Toh Party
+    break 0:00–0:18 (18s)
+    vocal 0:18–0:18
+    vocal 0:19–0:20
+    vocal 0:22–0:50
+    vocal 0:51–0:55
+    vocal 0:58–1:01
+    vocal 1:02–1:03
+    vocal 1:05–1:49
+    vocal 1:50–2:18
+    vocal 2:20–2:22
+    vocal 2:27–2:30
+    vocal 2:34–2:37
+    vocal 2:41–2:44
+    vocal 2:46–2:50
+    vocal 2:51–2:52
+    vocal 2:54–3:00
+    vocal 3:00–3:09
+  song4 Tu Cheez Lajwaab
+    vocal track: none, so no breaks or phrases
+  song1 yoyo
+    vocal track: none, so no breaks or phrases
+  song2 Sadi Gali
+    vocal track: none, so no breaks or phrases
+  song5 tamma
+    vocal track: none, so no breaks or phrases
+
+Proposed windows for songs with a usable grid
+  '3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016 mid_entry entry 0:00 main 1:08 [drop] preferred 2:14 [drop] max 2:37 [drop] exit other skips none
+  'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series mid_entry entry 0:01 main 0:33 [intro] preferred 1:37 [drop] max 2:09 [drop] exit other skips none
+  'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty mid_entry entry 0:00 main 0:43 [build] preferred 1:51 [drop] max 2:17 [build] exit other skips none
+  4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021 intro_entry entry 0:01 main 0:15 [verse] preferred 1:26 [drop] max 1:55 [drop] exit other skips none
+  Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series intro_entry entry 0:00 main 0:00 [intro] preferred 1:07 [drop] max 1:23 [drop] exit other skips none
+  Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit intro_entry entry 0:02 main 0:17 [drop] preferred 1:20 [drop] max 1:52 [drop] exit other skips none
+  Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music intro_entry entry 0:04 main 0:19 [intro] preferred 1:30 [drop] max 1:58 [drop] exit other skips none
+  Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash mid_entry entry 0:02 main 1:06 [intro] preferred 2:15 [build] max 2:42 [build] exit other skips none
+  Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song mid_entry entry 0:00 main 0:55 [intro] preferred 2:01 [build] max 2:28 [build] exit other skips none
+  Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar intro_entry entry 0:00 main 0:00 [intro] preferred 1:06 [drop] max 1:39 [drop] exit other skips none
+  Dance Ka Bhoot - Brahmāstra ｜ Ranbir Kapoor ｜ Alia Bhatt ｜ Pritam ｜ Arijit Singh ｜ Amitabh B. intro_entry entry 0:00 main 0:14 [intro] preferred 1:25 [drop] max 1:53 [build] exit other skips none
+  Daru Badnaam ｜ Kamal Kahlon & Param Singh ｜ Official Video ｜ Pratik Studio ｜ Latest Punjabi Songs mid_entry entry 0:32 main 1:15 [intro] preferred 2:19 [drop] max 2:38 [drop] exit other skips none
+  Dhai Litre Dudh Gelya 12 Tikkad Khau Su - NDJ Music - Most Popular  Haryanvi Folk Song 2024 intro_entry entry 0:04 main 0:19 [drop] preferred 1:21 [drop] max 1:52 [drop] exit other skips none
+  DHOL JAGEERO DA (OLD CUT) - PANJABI MC FT. MASTER SALEEM (2003) intro_entry entry 0:05 main 0:14 [verse] preferred 1:17 [drop] max 1:51 [drop] exit other skips none
+  DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh mid_entry entry 0:00 main 0:44 [build] preferred 1:45 [drop] max 2:22 [verse] exit other skips none
+  Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits intro_entry entry 0:01 main 0:01 [intro] preferred 1:06 [build] max 1:26 [build] exit other skips none
+  Dilliwali Girlfriend Full Song Yeh Jawaani Hai Deewani ｜ Ranbir Kapoor, Deepika Padukone ｜ Pritam intro_entry entry 0:00 main 0:27 [verse] preferred 1:34 [build] max 2:00 [build] exit other skips none
+  Dilruba O Ruba intro_entry entry 0:00 main 0:00 [intro] preferred 1:03 [drop] max 1:24 [drop] exit other skips none
+  Dope Shope (Official Video) ｜ Yo Yo Honey Singh & Deep Money ｜ International Villager ｜ Superhit intro_entry entry 0:01 main 0:15 [build] preferred 1:26 [drop] max 1:54 [drop] exit other skips none
+  Fortuner (Official Video) Gulshan Music,Jaat Nia,Ruchika Jangid ｜ New Haryanvi Songs Haryanavi 2026 intro_entry entry 0:05 main 0:15 [intro] preferred 1:25 [drop] max 1:44 [drop] exit other skips none
+  Full Video： 'Oh Girl You're Mine'｜  Housefull ｜ Akshay Kumar, Deepika Padukone ｜ Shankar- Ehsaan-Loy intro_entry entry 0:02 main 0:15 [intro] preferred 1:21 [drop] max 1:54 [drop] exit other skips none
+  Gori Nache Re Nagori Nache intro_entry entry 0:00 main 0:10 [intro] preferred 1:14 [build] max 1:39 [build] exit other skips none
+  Hat Ja Tau Pachhe Ne ｜ #Vikas Kumar ｜ Trending DJ Song ｜ Superhit Haryanvi Song ｜ #NDJ Music intro_entry entry 0:01 main 0:19 [intro] preferred 1:26 [drop] max 1:53 [build] exit other skips none
+  HIGH HEELS OFFICIAL VIDEO - JAZ DHAMI FT YO YO HONEY SINGH mid_entry entry 0:02 main 0:46 [intro] preferred 2:14 [drop] max 2:14 [drop] exit other skips none
+  Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani mid_entry entry 0:00 main 1:35 [intro] preferred 2:42 [verse] max 3:10 [verse] exit other skips none
+  Hookah Bar Lyrics - Khiladi 786 ｜ Himesh Reshammiya, Aaman Trikha, Vineet Singh intro_entry entry 0:00 main 0:30 [intro] preferred 1:43 [verse] max 1:58 [verse] exit other skips none
+  Imran Khan - Amplifier (Official Music Video) intro_entry entry 0:03 main 0:03 [intro] preferred 1:12 [build] max 1:35 [build] exit other skips none
+  JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music mid_entry entry 0:00 main 0:45 [drop] preferred 1:55 [drop] max 2:24 [drop] exit other skips none
+  Just Chill Full HD Video Song ｜ Maine Pyaar Kyun Kiya ｜ Salmaan Khan ｜ Katreena Kaif intro_entry entry 0:00 main 0:15 [intro] preferred 1:16 [drop] max 1:45 [drop] exit other skips none
+  Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S mid_entry entry 0:03 main 1:13 [drop] preferred 2:24 [drop] max 2:42 [drop] exit other skips none
+  Kajra Re ｜ Full Song ｜ Bunty Aur Babli ｜ Aishwarya, Abhishek, Amitabh Bachchan ｜ Shankar-Ehsaan-Loy mid_entry entry 0:00 main 0:47 [build] preferred 1:48 [drop] max 2:18 [drop] exit other skips none
+  KAMAR DJ PE (Lyrical Video) Bali Sharma ｜ Manish Sonipat Aala ｜ Ishika Rajput ｜ Haryanvi Song 2026 intro_entry entry 0:01 main 0:01 [intro] preferred 1:35 [drop] max 1:35 [drop] exit other skips none
+  Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya intro_entry entry 0:00 main 0:30 [intro] preferred 1:43 [drop] max 1:58 [drop] exit other skips none
+  Lamba Lamba Ghunghat (Official Video) Ajay Hooda ｜ Kavita Joshi ｜ New Haryanvi Songs Haryanavi 2024 intro_entry entry 0:05 main 0:21 [drop] preferred 1:25 [drop] max 1:57 [drop] exit other skips none
+  Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song intro_entry entry 0:04 main 0:04 [intro] preferred 1:09 [drop] max 1:44 [outro] exit other skips none
+  Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music mid_entry entry 0:07 main 1:10 [drop] preferred 2:13 [drop] max 2:45 [outro] exit other skips none
+  Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music mid_entry entry 0:03 main 0:42 [drop] preferred 1:44 [drop] max 2:15 [drop] exit other skips none
+  Lyrical ： AAPKA KYA HOGA (DHANNO) ｜ Housefull ｜ Akshay Kumar ｜ Mika Singh, Sunidhi Chauhan intro_entry entry 0:03 main 0:24 [intro] preferred 1:24 [drop] max 1:56 [drop] exit other skips none
+  Nagin Dance - 8K⧸4K Music Video ｜ Anmol Malik ｜ Maryam Zakaria & Scarlett Wilson ｜ Bajatey Raho intro_entry entry 0:00 main 0:14 [intro] preferred 1:25 [build] max 1:53 [outro] exit other skips none
+  Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka intro_entry entry 0:00 main 0:13 [intro] preferred 1:20 [drop] max 1:43 [build] exit other skips none
+  Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal intro_entry entry 0:04 main 0:18 [drop] preferred 1:57 [drop] max 1:57 [drop] exit other skips none
+  Queen： London Thumakda Full Video Song ｜ Kangana Ranaut, Raj Kumar Rao mid_entry entry 0:00 main 0:44 [drop] preferred 1:48 [build] max 2:19 [drop] exit other skips none
+  Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019 mid_entry entry 0:00 main 0:51 [intro] preferred 1:53 [drop] max 2:25 [drop] exit other skips none
+  Sapna Super Hit Song Teri Aakhya Ka Yo Kajal ｜ Lyrics Video ｜ New Haryanvi Song 2018 ｜ Sonotek intro_entry entry 0:00 main 0:14 [verse] preferred 1:36 [drop] max 1:50 [drop] exit other skips none
+  song1 52 GAJ intro_entry entry 0:00 main 0:23 [intro] preferred 1:33 [drop] max 1:33 [drop] exit vocal_phrase_end skips none
+  song1 yoyo intro_entry entry 0:00 main 0:00 [none] preferred 1:40 [none] max 1:40 [none] exit other skips none
+  song2 Fortuner intro_entry entry 0:05 main 0:17 [drop] preferred 1:27 [drop] max 1:27 [drop] exit vocal_phrase_end skips none
+    compared with window 3 start +6.24s (+3.59 bars) end +16.72s (+9.62 bars)
+  song2 Sadi Gali intro_entry entry 0:01 main 0:15 [drop] preferred 1:29 [drop] max 1:44 [build] exit other skips none
+  song3 Hero Honda mid_entry entry 0:06 main 0:56 [drop] preferred 2:16 [outro] max 2:16 [outro] exit vocal_phrase_end skips none
+    compared with window 2 start +37.50s (+18.75 bars) end +35.50s (+17.75 bars)
+  song3 Kajra Re intro_entry entry 0:00 main 0:00 [none] preferred 1:40 [none] max 1:40 [none] exit other skips none
+  song4 Abhi Toh Party intro_entry entry 0:00 main 0:00 [intro] preferred 0:57 [build] max 0:57 [build] exit vocal_phrase_end skips none
+  song4 Tu Cheez Lajwaab mid_entry entry 0:07 main 0:42 [intro] preferred 1:43 [drop] max 2:14 [drop] exit other skips none
+  song5 SOLID BODY intro_entry entry 0:03 main 0:32 [intro] preferred 1:49 [drop] max 1:49 [drop] exit vocal_phrase_end skips 0:54–1:03
+    compared with window 1 start +19.94s (+10.55 bars) end +26.42s (+13.98 bars)
+  song5 tamma intro_entry entry 0:00 main 0:00 [none] preferred 1:40 [none] max 1:40 [none] exit other skips none
+  song6 UDI UDI intro_entry entry 0:00 main 0:15 [intro] preferred 1:17 [drop] max 1:45 [drop] exit vocal_phrase_end skips none
+  song7 Gori Nache intro_entry entry 0:00 main 0:10 [intro] preferred 1:14 [drop] max 1:14 [drop] exit vocal_phrase_end skips 0:15–0:35
+    compared with window 4 start +0.02s (+0.01 bars) end -9.70s (-5.58 bars)
+  Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song mid_entry entry 0:14 main 0:45 [intro] preferred 1:46 [drop] max 2:17 [drop] exit other skips none
+  Tesher - Jalebi Baby (Original Version) (Official Lyric Video) mid_entry entry 0:01 main 0:42 [drop] preferred 1:44 [drop] max 2:05 [verse] exit other skips none
+  The Disco Song Full Song - SOTY｜Alia Bhatt,Sidharth Malhotra,Varun Dhawan｜Sunidhi Chauhan intro_entry entry 0:06 main 0:20 [verse] preferred 1:34 [build] max 1:49 [build] exit other skips none
+  White Brown Black - Avvy Sra ｜ Karan Aujla ｜ Jaani ｜ Amanninder Singh ｜ Desi Melodies mid_entry entry 0:02 main 0:34 [intro] preferred 1:39 [drop] max 2:11 [outro] exit other skips none
+  ओल्हा में पटोला Olha Song हाय हाय मरजाणी Ajay Hooda ｜ Masoom Sharma ｜ Pooja Hooda ｜ Haryanvi DJ Song intro_entry entry 0:05 main 0:20 [intro] preferred 1:34 [drop] max 1:48 [drop] exit other skips none
+  तागड़ी # Tagdi # Ajay Hooda # New DJ Song 2018 # Gagan & Anu Kadyan # Mor Music mid_entry entry 0:05 main 0:37 [intro] preferred 1:39 [drop] max 2:13 [drop] exit other skips none
+
+Hold-out songs are not used to choose the rule. Closeness only:
+  no hold-out song has an annotation
+
+Songs without has_usable_grid
+  Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy
+  Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul
+  Full Song： Garmi ｜ Street Dancer 3D ｜ Varun D, Nora F, Badshah, Neha K ｜ Remo D
+  Haldi Lagegi Kangna Bandhega
+  Le Le Maza Le Full Video Song ｜ Salman Khan ｜ Wanted ｜ Ayesha Takia ｜ Sajid -Wajid
+  Lyrical： Hum Toh Hain Cappuccino (U.P. Bihar Lootne) ｜ Kyaa Super Kool Hain Hum
+  Naacho Naacho (Full Video) RRR - NTR, Ram Charan ｜ M M Kreem ｜ SS Rajamouli ｜ Vishal Mishra & Rahul
+  song1 52 GAJ
+  song1 yoyo
+  song2 Fortuner
+  song3 Hero Honda
+  song3 Kajra Re
+  song4 Abhi Toh Party
+  song4 Tu Cheez Lajwaab
+  song5 SOLID BODY
+  song5 tamma
+  song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚
+  song6 UDI UDI
+  song7 Gori Nache
+  Vishal & Shekhar, Shahid Mallya, Nisha Mascarenhas, Marianne D'cruz Aiman - Kukkad
+  गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori
+
+Skip cuts
+  song2 Fortuner: cut 1:10 to 1:27, 10 bars, fade 0.87s, context 30.0s before and 30.0s after
+    C:\Users\Unnati computers\Desktop\self project\Projects\Music AI\data\output\skip-song2-fortuner-context.wav
+  song7 Gori Nache: cut 0:22 to 0:29, 4 bars, fade 0.87s, context 22.2s before and 30.0s after
+    C:\Users\Unnati computers\Desktop\self project\Projects\Music AI\data\output\skip-song7-gori-nache-context.wav

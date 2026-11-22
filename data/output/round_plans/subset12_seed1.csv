@@ -1,0 +1,46 @@
+round,order,song,window_start,window_end,bars,entry_type,entry_move,transition_seconds,stretch_outgoing_percent,stretch_incoming_percent,entry_ratio,exit_ratio,glide_bars,max_tempo_change_percent_per_beat,beat_lock_max_ms,beat_lock_median_ms,entry_point,main_start
+1,1,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:00,01:46,68.1,intro,,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,19.76,32.06
+1,2,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:22,01:34,41.3,intro,long_crossfade,12.48,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,50.0,0.28,34.14
+1,3,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:32,45.2,intro,echo_cut_drop,12.26,0.00,0.00,1.0000,1.0000,0.00,0.000,190.0,90.0,0.04,0.04
+1,4,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:33,45.9,intro,echo_cut_drop,12.20,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,40.0,1.40,1.40
+1,5,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:35,46.2,intro,echo_cut_drop,12.00,-1.39,1.43,1.0000,1.0000,0.00,0.000,160.0,70.0,0.14,0.14
+1,6,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:19,44.9,intro,echo_cut_drop,12.34,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,2.46,2.46
+1,7,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:01,01:31,53.9,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,90.0,0.28,11.46
+1,8,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:29,02:43,46.9,intro,long_crossfade,11.59,0.00,0.00,1.0000,1.0000,0.00,0.000,190.0,60.0,0.28,40.36
+1,9,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:34,50.5,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,120.0,4.34,9.72
+1,10,"Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul.mp3",00:10,01:47,53.5,intro,echo_cut_drop,12.44,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,80.0,1.04,22.28
+1,11,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:16,42.0,intro,echo_cut_drop,12.72,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,120.0,1.16,1.16
+1,12,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:36,46.4,intro,long_crossfade,2.00,0.00,0.00,1.0000,1.0000,0.00,0.000,110.0,60.0,1.52,5.00
+2,13,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:32,45.2,intro,echo_cut_drop,12.00,-0.84,0.85,1.0000,1.0000,0.00,0.000,216.4,116.4,0.04,0.04
+2,14,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:22,01:34,41.2,intro,long_crossfade,12.20,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,60.0,0.28,34.14
+2,15,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:33,45.7,intro,long_crossfade,12.26,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,110.0,1.40,1.40
+2,16,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:02,01:29,53.0,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,0.28,11.46
+2,17,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:20,01:47,55.3,intro,echo_cut_drop,11.59,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,40.0,19.76,32.06
+2,18,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:16,42.2,intro,long_crossfade,12.48,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,120.0,1.16,1.16
+2,19,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:33,50.0,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,40.0,10.0,4.34,9.72
+2,20,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:23,47.0,intro,echo_cut_drop,12.44,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,2.46,2.46
+2,21,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:36,46.4,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,90.0,0.14,0.14
+2,22,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:28,02:47,48.6,intro,echo_cut_drop,12.34,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,50.0,0.28,40.36
+2,23,"Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul.mp3",00:11,01:49,54.3,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,310.0,90.0,1.04,22.28
+3,24,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:31,44.7,intro,echo_cut_drop,12.72,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,120.0,0.04,0.04
+3,25,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:01,01:30,53.3,intro,long_crossfade,9.94,0.00,0.00,1.0000,1.0000,0.00,0.000,190.0,70.0,0.28,11.46
+3,26,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:33,45.8,intro,echo_cut_drop,11.59,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,80.0,1.40,1.40
+3,27,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:20,01:47,55.7,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,120.0,19.76,32.06
+3,28,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:23,47.0,intro,echo_cut_drop,12.48,0.00,0.00,1.0000,0.9821,8.00,0.088,190.0,90.0,2.46,2.46
+3,29,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:25,47.1,intro,echo_cut_drop,12.00,-1.79,1.86,1.0186,1.0000,8.00,0.091,41.4,12.0,1.16,1.16
+3,30,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:22,01:34,41.3,intro,echo_cut_drop,12.45,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,160.0,0.28,34.14
+3,31,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:24,40.9,intro,long_crossfade,12.26,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,120.0,0.14,0.14
+3,32,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:38,47.3,intro,echo_cut_drop,2.00,0.00,0.00,1.0000,1.0000,0.00,0.000,30.0,20.0,1.52,5.00
+3,33,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:28,02:42,46.8,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,70.0,0.28,40.36
+3,34,Bahu Kale Ki ｜｜ Ajay Hooda ｜｜ Gajender Phogat & Anu Kadyan ｜｜ New D J song 2018 ｜｜ Mor Music.mp3,00:04,01:32,49.1,intro,echo_cut_drop,5.33,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,160.0,4.34,9.72
+4,35,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:01,01:32,45.2,intro,echo_cut_drop,12.44,0.00,0.00,1.0000,1.0000,0.00,0.000,220.0,120.0,1.40,1.40
+4,36,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:33,45.5,intro,echo_cut_drop,12.00,-0.84,0.85,1.0000,1.0000,0.00,0.000,147.1,67.1,0.04,0.04
+4,37,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:34,45.7,intro,echo_cut_drop,12.20,0.00,0.00,1.0000,1.0000,0.00,0.000,130.0,30.0,0.14,0.14
+4,38,"'Main Aai Hoon U.P. Bihar Lootne'Lyrical Video｜Shool ｜Sapna Awasthi,Chetan Shashitall ｜Shilpa Shetty.mp3",00:22,01:33,40.8,intro,long_crossfade,12.34,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,100.0,0.28,34.14
+4,39,Bandook Chalgi ｜ Bandook 2 ｜ Sapna Choudhary ｜ Narender Bhagana ｜ Yaar Badmash Tera Pyar Badmash.mp3,00:02,01:21,46.1,intro,echo_cut_drop,12.26,0.00,0.00,1.0000,1.0000,0.00,0.000,180.0,50.0,2.46,2.46
+4,40,Bolo Ta Ra Ra (Lyrical) Daler Mehndi ｜ Punjabi Pop Song ｜ Superhit Punjabi Party Song.mp3,00:02,01:29,53.0,intro,echo_cut_drop,9.94,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,120.0,0.28,11.46
+4,41,'3 Peg Sharry Mann' (Full Video) ｜ Mista Baaz ｜ Parmish Verma ｜ Ravi Raj ｜ Latest Punjabi Songs 2016.mp3,00:29,02:46,47.9,intro,long_crossfade,11.59,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,0.28,40.36
+4,42,Byah Di Anpadh Hali Ke (Original) ｜ Byah Di Anpadh Hali ke (Original) ｜ Gujjar Boy.mp3,00:21,01:36,48.1,intro,echo_cut_drop,11.43,0.00,0.00,1.0000,1.0000,0.00,0.000,170.0,70.0,19.76,32.06
+4,43,Angreji Beat (Lyrical Video)： Yo Yo Honey Singh ｜ Gippy Grewal ｜ Rimpy Prince ｜ Veet Baljit.mp3,00:03,01:39,47.9,intro,echo_cut_drop,2.00,0.00,0.00,1.0000,1.0000,0.00,0.000,120.0,100.0,1.52,5.00
+4,44,4 Peg (Official Video) Gurmeet Bhadana ｜ Totaram Sondhiya ｜ Haryanvi Songs Haryanavi 2021.mp3,00:01,01:24,46.5,intro,long_crossfade,12.00,0.00,0.00,1.0000,1.0000,0.00,0.000,210.0,120.0,1.16,1.16
+4,45,"Chikni Chameli - Full Video ｜ Agneepath ｜ Katrina, Hrithik ｜ Shreya ｜ Ajay-Atul.mp3",00:10,01:35,46.7,intro,echo_cut_drop,12.45,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,100.0,1.04,22.28

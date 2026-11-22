@@ -1,0 +1,159 @@
+Step 8B pairs, rendered by the live planner
+
+01_solid_into_udi.wav  L 11.34s  entry 0.04  takeover 0.04
+song5 SOLID BODY.mp3 -> song6 UDI UDI.mp3
+  A exit 1:30 (51%)  section drop  vocals yes
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move lowcut_layer_bass_swap  stretch A -0.4%  B +0.4%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+02_hero_into_solid.wav  L 12.00s  entry 2.62  takeover 2.62
+song3 Hero Honda.mp3 -> song5 SOLID BODY.mp3
+  A exit 1:57 (65%)  section outro  vocals no
+  B entry 0:03 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move filter_sweep_bass_kill_drop  stretch A +2.9%  B -2.8%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+03_fortuner_into_gori.wav  L 12.17s  entry 0.00  takeover 0.00
+song2 Fortuner.mp3 -> song7 Gori Nache.mp3
+  A exit 1:40 (58%)  section drop  vocals yes
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+04_52gaj_into_solid.wav  L 13.09s  entry 2.62  takeover 2.62
+song1 52 GAJ.mp3 -> song5 SOLID BODY.mp3
+  A exit 1:55 (60%)  section drop  vocals yes
+  B entry 0:03 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+05_fortuner_into_hero.wav  L 12.17s  entry 5.64  takeover 19.50
+song2 Fortuner.mp3 -> song3 Hero Honda.mp3
+  A exit 1:40 (58%)  section drop  vocals yes
+  B entry 0:07 (4%)  section intro  vocals yes
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+06_solid_into_abhi.wav  L 11.34s  entry 0.14  takeover 0.14
+song5 SOLID BODY.mp3 -> song4 Abhi Toh Party.mp3
+  A exit 1:30 (51%)  section drop  vocals yes
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move filter_sweep_bass_kill_drop  stretch A +3.3%  B -3.1%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+07_lambi_into_tu_cheez.wav  L 13.09s  entry 6.98  takeover 6.98
+Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3 -> song4 Tu Cheez Lajwaab.mp3
+  A exit 1:47 (63%)  section outro  vocals no
+  B entry 0:07 (4%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+08_tu_cheez_into_lambi.wav  L 11.52s  entry 4.12  takeover 4.12
+song4 Tu Cheez Lajwaab.mp3 -> Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3
+  A exit 1:37 (52%)  section drop  vocals no
+  B entry 0:04 (2%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+09_left_right_into_yoyo.wav  L 12.77s  entry 0.06  takeover 0.06
+Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3 -> song1 yoyo.mp3
+  A exit 2:01 (53%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +3.2%  B -3.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+10_oh_ho_into_gori_nagori.wav  L 11.58s  entry 0.78  takeover 0.78
+Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka.mp3 -> गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori.mp3
+  A exit 1:19 (53%)  section drop  vocals no
+  B entry 0:01 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move filter_sweep_bass_kill_drop  stretch A +0.0%  B -0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+
+Twelve joins from the live planner, seed 8
+
+11_long-crossfade.wav  L 5.54s  entry 0.58  takeover 6.12
+Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3 -> song2 Sadi Gali.mp3
+  A exit 1:12 (30%)  section intro  vocals no
+  B entry 0:01 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:46, B 0:46 to 1:26
+12_long-crossfade.wav  L 12.92s  entry 0.04  takeover 0.04
+song2 Sadi Gali.mp3 -> Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3
+  A exit 1:32 (42%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+13_echo-cut-drop.wav  L 12.20s  entry 0.06  takeover 0.06
+Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3 -> song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3
+  A exit 1:33 (45%)  section verse  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+14_long-crossfade.wav  L 11.33s  entry 0.06  takeover 0.06
+song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3 -> song1 yoyo.mp3
+  A exit 1:42 (59%)  section outro  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+15_long-crossfade.wav  L 12.00s  entry 0.78  takeover 0.78
+song1 yoyo.mp3 -> Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3
+  A exit 1:46 (50%)  section outro  vocals no
+  B entry 0:01 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+16_lowcut-layer-bass-swap.wav  L 13.33s  entry 1.04  takeover 1.04
+Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3 -> Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3
+  A exit 2:02 (67%)  section build  vocals no
+  B entry 0:01 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +1.7%  B -1.6%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+17_long-crossfade.wav  L 12.91s  entry 0.10  takeover 32.38
+Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3 -> DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3
+  A exit 1:59 (63%)  section verse  vocals no
+  B entry 0:19 (10%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+18_lowcut-layer-bass-swap.wav  L 11.42s  entry 0.14  takeover 0.14
+DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3 -> Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3
+  A exit 2:16 (70%)  section verse  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +5.5%  B -5.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+19_lowcut-layer-bass-swap.wav  L 12.34s  entry 7.36  takeover 7.36
+Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3 -> Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3
+  A exit 1:34 (43%)  section drop  vocals no
+  B entry 0:07 (4%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +2.3%  B -2.2%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+20_filter-sweep-bass-kill-drop.wav  L 11.80s  entry 2.62  takeover 2.62
+Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3 -> song5 SOLID BODY.mp3
+  A exit 1:38 (52%)  section drop  vocals no
+  B entry 0:03 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move filter_sweep_bass_kill_drop  stretch A +2.0%  B -2.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+21_long-crossfade.wav  L 11.34s  entry 0.50  takeover 0.50
+song5 SOLID BODY.mp3 -> Ruchika Jangid ｜ Aankh Ladgi ｜ Mashup ｜ Latest New haryanvi Songs haryanvi 2019.mp3
+  A exit 1:52 (63%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+22_buildup-drop.wav  L 12.40s  entry 3.70  takeover 3.70
+song4 Abhi Toh Party.mp3 -> Pink Lips Full Video Song ｜ Sunny Leone ｜ Hate Story 2 ｜ Meet Bros Anjjan Feat Khushboo Grewal.mp3
+  A exit 1:05 (35%)  section build  vocals yes
+  B entry 0:04 (2%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move buildup_drop  stretch A +0.2%  B -0.2%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32

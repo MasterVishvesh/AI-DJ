@@ -1,0 +1,15 @@
+round,order,song,window_start,window_end,bars,entry_type,entry_move,transition_seconds,stretch_outgoing_percent,stretch_incoming_percent,entry_ratio,exit_ratio,glide_bars,max_tempo_change_percent_per_beat,beat_lock_max_ms,beat_lock_median_ms,entry_point,main_start
+1,1,'Gallan Goodiyaan' Full VIDEO Song ｜ Dil Dhadakne Do ｜ T-Series.mp3,00:00,01:37,48.3,intro,,0.00,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,1.40,1.40
+1,2,Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3,00:00,01:33,45.8,intro,echo_cut_drop,4.00,0.00,1.70,1.0170,1.0000,8.00,0.083,25.9,7.1,0.04,0.04
+1,3,song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3,00:00,01:41,44.8,intro,echo_cut_drop,4.00,0.00,0.00,1.0000,1.0000,0.00,0.000,140.0,120.0,0.06,0.06
+1,4,song1 yoyo.mp3,00:00,01:35,39.6,intro,lowcut_layer_bass_swap,4.00,0.00,5.95,1.0595,1.0000,8.00,0.292,15.7,8.9,0.06,0.06
+1,5,"DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3",00:28,01:58,39.3,intro,echo_cut_drop,4.00,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,120.0,0.10,32.38
+1,6,Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3,00:00,01:32,44.8,intro,echo_cut_drop,4.00,0.00,0.00,1.0000,1.0000,0.00,0.000,200.0,100.0,0.14,0.14
+1,7,Latest 2016 Moka Soka ｜ Ajay Hooda ｜ New Song ｜ Raju & Anu Kadyan ｜ Mor Music.mp3,00:07,02:36,75.4,intro,filter_sweep_bass_kill_drop,4.11,0.00,-4.37,0.9563,1.0000,8.00,0.214,10.4,5.2,7.36,7.36
+1,8,Suthri Si Chhori (Full Song) ： Mukesh Foji ｜  Ajay Hooda ｜ Arju Dhillon ｜ Haryanvi Song.mp3,00:14,01:38,44.1,intro,echo_cut_drop,3.93,0.00,-2.40,0.9760,1.0000,8.00,0.118,35.9,24.1,13.88,13.88
+1,9,"Laal Peeli Akhiyaan (Full Video) Shahid Kapoor,Kriti,Tanishq,Romy ｜ Teri Baaton Mein Aisa Uljha Jiya.mp3",00:00,01:19,42.6,intro,echo_cut_drop,9.60,0.00,-3.85,0.9615,1.0000,8.00,0.189,22.5,4.5,0.04,0.04
+1,10,JALSA 2.0 ｜ Akshay K & Parineeti C ｜ Satinder Sartaaj ｜ Prem&Hardeep ｜ Mission Raniganj ｜Jjust Music.mp3,00:00,01:46,57.5,intro,filter_sweep_bass_kill_drop,3.69,0.00,0.00,1.0000,1.0000,0.00,0.000,0.0,0.0,0.24,0.24
+1,11,song5 SOLID BODY.mp3,00:03,01:48,55.6,intro,echo_cut_drop,14.77,0.00,2.38,1.0238,1.0000,8.00,0.117,21.5,7.5,2.62,2.62
+1,12,"Kabootar - Renuka Panwar, Pranjal Dahiya, Vivek, Surender Romio, Aman Jaji, Rakesh Majreya, Sahil S.mp3",00:03,01:23,36.0,intro,echo_cut_drop,4.00,0.00,0.00,1.0000,1.0000,0.00,0.000,240.0,100.0,3.24,3.24
+1,13,song3 Kajra Re.mp3,00:30,01:54,33.5,intro,echo_cut_drop,4.00,0.00,0.00,1.0000,1.0000,0.00,0.000,160.0,60.0,0.10,34.42
+1,14,Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3,00:04,02:08,48.7,intro,echo_cut_drop,5.01,0.00,1.95,1.0195,1.0000,8.00,0.096,48.5,14.3,3.30,3.30

@@ -1,0 +1,6 @@
+# Step 6 only. Torch is already the CPU build from Step 2.
+# Do not let this install replace it:
+#
+#   python -m pip install transformers==5.23.0 --upgrade-strategy only-if-needed
+
+transformers==5.23.0

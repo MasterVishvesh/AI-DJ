@@ -1,0 +1,6 @@
+# Step 5 only. Torch is already the CPU build from Step 2.
+# Do not let this install replace it:
+#
+#   python -m pip install demucs --upgrade-strategy only-if-needed
+
+demucs==4.1.0

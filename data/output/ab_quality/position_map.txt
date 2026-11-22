@@ -1,0 +1,115 @@
+old  fixed_10_15  meet_middle
+old-01.wav  L 5.54s  entry 0.58  takeover 6.12
+Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3 -> song2 Sadi Gali.mp3
+  A exit 1:15 (31%)  section intro  vocals no
+  B entry 0:01 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:46, B 0:46 to 1:26
+old-02.wav  L 12.92s  entry 0.04  takeover 0.04
+song2 Sadi Gali.mp3 -> Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3
+  A exit 1:32 (42%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+old-03.wav  L 12.20s  entry 0.06  takeover 0.06
+Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3 -> song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3
+  A exit 1:32 (45%)  section verse  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+old-04.wav  L 11.33s  entry 0.06  takeover 0.06
+song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3 -> song1 yoyo.mp3
+  A exit 1:43 (60%)  section outro  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+old-05.wav  L 12.00s  entry 0.78  takeover 0.78
+song1 yoyo.mp3 -> Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3
+  A exit 1:48 (51%)  section outro  vocals no
+  B entry 0:01 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:52, B 0:52 to 1:32
+old-06.wav  L 13.33s  entry 1.04  takeover 1.04
+Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3 -> Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3
+  A exit 2:15 (75%)  section build  vocals yes
+  B entry 0:01 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +0.0%  B -3.2%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+old-07.wav  L 12.91s  entry 0.10  takeover 32.38
+Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3 -> DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3
+  A exit 1:57 (61%)  section verse  vocals no
+  B entry 0:19 (10%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+old-08.wav  L 11.42s  entry 0.14  takeover 0.14
+DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3 -> Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3
+  A exit 2:08 (66%)  section drop  vocals yes
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:51, B 0:51 to 1:31
+
+new  by_move  a_master
+new-01.wav  L 4.00s  entry 0.58  takeover 6.12
+Ho Jayegi Balle Balle - Daler Mehndi ｜ Official Video ｜ Jawahar Wattal ｜ Pravin Mani.mp3 -> song2 Sadi Gali.mp3
+  A exit 1:13 (30%)  section intro  vocals no
+  B entry 0:02 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24
+new-02.wav  L 4.00s  entry 0.04  takeover 0.04
+song2 Sadi Gali.mp3 -> Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3
+  A exit 1:23 (38%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24
+new-03.wav  L 4.00s  entry 0.06  takeover 0.06
+Afghan Jalebi (Ya Baba) FULL VIDEO Song ｜ Phantom ｜ Saif Ali Khan Katrina Kaif Pritam Asrar T-Series.mp3 -> song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3
+  A exit 1:24 (41%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24
+new-04.wav  L 4.00s  entry 0.06  takeover 0.06
+song6 k𝐚𝐥𝐚c𝐡𝐚𝐬𝐡𝐦𝐚.mp3 -> song1 yoyo.mp3
+  A exit 1:36 (55%)  section outro  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24
+new-05.wav  L 4.00s  entry 0.78  takeover 0.78
+song1 yoyo.mp3 -> Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3
+  A exit 1:40 (47%)  section verse  vocals no
+  B entry 0:01 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24
+new-06.wav  L 13.33s  entry 1.04  takeover 1.04
+Dil Lutiya ｜ Jazzy B ｜ Ft. Apache Indian ｜ Sukshinder ｜ Romeo ｜ Jihne Mera Dil Luteya ｜ Punjabi Hits.mp3 -> Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3
+  A exit 2:15 (75%)  section build  vocals yes
+  B entry 0:01 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +0.0%  B -3.2%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:53, B 0:53 to 1:33
+new-07.wav  L 4.00s  entry 0.10  takeover 32.38
+Tesher - Jalebi Baby (Original Version) (Official Lyric Video).mp3 -> DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3
+  A exit 1:48 (57%)  section drop  vocals no
+  B entry 0:28 (15%)  section intro  vocals yes
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24
+new-08.wav  L 4.00s  entry 0.14  takeover 0.14
+DIL CHEEZ TUJHE DEDI Full Video Song ｜ AIRLIFT ｜ Akshay Kumar ｜ Ankit Tiwari, Arijit Singh.mp3 -> Character Dheela (Full Song) ｜ Ready I Salman Khan I Zarine Khan ｜ Pritam ｜ Neeraj Shridhar.mp3
+  A exit 2:01 (62%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:40, overlap 0:40 to 0:44, B 0:44 to 1:24

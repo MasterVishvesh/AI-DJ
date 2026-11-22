@@ -1,0 +1,10 @@
+# Step 2 only. CPU PyTorch, because this machine has no NVIDIA GPU.
+# Install from the CPU index first so a later install does not swap in CUDA:
+#
+#   python -m pip install torch==2.15.0+cpu torchaudio==2.11.1+cpu --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install beat-this==1.1.0
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchaudio==2.11.1+cpu
+beat-this==1.1.0

@@ -1,0 +1,15 @@
+queue songs              74
+state bytes              15931
+socket bytes             3681
+messages per second      1.98
+bytes per second         7273.1
+play next state ms       8.9
+play next audio ms       -1.0
+skip state ms            55.4
+skip audio ms            2584.0
+stems on wall s          1098.5
+stems on cpu load        2.58
+stems on ahead min s     16.65
+stems on ahead median s  70.11
+stems on underruns       0
+stems on fallbacks       0

@@ -1,0 +1,9 @@
+queue songs          74
+state bytes          15853
+socket bytes         14586
+messages per second  3.88
+bytes per second     61491.2
+play next state ms   7.0
+play next audio ms   16041.1
+skip state ms        26.4
+skip audio ms        11326.6

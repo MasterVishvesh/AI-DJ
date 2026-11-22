@@ -1,0 +1,89 @@
+song5 SOLID BODY.mp3 -> song6 UDI UDI.mp3
+  A exit 2:46 (94%)  section outro  vocals yes
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move lowcut_layer_bass_swap  stretch A -0.4%  B +0.4%  meeting 126.5
+  context A 0:00 to 0:30, overlap 0:30 to 0:36, B 0:36 to 1:06
+  peak 0.990
+  wrote 01_solid_into_udi-moves-context.wav
+
+song3 Hero Honda.mp3 -> song5 SOLID BODY.mp3
+  A exit 2:38 (89%)  section outro  vocals no
+  B entry 0:03 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move filter_sweep_bass_kill_drop  stretch A +2.9%  B -2.8%  meeting 123.5
+  context A 0:00 to 0:30, overlap 0:30 to 0:33, B 0:33 to 1:03
+  peak 0.680
+  wrote 02_hero_into_solid-moves-context.wav
+
+song2 Fortuner.mp3 -> song7 Gori Nache.mp3
+  A exit 2:22 (83%)  section drop  vocals yes
+  B entry 1:39 (26%)  section drop  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A -0.0%  B +0.0%  meeting 138.1
+  context A 0:00 to 0:30, overlap 0:30 to 0:36, B 0:36 to 1:06
+  peak 0.990
+  wrote 03_fortuner_into_gori-moves-context.wav
+
+song1 52 GAJ.mp3 -> song5 SOLID BODY.mp3
+  A exit 2:26 (76%)  section drop  vocals yes
+  B entry 0:03 (1%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro yes
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:30, overlap 0:30 to 0:32, B 0:32 to 1:02
+  peak 0.747
+  wrote 04_52gaj_into_solid-moves-context.wav
+
+song2 Fortuner.mp3 -> song3 Hero Honda.mp3
+  A exit 2:22 (83%)  section drop  vocals yes
+  B entry 0:23 (13%)  section intro  vocals yes
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:30, overlap 0:30 to 0:42, B 0:42 to 1:12
+  peak 0.672
+  wrote 05_fortuner_into_hero-moves-context.wav
+
+song5 SOLID BODY.mp3 -> song4 Abhi Toh Party.mp3
+  A exit 2:46 (94%)  section outro  vocals yes
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move filter_sweep_bass_kill_drop  stretch A +3.3%  B -3.1%  meeting 131.2
+  context A 0:00 to 0:30, overlap 0:30 to 0:33, B 0:33 to 1:03
+  peak 0.891
+  wrote 06_solid_into_abhi-moves-context.wav
+
+Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3 -> song4 Tu Cheez Lajwaab.mp3
+  A exit 2:21 (84%)  section outro  vocals no
+  B entry 0:07 (4%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move echo_cut_drop  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:30, overlap 0:30 to 0:32, B 0:32 to 1:02
+  peak 0.679
+  wrote 07_lambi-lambi-chhori-pardeep-b-into-song4-tu-cheez-lajwaab-moves-context.wav
+
+song4 Tu Cheez Lajwaab.mp3 -> Lambi Lambi Chhori ： Pardeep Boora ｜ Pooja Hooda ｜ Ashoka Deswal ｜ Parul Khatri ｜ Haryanvi Song.mp3
+  A exit 2:54 (92%)  section outro  vocals no
+  B entry 0:04 (2%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move long_crossfade  stretch A +0.0%  B +0.0%  meeting none
+  context A 0:00 to 0:30, overlap 0:30 to 0:42, B 0:42 to 1:12
+  peak 0.772
+  wrote 08_song4-tu-cheez-lajwaab-into-lambi-lambi-chhori-pardeep-b-moves-context.wav
+
+Left Right (Official Video) Ajay Hooda & Neha Rana ｜｜ S Surila ｜｜ New Haryanvi Song 2020 ｜ Mor Music.mp3 -> song1 yoyo.mp3
+  A exit 2:45 (73%)  section drop  vocals no
+  B entry 0:00 (0%)  section intro  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move lowcut_layer_bass_swap  stretch A +3.2%  B -3.0%  meeting 97.0
+  context A 0:00 to 0:30, overlap 0:30 to 0:36, B 0:36 to 1:06
+  peak 0.791
+  wrote 09_left-right-official-video-aj-into-song1-yoyo-moves-context.wav
+
+Oh Ho Ho Ho (Remix) Full Video Song ｜ Hindi Medium ｜ Irrfan Khan ｜ Sukhbir, Ikka.mp3 -> गोरी नागोरी का मुंबई वायरल डांस ｜ chunni mein chunni mein ｜ परफ्यूम लगावे चुन्नी में ｜ Gori Nagori.mp3
+  A exit 2:11 (87%)  section outro  vocals no
+  B entry 1:01 (28%)  section verse  vocals no
+  exit vocal energy unknown  quieter bar found no  path plain  spoken intro no
+  move filter_sweep_bass_kill_drop  stretch A +0.2%  B -0.2%  meeting 145.4
+  context A 0:00 to 0:30, overlap 0:30 to 0:33, B 0:33 to 1:03
+  peak 0.709
+  wrote 10_oh-ho-ho-ho-remix-full-video-into-ग-र-न-ग-र-क-म-बई-व-यरल-ड-स-c-moves-context.wav
