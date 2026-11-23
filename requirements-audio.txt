@@ -1,0 +1,3 @@
+# Step 7 tempo change. The rubberband command must also be on PATH.
+# Install: python -m pip install -r requirements-audio.txt
+pyrubberband==0.4.0

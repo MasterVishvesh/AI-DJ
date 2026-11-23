@@ -1,0 +1,8 @@
+# Runtime packages plus the tools that check this project.
+# Install from an activated virtual environment:
+#   python -m pip install -r requirements-dev.txt
+
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.5
+httpx2==2.16.2

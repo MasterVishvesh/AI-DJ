@@ -1,0 +1,37 @@
+# Music and generated audio stay on this machine.
+# These folders are junctions or local copies. Do not commit them.
+data/raw_tracks/*
+!data/raw_tracks/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+data/stems/*
+!data/stems/.gitkeep
+data/embeddings/*
+!data/embeddings/.gitkeep
+data/reference_mixes/*
+!data/reference_mixes/.gitkeep
+data/logs/*
+!data/logs/.gitkeep
+data/output/*
+!data/output/.gitkeep
+data/new songe/
+
+*.db
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.mp4
+data/demo.m3u
+.env
+.env.*
+.venv/
+tools/rubberband/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/

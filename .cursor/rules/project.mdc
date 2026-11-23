@@ -1,0 +1,66 @@
+---
+description: Standing rules for the AI Live DJ build. Install only the current step.
+alwaysApply: true
+---
+
+# AI Live DJ
+
+Build an AI Live DJ in Python 3.11+. It plays music continuously and mixes any song, not a fixed playlist. The C++ audio core comes later, so keep the design replaceable behind the same interfaces.
+
+## Architecture
+
+1. Ingestion: decode audio, normalize loudness, fingerprint the file, register it.
+2. Analysis: beats, downbeats, tempo candidates, key and Camelot code, sections and phrases, energy curve, stems (Demucs), vocal activity, vibe embedding (CLAP).
+3. Feature store: SQLite for song profiles, a vector index for embeddings, file cache for decoded audio and stems.
+4. Decision engine: takes the current song profile and candidates, returns a MixPlan. Starts as rules_v0. Must be replaceable later without touching other layers.
+5. Audio engine: two virtual decks, tempo matching, phase alignment, mixer, scheduler that executes a MixPlan.
+6. API, UI, and feedback: FastAPI and WebSocket, simple web UI, feedback logging.
+
+## Design principles
+
+- Separate understanding (analysis), deciding (decision engine), and playing (audio engine). They talk only through SongProfile, MixPlan, and DeckState.
+- Heavy work runs ahead of playback. The real-time audio path never reads from disk, runs model inference, or allocates large memory.
+- Cache every analysis, keyed by file hash.
+- BPM and key compatibility are soft scores, not hard filters.
+- Store several tempo candidates with confidence, including half-time and double-time.
+- Two analysis tiers. The fast tier (ingest, beats, key, energy, structure, embedding) makes a song mixable. Stems run in the background and must never delay a mix.
+- Tempo matching uses the local tempo inside the overlap, and only where that overlap is reliable. Otherwise the transition is not beatmatched.
+- Core analysis and mixing run locally. No cloud API in the audio path.
+
+## Lean install policy
+
+- Start with one option per component. Switch only after the user confirms that option failed their listening test.
+- Install only the packages the current step needs. Do not install a later step early.
+- Optional groups in pyproject.toml stay empty until their step: beats, stems, embeddings, audio, api, learning.
+- Every swappable option sits behind a small interface.
+- A fallback may use only packages that are already installed, such as librosa.
+- Use the CPU build of PyTorch unless the machine has an NVIDIA GPU.
+- If a library is painful to install, stop and tell the user.
+
+## Starting choices
+
+- Language and data: Python 3.11+, pydantic. Step 0.
+- Audio loading and loudness: librosa, soundfile, pyloudnorm, numpy, scipy. Step 0.
+- Database: sqlite3. SQLAlchemy only if sqlite3 is not enough.
+- Beats: Beat This!, then librosa, then madmom. Step 2.
+- Key: librosa chroma plus Krumhansl-Schmuckler. Essentia only if that fails. Step 3.
+- Stems: Demucs. Step 5.
+- Embeddings: CLAP. MERT only if nearest neighbours do not make musical sense. Step 6.
+- Similarity: NumPy cosine search. FAISS only if that is too slow. Step 6.
+- Tempo change: pyrubberband, then librosa time stretch. Step 7.
+- EQ and filters: SciPy and NumPy. pedalboard only if that is not enough. Step 7.
+- Decisions: rules_v0. A small scikit-learn model at Step 11.
+- Live playback: sounddevice. Step 9.
+- API: FastAPI and uvicorn. Step 10.
+
+Do not install LightGBM, MLflow, Redis, PostgreSQL, SQLAlchemy, FAISS, pedalboard, Essentia, madmom, or MERT unless a real need appears.
+
+## Coding rules
+
+- Every function has type hints and a short docstring.
+- Keep modules small. decision must not import engine. engine must not import analyzer. Both depend only on schemas.
+- Never hard-code absolute paths. Use aidj/config.py.
+- A step is not done until its acceptance check passes.
+- Log with the logging module. No bare print in library code.
+- Do not add features that belong to a later step.
+- Dependency pins for the current environment live in requirements.txt and requirements-dev.txt.

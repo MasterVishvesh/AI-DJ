@@ -1,0 +1,22 @@
+# Direct runtime packages for Step 0.
+# These pins match the environment that was installed and checked.
+# Later steps add their own packages. Do not add them here early.
+# Canonical project metadata, including empty optional groups, is in pyproject.toml.
+#
+# Install:
+#   python -m pip install -r requirements-dev.txt
+
+numpy==2.5.4
+scipy==1.18.1
+librosa==1.0.1
+soundfile==0.14.0
+pyloudnorm==0.2.0
+pydantic==2.14.3
+
+# Step 10 live playback.
+sounddevice==0.5.6
+
+# Step 11 control page.
+fastapi==0.165.0
+uvicorn==0.54.0
+websockets==17.4

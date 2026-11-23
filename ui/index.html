@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Live DJ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #14120e;
+      --panel: #221e18;
+      --ink: #f4efe6;
+      --muted: #b3a898;
+      --line: #3a3329;
+      --amber: #e0a15a;
+      --amber-dim: #8a6232;
+      --good: #8fbf8a;
+      --wait: #d2b56a;
+      --bad: #d37b6a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    h1 { font-size: 1.4rem; font-weight: 600; margin: 0; letter-spacing: 0.02em; }
+    .round { color: var(--muted); font-size: 0.95rem; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .title { font-size: 1.45rem; line-height: 1.3; margin: 0 0 8px; }
+    .meta { color: var(--muted); font-size: 0.92rem; min-height: 1.2em; }
+    .bar {
+      position: relative;
+      height: 10px;
+      margin: 14px 0 6px;
+      background: #100e0b;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+    }
+    .times { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .ghost {
+      font: inherit;
+      color: var(--ink);
+      background: #2c261f;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--amber-dim); }
+    button.on { background: var(--amber); color: #1a140c; border-color: var(--amber); }
+    label { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: #100e0b;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--amber); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    li .name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    button.mini { padding: 4px 10px; font-size: 0.78rem; }
+    .badge {
+      flex: none;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      background: #100e0b;
+      color: var(--muted);
+    }
+    .badge.ready_fast, .badge.ready_full { color: var(--good); }
+    .badge.analyzing, .badge.queued { color: var(--wait); }
+    .badge.failed { color: var(--bad); }
+    .warn { color: var(--bad); min-height: 1.2em; font-size: 0.9rem; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #f4efe6;
+      color: #1a140c;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 720px) {
+      .split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AI Live DJ</h1>
+      <div class="round" id="round">Round —</div>
+      <p class="meta" id="mode">Simple blends. Each new song starts at the beginning.</p>
+    </header>
+
+    <section>
+      <h2>Now playing</h2>
+      <p class="title" id="now-title">Waiting to start</p>
+      <p class="meta" id="now-meta"></p>
+      <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+      <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+    </section>
+
+    <section>
+      <h2>Next</h2>
+      <p class="title" id="next-title">—</p>
+      <p class="meta" id="next-meta"></p>
+    </section>
+
+    <section>
+      <h2>Controls</h2>
+      <div class="row">
+        <button id="play" type="button">Play</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="skip" type="button">Skip</button>
+        <button id="stop" type="button">Stop</button>
+        <button id="loop" type="button">Loop</button>
+      </div>
+      <label style="margin-top: 12px">Join length. A change waits for the next planned join.</label>
+      <div class="row">
+        <button id="join-fixed" type="button" class="on">10-15 s</button>
+        <button id="join-move" type="button">By move</button>
+      </div>
+      <p class="meta" id="ack"></p>
+    </section>
+
+    <section>
+      <h2>Performance</h2>
+      <p class="meta" id="performance">Look-ahead — · CPU — · stems — · last join —</p>
+    </section>
+
+    <section>
+      <h2>Stems</h2>
+      <div class="row">
+        <button id="stems-running" type="button">Running</button>
+        <button id="stems-paused" type="button">Paused</button>
+        <button id="stems-off" type="button">Off</button>
+      </div>
+      <p class="meta" id="stems-meta">Paused while a song is playing. Running when the set is paused or idle.</p>
+    </section>
+
+    <div class="split">
+      <section>
+        <h2>Energy</h2>
+        <label for="energy">Lower feels calmer. Higher pushes the next songs up.</label>
+        <input id="energy" type="range" min="0" max="100" value="50">
+      </section>
+      <section>
+        <h2>Rate the last mix</h2>
+        <div class="row" id="scores"></div>
+        <div class="row" id="tags" style="margin-top: 10px"></div>
+        <div class="row" style="margin-top: 12px">
+          <button id="save-rating" type="button">Save rating</button>
+        </div>
+        <p class="meta" id="rating-note">Pick a score, then Save rating.</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Playlist</h2>
+      <label for="playlist">Folder, m3u, or a text file of paths</label>
+      <input id="playlist" type="text" placeholder="data\raw_tracks">
+      <button id="load" type="button">Load</button>
+    </section>
+
+    <section>
+      <h2>Add a song</h2>
+      <label for="song">A file on this computer</label>
+      <input id="song" type="text" placeholder="C:\Music\track.mp3">
+      <button id="add" type="button">Add</button>
+      <p class="warn" id="warn"></p>
+    </section>
+
+    <section>
+      <h2>Queue</h2>
+      <ul id="queue"></ul>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script>
+    const tags = [
+      "smooth_beats", "beats_off", "vocals_clash", "cut_mid_word",
+      "spoken_intro_issue", "mood_mismatch", "vibe_shift_good", "vibe_shift_bad"
+    ];
+    const chosen = new Set();
+    let score = 0;
+    let state = { queue: [] };
+    const queueRows = new Map();
+
+    function clock(seconds) {
+      const whole = Math.max(0, Math.round(seconds || 0));
+      const minutes = Math.floor(whole / 60);
+      return minutes + ":" + String(whole % 60).padStart(2, "0");
+    }
+
+    function draw(state) {
+      document.getElementById("round").textContent = "Round " + (state.round || "—");
+      document.getElementById("mode").textContent = state.simple_mode === false
+        ? "Classic moves."
+        : "Simple blends. Each new song starts at the beginning.";
+      const now = state.now;
+      document.getElementById("now-title").textContent = now ? now.title : "Waiting to start";
+      let status = "";
+      if (state.paused) status = "Paused · ";
+      else if (state.stopped) status = "Stopped · ";
+      if (state.skipping) status += "skipping at next beat · ";
+      if (typeof state.beat_lock_ms === "number") {
+        status += "beats " + Math.round(state.beat_lock_ms) + " ms · ";
+      }
+      if (state.stems && state.stems.total) {
+        status += "stems " + state.stems.done + " of " + state.stems.total;
+        if (state.stems.paused) status += " paused";
+        status += " · ";
+      }
+      document.getElementById("now-meta").textContent = now
+        ? status + "Exit " + clock(now.window_end) + " · " + clock(now.countdown) + " until the mix"
+        : status;
+      const duration = now && now.duration ? now.duration : 0;
+      const position = state.position || 0;
+      const ratio = duration ? Math.min(100, (position / duration) * 100) : 0;
+      document.getElementById("progress").style.width = ratio + "%";
+      document.getElementById("elapsed").textContent = clock(position);
+      document.getElementById("duration").textContent = clock(duration);
+      const next = state.next;
+      document.getElementById("next-title").textContent = next ? next.title : "—";
+      document.getElementById("next-meta").textContent = next && next.move
+        ? next.move.replaceAll("_", " ") + " · " + (next.transition_seconds || 0).toFixed(0) + "s mix"
+        : "";
+      document.getElementById("loop").classList.toggle("on", !!state.loop);
+      const policy = state.join_policy || "by_move";
+      document.getElementById("join-fixed").classList.toggle("on", policy !== "by_move");
+      document.getElementById("join-move").classList.toggle("on", policy === "by_move");
+      document.getElementById("playlist").value = state.playlist || document.getElementById("playlist").value;
+      const stemMode = state.stem_mode || "off";
+      const stemInfo = state.stems || {};
+      const effective = stemInfo.effective || stemMode;
+      document.getElementById("stems-running").classList.toggle("on", stemMode === "running" || (stemMode === "auto" && effective === "running"));
+      document.getElementById("stems-paused").classList.toggle("on", stemMode === "paused" || (stemMode === "auto" && effective === "paused"));
+      document.getElementById("stems-off").classList.toggle("on", stemMode === "off");
+      let stemLine = "Stems " + stemMode;
+      if (stemInfo.total) {
+        stemLine += " · " + stemInfo.done + " of " + stemInfo.total;
+        if (typeof stemInfo.hours === "number") stemLine += " · " + stemInfo.hours.toFixed(1) + " h left";
+        if (typeof stemInfo.gigabytes === "number") stemLine += " · " + stemInfo.gigabytes.toFixed(1) + " GB";
+        if (stemInfo.paused) stemLine += " · paused";
+        if (stemInfo.disk_warning) stemLine += " · disk under 15 GB";
+      }
+      document.getElementById("stems-meta").textContent = stemLine;
+      const ahead = typeof state.look_ahead === "number" ? state.look_ahead.toFixed(1) + "s" : "—";
+      const cpu = typeof state.cpu_load === "number" ? state.cpu_load.toFixed(2) : "—";
+      const join = typeof state.last_join_seconds === "number" ? state.last_join_seconds.toFixed(1) + "s" : "—";
+      document.getElementById("performance").textContent =
+        "Look-ahead " + ahead + " · CPU " + cpu + " · stems " + effective + " · last join " + join;
+      const warnings = state.warnings || [];
+      document.getElementById("warn").textContent = warnings.length ? warnings[warnings.length - 1] : "";
+      if (seenNotice === null) {
+        seenNotice = state.notice_id || 0;
+      } else if (state.notice_id && state.notice_id !== seenNotice) {
+        seenNotice = state.notice_id;
+        showToast(state.notice || "");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const note = document.getElementById("rating-note");
+      toast.textContent = message;
+      if (note) note.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(function () { toast.classList.remove("show"); }, 3500);
+    }
+
+    function queueKey(item) {
+      return item.song_id || item.title || "";
+    }
+
+    function renderRow(item) {
+      const row = document.createElement("li");
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = item.title || "Untitled";
+      if (item.start_label) name.textContent += " · " + item.start_label;
+      const actions = document.createElement("span");
+      actions.className = "actions";
+      const now = state.now;
+      const playing = now && item.song_id && item.song_id === now.song_id;
+      const ready = item.status === "ready_fast" || item.status === "ready_full";
+      if (item.song_id && ready && !playing) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mini";
+        button.textContent = "Play next";
+        button.onclick = function () {
+          post("/play-next", { song_id: item.song_id });
+        };
+        actions.append(button);
+      }
+      const badge = document.createElement("span");
+      badge.className = "badge " + (item.status || "");
+      badge.textContent = item.status || "";
+      actions.append(badge);
+      row.append(name, actions);
+      return row;
+    }
+
+    function renderQueue(rebuild, upserts, removed) {
+      const list = document.getElementById("queue");
+      if (rebuild) {
+        queueRows.clear();
+        list.replaceChildren();
+        (state.queue || []).forEach(function (item) {
+          const row = renderRow(item);
+          queueRows.set(queueKey(item), row);
+          list.append(row);
+        });
+        return;
+      }
+      (removed || []).forEach(function (key) {
+        const row = queueRows.get(key);
+        if (row) row.remove();
+        queueRows.delete(key);
+      });
+      (upserts || []).forEach(function (item) {
+        const key = queueKey(item);
+        const fresh = renderRow(item);
+        const existing = queueRows.get(key);
+        if (existing) existing.replaceWith(fresh);
+        else list.append(fresh);
+        queueRows.set(key, fresh);
+      });
+    }
+
+    function applyMessage(message) {
+      if (message.full) {
+        state = message;
+        state.queue = message.queue || [];
+        renderQueue(true);
+        draw(state);
+        return;
+      }
+      const upserts = message.queue_upserts || [];
+      const removed = message.queue_removed || [];
+      Object.keys(message).forEach(function (key) {
+        if (key === "full" || key === "queue_upserts" || key === "queue_removed") return;
+        state[key] = message[key];
+      });
+      upserts.forEach(function (item) {
+        const key = queueKey(item);
+        const index = (state.queue || []).findIndex(function (row) { return queueKey(row) === key; });
+        if (index >= 0) state.queue[index] = item;
+        else state.queue.push(item);
+      });
+      if (removed.length) {
+        state.queue = state.queue.filter(function (row) { return removed.indexOf(queueKey(row)) < 0; });
+      }
+      renderQueue(false, upserts, removed);
+      draw(state);
+    }
+
+    async function post(path, body) {
+      document.getElementById("ack").textContent = "working...";
+      const response = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: body ? JSON.stringify(body) : "{}"
+      });
+      if (!response.ok) {
+        document.getElementById("ack").textContent = "";
+        return;
+      }
+      applyMessage(Object.assign({ full: true }, await response.json()));
+      document.getElementById("ack").textContent = "";
+    }
+
+    document.getElementById("play").onclick = function () { post("/play"); };
+    document.getElementById("pause").onclick = function () { post("/pause"); };
+    document.getElementById("skip").onclick = function () { post("/skip"); };
+    document.getElementById("stop").onclick = function () { post("/stop"); };
+    document.getElementById("loop").onclick = function () { post("/loop", {}); };
+    document.getElementById("join-fixed").onclick = function () {
+      post("/join-policy", { policy: "fixed_10_15" });
+    };
+    document.getElementById("join-move").onclick = function () {
+      post("/join-policy", { policy: "by_move" });
+    };
+    document.getElementById("load").onclick = function () {
+      post("/playlist", { path: document.getElementById("playlist").value });
+    };
+    document.getElementById("add").onclick = function () {
+      post("/songs", { path: document.getElementById("song").value });
+    };
+    document.getElementById("stems-running").onclick = function () { post("/stems", { mode: "running" }); };
+    document.getElementById("stems-paused").onclick = function () { post("/stems", { mode: "paused" }); };
+    document.getElementById("stems-off").onclick = function () { post("/stems", { mode: "off" }); };
+    document.getElementById("energy").onchange = function (event) {
+      post("/mood", { energy: Number(event.target.value) / 100 });
+    };
+
+    let seenNotice = null;
+    const scores = document.getElementById("scores");
+    for (let number = 1; number <= 5; number += 1) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(number);
+      button.onclick = function () {
+        score = number;
+        Array.from(scores.children).forEach(function (item) { item.classList.remove("on"); });
+        button.classList.add("on");
+        document.getElementById("rating-note").textContent = "Score " + number + " selected. Press Save rating.";
+      };
+      scores.append(button);
+    }
+    document.getElementById("save-rating").onclick = function () {
+      if (!score) {
+        showToast("Pick a score from 1 to 5, then press Save rating.");
+        return;
+      }
+      post("/rate", { rating: score, tags: Array.from(chosen) });
+    };
+    const tagRow = document.getElementById("tags");
+    tags.forEach(function (tag) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = tag.replaceAll("_", " ");
+      button.onclick = function () {
+        if (chosen.has(tag)) chosen.delete(tag);
+        else chosen.add(tag);
+        button.classList.toggle("on", chosen.has(tag));
+      };
+      tagRow.append(button);
+    });
+
+    function connect() {
+      const socket = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+      socket.onmessage = function (event) { applyMessage(JSON.parse(event.data)); };
+      socket.onclose = function () { setTimeout(connect, 1000); };
+    }
+    connect();
+  </script>
+</body>
+</html>
