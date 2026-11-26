@@ -1,0 +1,63 @@
+# UI now and next
+
+Target look: the latest dark navy/purple **AI LIVE DJ** mockup — full-width Now/Up next + controls, Queue with Last Mix / System Health beside it only, green progress over light waveform, rectangular transport, `#` queue column, color-coded tags.
+
+Page: `http://127.0.0.1:8010`  
+File: `ui/index.html`
+
+---
+
+## What we have now (mockup layout)
+
+### Top bar
+- Brand **AI LIVE DJ**
+- Round badge
+- Blend mode select: Simple blends / Classic moves
+- Player connected status
+- Default audio device label
+- Help / Settings
+
+### Hero
+- **Now playing** card with art placeholder, title, status badge, scrubbable progress (±10/±20s + drag), waveform strip
+- **Up next** card with mix length and move badge
+
+### Controls
+- Play / Pause (one button), Skip, Stop, Loop
+- Join length: **10-15s** / **By move**
+- Set energy slider
+
+### Queue
+- Track count
+- Search
+- Filters: All / Ready / Analyzing / Failed
+- **+ Add Tracks** (browse upload)
+- **Load Playlist** (path modal)
+- Rows: handle, mini art, title, duration, status pill, **Play Next**, remove
+
+### Sidebar
+- **Last mix**: star rating, tags, note box, Save Rating
+- **System health**: look-ahead, CPU, stems, last join, buffer / underflow note
+
+### Footer
+- Playlist path
+- Stems mode select
+- Live updates connected
+
+---
+
+## Still missing vs the mockup
+
+1. Real photo album art from the file (we generate neon city covers per song)
+2. Previous-track button (disabled; player has skip-forward only)
+3. Live device switching without restart (dropdown lists devices; restart still required to apply)
+4. Drag-to-reorder queue
+5. True analysis percent from the backend (UI shows a stable estimated percent)
+6. Full Settings / Help panels beyond toasts
+
+---
+
+## Suggested next builds
+
+1. Drag-reorder queue + Play later
+2. Device picker wired to sounddevice
+3. Cover art from file tags or a generated vibe image

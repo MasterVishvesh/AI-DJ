@@ -49,12 +49,14 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
     page = client.get("/")
     assert page.status_code == 200
     assert "Now playing" in page.text
-    assert "Play next" in page.text
-    assert "Save rating" in page.text
-    assert "skipping at next beat" in page.text
-    assert "beats " in page.text
+    assert "Up next" in page.text
+    assert "Add Tracks" in page.text
+    assert "System health" in page.text
+    assert "Save Rating" in page.text
     assert "By move" in page.text
-    assert "10-15 s" in page.text
+    assert "10—15s" in page.text
+    assert "Search in queue" in page.text
+    assert "Last mix" in page.text
 
     started = client.post("/play")
     assert started.status_code == 200
@@ -69,6 +71,17 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
 
     assert client.post("/pause").json()["paused"] is True
     assert client.post("/play").json()["paused"] is False
+    for _ in range(40):
+        if client.get("/state").json().get("look_ahead", 0) >= 1.0:
+            break
+        time.sleep(0.05)
+    jumped = client.post("/seek", json={"position": 5.0})
+    assert jumped.status_code == 200
+    assert jumped.json()["position"] >= 4.5
+    stepped = client.post("/seek", json={"delta": 10.0})
+    assert stepped.status_code == 200
+    assert stepped.json()["position"] >= 14.0
+    assert client.post("/seek", json={}).status_code == 422
     early = client.post("/rate", json={"rating": 4, "tags": ["smooth_beats"]})
     assert early.status_code == 200
     assert early.json()["warnings"]
@@ -86,6 +99,20 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
     added = client.post("/songs", json={"path": str(missing)})
     assert added.status_code == 200
     assert any(item["status"] == "failed" for item in added.json()["queue"])
+
+    drop = tmp_path / "drops"
+    drop.mkdir()
+    player.playlist_path = str(drop)
+    uploaded = client.post(
+        "/songs/upload",
+        files=[("files", ("browse-me.wav", b"RIFF....WAVE", "audio/wav"))],
+    )
+    assert uploaded.status_code == 200
+    assert (drop / "browse-me.wav").is_file()
+    assert any(
+        "browse-me.wav" in str(item.get("title", "")) or item.get("status") == "analyzing"
+        for item in uploaded.json()["queue"]
+    )
 
     stopped = client.post("/stop")
     assert stopped.json()["stopped"] is True

@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, File, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from aidj.api.updates import diff_update
 from aidj.config import project_root
 from aidj.live.player import LivePlayer
-from aidj.session.playlist import load_playlist
+from aidj.session.playlist import AUDIO_SUFFIXES, load_playlist
 
 
 class PathBody(BaseModel):
@@ -51,11 +52,31 @@ class StemBody(BaseModel):
     mode: Literal["auto", "running", "paused", "off"]
 
 
+class BlendModeBody(BaseModel):
+    """Simple blends or the classic multi-move planner."""
+
+    mode: Literal["simple", "classic"]
+
+
 class RateBody(BaseModel):
     """A score and tags for the transition that just played."""
 
     rating: int = Field(ge=1, le=5)
     tags: list[str] = Field(default_factory=list)
+
+
+class SeekBody(BaseModel):
+    """Scrub inside the song under the playhead."""
+
+    position: float | None = Field(default=None, ge=0.0)
+    delta: float | None = None
+
+    @model_validator(mode="after")
+    def need_one_target(self) -> SeekBody:
+        """Require an absolute time or a relative jump."""
+        if self.position is None and self.delta is None:
+            raise ValueError("provide position or delta")
+        return self
 
 
 def create_app(player: LivePlayer) -> FastAPI:
@@ -72,6 +93,11 @@ def create_app(player: LivePlayer) -> FastAPI:
     def state() -> dict[str, object]:
         """Now playing, the next song, and the queue."""
         return player.snapshot()
+
+    @app.get("/devices")
+    def devices() -> dict[str, object]:
+        """Output devices the sound library can open on this machine."""
+        return {"devices": _output_devices()}
 
     @app.post("/play")
     def play() -> dict[str, object]:
@@ -99,6 +125,15 @@ def create_app(player: LivePlayer) -> FastAPI:
         _emit("user.action", action="skip")
         return player.snapshot()
 
+    @app.post("/seek")
+    def seek(body: SeekBody) -> dict[str, object]:
+        """Scrub inside the current song window, or jump by a few seconds."""
+        if body.position is not None:
+            player.seek_to(body.position)
+        else:
+            player.seek_by(float(body.delta or 0.0))
+        return player.snapshot()
+
     @app.post("/stop")
     def stop() -> dict[str, object]:
         """Fade out."""
@@ -121,6 +156,21 @@ def create_app(player: LivePlayer) -> FastAPI:
     def join_policy(body: JoinPolicyBody) -> dict[str, object]:
         """Use this length policy on the next planned join."""
         player.set_join_policy(body.policy)
+        return player.snapshot()
+
+    @app.post("/blend-mode")
+    def blend_mode(body: BlendModeBody) -> dict[str, object]:
+        """Use simple blends or classic moves on the next planned join."""
+        old = player.planner.simple_mode
+        player.planner.simple_mode = body.mode == "simple"
+        if old != player.planner.simple_mode:
+            _emit(
+                "config.changed",
+                key="simple_mode",
+                old=old,
+                new=player.planner.simple_mode,
+                source="page",
+            )
         return player.snapshot()
 
     @app.post("/mood")
@@ -147,6 +197,37 @@ def create_app(player: LivePlayer) -> FastAPI:
         """Add one file. A ready song mixes next. A new file is analyzed first."""
         player.accept_file(Path(body.path))
         _emit("user.action", action="add_song", path=body.path)
+        return player.snapshot()
+
+    @app.post("/songs/upload")
+    async def songs_upload(files: list[UploadFile] = File(...)) -> dict[str, object]:
+        """Save browsed audio into the playlist folder, then mix each song next."""
+        folder = _drop_folder(player)
+        folder.mkdir(parents=True, exist_ok=True)
+        saved = 0
+        for upload in files:
+            name = _safe_audio_name(upload.filename or "")
+            if not name:
+                player._warn(f"skipped {upload.filename or 'unnamed'}: not an audio file")
+                continue
+            target = _unique_path(folder / name)
+            data = await upload.read()
+            if not data:
+                player._warn(f"skipped {name}: empty file")
+                continue
+            target.write_bytes(data)
+            player.accept_file(target)
+            _emit("user.action", action="add_song", path=str(target))
+            saved += 1
+        if saved == 0:
+            player._warn("no audio file was added")
+        return player.snapshot()
+
+    @app.post("/songs/remove")
+    def songs_remove(body: SongIdBody) -> dict[str, object]:
+        """Drop a song from the set. The song already playing is left alone."""
+        player.remove_song(body.song_id)
+        _emit("user.action", action="remove_song", song=body.song_id[:8])
         return player.snapshot()
 
     @app.post("/stems")
@@ -191,6 +272,69 @@ def _emit(name: str, **data: object) -> None:
         emit(name, **data)
     except Exception:
         return
+
+
+def _output_devices() -> list[dict[str, object]]:
+    """Named speaker devices, plus a default row for the system choice."""
+    rows: list[dict[str, object]] = [{"id": None, "name": "Default Audio Device"}]
+    try:
+        import sounddevice
+    except Exception:
+        return rows
+    try:
+        devices = list(sounddevice.query_devices())
+        default = sounddevice.default.device[1]
+    except Exception:
+        return rows
+    for index, item in enumerate(devices):
+        channels = int(item.get("max_output_channels", 0) or 0)
+        if channels <= 0:
+            continue
+        name = str(item.get("name") or f"Device {index}")
+        if index == default:
+            name = f"{name} (default)"
+        rows.append({"id": index, "name": name})
+    return rows
+
+
+def _drop_folder(player: LivePlayer) -> Path:
+    """Where browsed songs are saved. Prefer the live playlist folder."""
+    if player.playlist_path:
+        path = Path(player.playlist_path)
+        if path.is_dir():
+            return path
+    folder = project_root() / "data" / "new songe"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def _safe_audio_name(name: str) -> str:
+    """Keep only a plain audio file name. Paths and odd characters are stripped."""
+    raw = Path(name).name.strip()
+    if not raw or raw in {".", ".."}:
+        return ""
+    suffix = Path(raw).suffix.lower()
+    if suffix not in AUDIO_SUFFIXES:
+        return ""
+    stem = Path(raw).stem
+    clean = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", stem).strip(" .")
+    if not clean:
+        return ""
+    return f"{clean}{suffix}"
+
+
+def _unique_path(path: Path) -> Path:
+    """Avoid overwriting an existing file when the same name is uploaded again."""
+    if not path.exists():
+        return path
+    stem = path.stem
+    suffix = path.suffix
+    index = 2
+    while True:
+        candidate = path.with_name(f"{stem} ({index}){suffix}")
+        if not candidate.exists():
+            return candidate
+        index += 1
 
 
 async def _sleep() -> None:

@@ -286,6 +286,7 @@ class LivePlayer:
                     "status": song.status or "ready_fast",
                     "song_id": song.song_id,
                     "start_label": _start_label(song),
+                    "duration": round(float(song.duration or 0.0), 2),
                 }
                 for song in self.library.values()
             ]
@@ -299,6 +300,8 @@ class LivePlayer:
             "look_ahead": round(self.timeline.seconds_ahead(), 2),
             "cpu_load": round(self.cpu_load(), 2),
             "last_join_seconds": round(self.last_join_seconds, 2),
+            "underruns": self.timeline.underruns,
+            "device_status": self._device_status,
             "stem_mode": "off" if self.stem_queue is None else self.stem_queue.mode,
             "stems": None if self.stem_queue is None else self.stem_queue.progress(),
         }
@@ -603,11 +606,23 @@ class LivePlayer:
         )
         if match is None:
             return
+        self.remove_song(match.song_id)
+
+    def remove_song(self, song_id: str) -> None:
+        """Stop choosing ``song_id``. The window already playing still finishes."""
+        if not song_id:
+            return
+        if self._current is not None and self._current.song_id == song_id:
+            self._warn("that song is playing; skip it, or wait for the mix")
+            return
+        self.pending = [item for item in self.pending if item.get("song_id") != song_id]
+        self.library.pop(song_id, None)
+        self.audio_for.pop(song_id, None)
         with self._plan_lock:
-            if self._upcoming is not None and self._upcoming.song_id == match.song_id:
-                self.planner.release_last(match.song_id)
+            if self._upcoming is not None and self._upcoming.song_id == song_id:
+                self.planner.release_last(song_id)
                 self._upcoming = self.planner.next_play()
-            self.planner.remove_song(match.song_id)
+            self.planner.remove_song(song_id)
 
     def _remember_pending(self, path: Path, status: str) -> None:
         """Show one queue row for a file that is not ready yet."""
@@ -621,6 +636,107 @@ class LivePlayer:
             return
         self._watching = True
         watch(self.playlist_path, self.on_playlist_change, stop=self._stop)
+
+    def seek_by(self, delta: float) -> None:
+        """Skip ``delta`` seconds inside the song under the playhead."""
+        _play, _span_start, elapsed, _duration, _span_end = self._playhead_window()
+        self.seek_to(elapsed + float(delta))
+
+    def seek_to(self, position: float) -> None:
+        """Jump inside the current song window. ``position`` is seconds from its start.
+
+        Forward seeks drop prepared samples when the buffer already holds that
+        stretch. Backward seeks, or jumps past what is buffered, rebuild the
+        rest of the window from that song time.
+        """
+        play, span_start, elapsed, duration, span_end = self._playhead_window()
+        if play is None or duration <= 0.0:
+            self._warn("nothing is playing to seek in")
+            return
+        target = min(max(0.0, float(position)), max(0.0, duration - 0.15))
+        delta = target - elapsed
+        if abs(delta) < 0.04:
+            return
+        _emit(
+            "user.action",
+            action="seek",
+            position=round(target, 2),
+            delta=round(delta, 2),
+            song=play.song_id[:8],
+        )
+        if delta > 0.0:
+            master = self.consumed_samples / self.sample_rate
+            span_left = max(0.0, span_end - master - 0.05)
+            droppable = max(0.0, min(self.timeline.seconds_ahead() - 0.25, span_left))
+            if delta <= droppable + 1e-6:
+                self.timeline.drop(delta)
+                self.consumed_samples += int(round(delta * self.sample_rate))
+                self._notify(_seek_notice(target))
+                return
+            if droppable >= 0.04 and target > elapsed + droppable:
+                # Take the buffered jump first, then rebuild the rest.
+                self.timeline.drop(droppable)
+                self.consumed_samples += int(round(droppable * self.sample_rate))
+                elapsed = elapsed + droppable
+        if self._current is not None and self._current.song_id != play.song_id:
+            self._warn("seek past the buffered part is not available near a mix")
+            return
+        self._rebuild_from(play, span_start, target)
+
+    def _playhead_window(
+        self,
+    ) -> tuple[Play | None, float, float, float, float]:
+        """The song under the playhead, its span start, elapsed, duration, and span end."""
+        master = self.consumed_samples / self.sample_rate
+        play = self._current
+        span_start = master
+        span_end = master
+        elapsed = 0.0
+        for start, end, item, *_rest in self._spans:
+            if start <= master:
+                play = item
+                span_start = start
+                span_end = end
+                elapsed = master - start
+        duration = 0.0 if play is None else max(0.0, play.window_end - play.window_start)
+        return play, span_start, elapsed, duration, span_end
+
+    def _rebuild_from(self, play: Play, span_start: float, target: float) -> None:
+        """Replace the waiting buffer with this song from ``target`` onward."""
+        if play.song_id not in self.library and play.song_id not in self.audio_for:
+            self._warn("could not seek there")
+            return
+        song_time = play.window_start + target
+        if song_time >= play.window_end - 0.05:
+            self._warn("already at the end of this window")
+            return
+        remaining = play.model_copy(update={"window_start": song_time})
+        try:
+            mapped = self._mapped(remaining, None, fade_in=0.0)
+        except Exception as exc:
+            self._warn(f"could not seek there: {exc}")
+            return
+        if mapped.audio.size == 0:
+            self._warn("could not seek there")
+            return
+        with self._plan_lock:
+            self.timeline.replace_buffer(mapped.audio)
+            new_master = span_start + target
+            self.consumed_samples = int(round(new_master * self.sample_rate))
+            kept = [item for item in self._spans if item[0] < span_start - 1e-9]
+            end = new_master + mapped.audio.shape[-1] / self.sample_rate
+            kept.append((span_start, end, play, mapped.curve, span_start))
+            self._spans = kept
+            self.rendered_seconds = end
+            self._tempo = mapped.curve
+            self._tempo_origin = span_start
+            self._exit_samples = mapped.exit_samples
+            # The wiped join must be planned again from this song.
+            if self._current is None or self._current.song_id == play.song_id:
+                self._current = play
+                if self._upcoming is None and self.controls.loop:
+                    self._upcoming = self.planner.next_play()
+        self._notify(_seek_notice(target))
 
     def submit_rating(self, score: int, tags: list[str]) -> None:
         """Save a rating for the latest transition and surface a warning if it is too early."""
@@ -1380,6 +1496,13 @@ def _kind(name: str) -> TransitionType:
         return TransitionType(name)
     except ValueError:
         return TransitionType.long_crossfade
+
+
+def _seek_notice(position: float) -> str:
+    """A short confirmation for a scrub inside the current window."""
+    minutes = int(position // 60)
+    seconds = int(position % 60)
+    return f"Seek {minutes:02d}:{seconds:02d}"
 
 
 def _bpm(profile: SongProfile) -> float:
