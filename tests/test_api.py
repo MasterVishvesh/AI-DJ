@@ -116,6 +116,9 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
 
     stopped = client.post("/stop")
     assert stopped.json()["stopped"] is True
+    continued = client.post("/play")
+    assert continued.json()["stopped"] is False
+    assert continued.json()["playing"] is True
 
     with client.websocket_connect("/ws") as socket:
         payload = socket.receive_json()

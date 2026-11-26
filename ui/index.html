@@ -218,9 +218,11 @@
       display: grid; place-items: center; background: #12122a;
     }
     .transport .play {
-      min-width: 64px; height: 52px; border-radius: 16px; padding: 0 18px;
-      display: grid; place-items: center;
+      min-width: 118px; height: 52px; border-radius: 16px; padding: 0 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 750; letter-spacing: 0.02em;
     }
+    .transport .play span { font-size: 0.92rem; }
     .params { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
     .param { display: grid; gap: 8px; min-width: 170px; }
     .param label {
@@ -425,8 +427,9 @@
             <button class="rect" id="back" type="button" title="Previous" disabled aria-label="Previous">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6V6zm3.5 6 8.5 6V6l-8.5 6z"/></svg>
             </button>
-            <button class="primary play" id="play-toggle" type="button" title="Play / Pause" aria-label="Play or pause">
+            <button class="primary play" id="play-toggle" type="button" title="Start / Pause / Continue" aria-label="Start or pause">
               <svg id="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+              <span id="play-label">Start</span>
             </button>
             <button class="rect" id="skip" type="button" title="Skip" aria-label="Skip">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2V6zM5 18l8.5-6L5 6v12z"/></svg>
@@ -709,6 +712,20 @@
       document.getElementById("play-icon").innerHTML = playing
         ? '<path d="M7 5h3v14H7V5zm7 0h3v14h-3V5z"/>'
         : '<path d="M8 5v14l11-7L8 5z"/>';
+      const playLabel = document.getElementById("play-label");
+      if (playing) {
+        playLabel.textContent = "Pause";
+        document.getElementById("play-toggle").setAttribute("aria-label", "Pause");
+      } else if (state.paused) {
+        playLabel.textContent = "Continue";
+        document.getElementById("play-toggle").setAttribute("aria-label", "Continue playing");
+      } else if (state.stopped || state.playing) {
+        playLabel.textContent = "Continue";
+        document.getElementById("play-toggle").setAttribute("aria-label", "Continue playing");
+      } else {
+        playLabel.textContent = "Start";
+        document.getElementById("play-toggle").setAttribute("aria-label", "Start playing");
+      }
       wave.classList.toggle("live", playing);
       document.getElementById("loop").classList.toggle("on", !!state.loop);
       const policy = state.join_policy || "by_move";

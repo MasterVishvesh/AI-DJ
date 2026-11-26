@@ -117,6 +117,7 @@ class LivePlayer:
         self._device_flags: list[str] = []
         self._status_lock = threading.Lock()
         self._ahead_window: list[float] = []
+        self._stop_silenced = False
 
     def play_device(self, device: int | None = None) -> None:
         """Play through speakers until stop or quit."""
@@ -240,12 +241,14 @@ class LivePlayer:
             logger.exception("could not finish the run log")
 
     def ensure_started(self) -> None:
-        """Start the producer once, and resume if playback was paused."""
+        """Start the producer once, and resume after pause or stop."""
         paused = self.controls.paused
+        stopped = self.controls.stopped
         started = self._producer_started
         self.controls.resume()
-        if started and paused:
-            _emit("user.action", action="resume")
+        self._stop_silenced = False
+        if started and (paused or stopped):
+            _emit("user.action", action="resume" if paused and not stopped else "continue")
         elif not started:
             _emit("user.action", action="play")
         if self._producer_started:
@@ -803,7 +806,7 @@ class LivePlayer:
                 self._note_stem_budget()
                 self._note_perf()
                 self._save_rating()
-                if self.controls.paused:
+                if self.controls.paused or self.controls.stopped:
                     time.sleep(0.05)
                     continue
                 if self._consider_skip():
@@ -865,8 +868,6 @@ class LivePlayer:
                 self._current = nxt
                 self.played.append(nxt)
                 self._prefetch(follower)
-                if self.controls.stopped:
-                    break
         except Exception:
             logger.exception("producer failed; holding the current song")
             self.fallbacks += 1
@@ -1399,15 +1400,19 @@ class LivePlayer:
         return stereo
 
     def _output_block(self, frames: int) -> np.ndarray:
-        """Copy prepared samples. Pause and stop never ask the producer to do it."""
-        if self.controls.paused:
+        """Copy prepared samples. Pause and stop keep the speaker thread alive."""
+        if self.controls.paused and not self.controls.stopped:
             return self.timeline.silence(frames)
+        if self.controls.stopped:
+            if self._stop_silenced:
+                return self.timeline.silence(frames)
+            audio = self.timeline.read(frames)
+            self.consumed_samples += frames
+            fade = np.linspace(1.0, 0.0, frames, dtype=np.float32)
+            self._stop_silenced = True
+            return audio * fade
         audio = self.timeline.read(frames)
         self.consumed_samples += frames
-        if self.controls.stopped:
-            fade = np.linspace(1.0, 0.0, frames, dtype=np.float32)
-            audio = audio * fade
-            self._stop.set()
         return audio
 
     def _save_rating(self) -> None:

@@ -22,7 +22,9 @@ File: `ui/index.html`
 - **Up next** card with mix length and move badge
 
 ### Controls
-- Play / Pause (one button), Skip, Stop, Loop
+- **Start / Pause / Continue** (one button, label changes), Skip, Stop, Loop
+- Stop no longer kills the set — Continue resumes
+- Seek: progress drag + ±10s / ±20s (`POST /seek`)
 - Join length: **10-15s** / **By move**
 - Set energy slider
 
