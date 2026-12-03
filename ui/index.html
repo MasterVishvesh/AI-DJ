@@ -579,6 +579,7 @@
     let search = "";
     let scrubbing = false;
     let scrubPosition = 0;
+    let muteLockUntil = 0;
 
     function clock(seconds) {
       const whole = Math.max(0, Math.round(seconds || 0));
@@ -843,6 +844,7 @@
     }
 
     function applyMessage(message) {
+      const holdMute = Date.now() < muteLockUntil ? state.muted : null;
       if (message.full) state = message;
       else {
         Object.keys(message).forEach(function (key) {
@@ -865,6 +867,7 @@
           });
         }
       }
+      if (holdMute !== null) state.muted = holdMute;
       drawNow(state);
       renderQueue();
     }
@@ -908,6 +911,7 @@
     document.getElementById("mute").onclick = function () {
       const next = !state.muted;
       state.muted = next;
+      muteLockUntil = Date.now() + 750;
       drawMuteUi(state);
       fetch("/mute", {
         method: "POST",
@@ -916,6 +920,7 @@
       }).then(function (response) {
         if (!response.ok) {
           state.muted = !next;
+          muteLockUntil = 0;
           drawMuteUi(state);
           showToast("Mute failed (" + response.status + ")");
           return null;
@@ -927,6 +932,7 @@
         drawMuteUi(state);
       }).catch(function () {
         state.muted = !next;
+        muteLockUntil = 0;
         drawMuteUi(state);
         showToast("Could not reach the player.");
       });

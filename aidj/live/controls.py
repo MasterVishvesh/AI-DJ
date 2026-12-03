@@ -23,6 +23,7 @@ class Controls:
         self.skip_requested = False
         self.skip_at = 0.0
         self.pending_rating: tuple[int, str] | None = None
+        self.output_flush = threading.Event()
         self._lock = threading.Lock()
 
     def handle(self, key: str) -> None:
@@ -33,6 +34,7 @@ class Controls:
                 logger.info("paused" if self.paused else "playing")
             elif key == "m":
                 self.muted = not self.muted
+                self.output_flush.set()
                 logger.info("muted" if self.muted else "unmuted")
             elif key == "n":
                 self._mark_skip()
@@ -91,15 +93,16 @@ class Controls:
     def set_mute(self, enabled: bool) -> None:
         """Silence the speakers while the set keeps advancing.
 
-        The flag is written without the control lock so the audio thread can
-        see it on the next block instead of waiting on pause/skip work.
+        Also asks the audio thread to flush the device buffer so mute is not
+        stuck behind already-queued sound.
         """
         self.muted = bool(enabled)
+        self.output_flush.set()
 
     def toggle_mute(self) -> bool:
         """Flip mute and return the new state."""
         enabled = not self.muted
-        self.muted = enabled
+        self.set_mute(enabled)
         return enabled
 
     def rate(self, score: int, tag: str = "") -> None:

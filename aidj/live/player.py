@@ -118,6 +118,7 @@ class LivePlayer:
         self._status_lock = threading.Lock()
         self._ahead_window: list[float] = []
         self._stop_silenced = False
+        self._flush_output = threading.Event()
 
     def play_device(self, device: int | None = None) -> None:
         """Play through speakers until stop or quit."""
@@ -130,14 +131,16 @@ class LivePlayer:
         )
         keys.start()
         block = 1024
-        logger.info("sound feed blocking, block %s samples", block)
+        # Keep latency low so mute/unmute is not stuck behind a long device buffer.
+        latency = 0.08
+        logger.info("sound feed blocking, block %s samples, latency %.2fs", block, latency)
         with sounddevice.OutputStream(
             samplerate=self.sample_rate,
             channels=2,
             dtype="float32",
             blocksize=block,
             device=device,
-            latency=0.4,
+            latency=latency,
         ) as stream:
             self._feed_speakers(stream, block)
         self.close()
@@ -641,6 +644,10 @@ class LivePlayer:
             return
         self._watching = True
         watch(self.playlist_path, self.on_playlist_change, stop=self._stop)
+
+    def set_mute(self, enabled: bool) -> None:
+        """Mute or unmute immediately, flushing audio already queued to the device."""
+        self.controls.set_mute(enabled)
 
     def seek_by(self, delta: float) -> None:
         """Skip ``delta`` seconds inside the song under the playhead."""
@@ -1407,9 +1414,29 @@ class LivePlayer:
         inside the sound library, so a short pause in the rest of the program
         does not repeat a slice of the beat.
         """
+        write = getattr(stream, "write")
         while not self._stop.is_set() and not self.controls.quit:
-            write = getattr(stream, "write")
+            if self.controls.output_flush.is_set() or self._flush_output.is_set():
+                self.controls.output_flush.clear()
+                self._flush_output.clear()
+                self._flush_device(stream)
             write(self._speaker_frame(block))
+
+    def _flush_device(self, stream: object) -> None:
+        """Drop audio already sitting in the device buffer (used for mute)."""
+        try:
+            abort = getattr(stream, "abort", None)
+            start = getattr(stream, "start", None)
+            if callable(abort) and callable(start):
+                abort()
+                start()
+                return
+            stop = getattr(stream, "stop", None)
+            if callable(stop) and callable(start):
+                stop()
+                start()
+        except Exception:
+            logger.exception("could not flush the output stream for mute")
 
     def _speaker_frame(self, frames: int) -> np.ndarray:
         """One stereo block in the layout the sound card expects."""

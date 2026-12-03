@@ -162,14 +162,13 @@ def create_app(player: LivePlayer) -> FastAPI:
     def mute(body: MuteBody | None = None) -> dict[str, object]:
         """Silence the speakers, or unmute. The set still advances.
 
-        Mute is applied before building the snapshot so the audio thread can
-        react without waiting on the queue payload.
+        Flushes the device buffer so already-queued audio does not keep playing.
         """
         if body is None or body.enabled is None:
-            enabled = player.controls.toggle_mute()
+            enabled = not player.controls.muted
         else:
             enabled = body.enabled
-            player.controls.set_mute(enabled)
+        player.set_mute(enabled)
         _emit("user.action", action="mute", enabled=enabled)
         # Keep the response small so the page does not rebuild the whole queue.
         return {"muted": enabled}
