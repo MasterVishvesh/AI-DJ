@@ -22,11 +22,12 @@ File: `ui/index.html`
 - **Up next** card with mix length and move badge
 
 ### Controls
-- **Start / Pause / Continue** (one button, label changes), Skip, Stop, Loop
+- **Start / Pause / Continue** (one button, label changes), Skip, Stop, Mute, Loop
 - Stop no longer kills the set — Continue resumes
-- Seek: progress drag + ±10s / ±20s (`POST /seek`)
+- Seek: progress drag + ±10s / ±20s (`POST /seek`); near the exit, hands off to the normal mix / Skip path
 - Join length: **10-15s** / **By move**
 - Set energy slider
+- Each launch uses a **random planner seed** (unless `--seed N`) so the opener and chain change
 
 ### Queue
 - Track count

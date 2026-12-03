@@ -273,9 +273,11 @@ class LivePlayer:
         return {
             "playing": self._producer_started and not self.controls.stopped,
             "paused": self.controls.paused,
+            "muted": self.controls.muted,
             "stopped": self.controls.stopped,
             "loop": self.controls.loop,
             "round": 1 if current is None else current.round_index,
+            "seed": self.planner.seed,
             "energy": 0.5 if energy is None else energy,
             "join_policy": self.planner.join_policy,
             "playlist": self.playlist_path,
@@ -649,8 +651,8 @@ class LivePlayer:
         """Jump inside the current song window. ``position`` is seconds from its start.
 
         Forward seeks drop prepared samples when the buffer already holds that
-        stretch. Backward seeks, or jumps past what is buffered, rebuild the
-        rest of the window from that song time.
+        stretch. Near the exit, hand off to the normal skip mix so the blend
+        stays intact. Backward seeks rebuild the rest of the window.
         """
         play, span_start, elapsed, duration, span_end = self._playhead_window()
         if play is None or duration <= 0.0:
@@ -667,6 +669,13 @@ class LivePlayer:
             delta=round(delta, 2),
             song=play.song_id[:8],
         )
+        handoff = _mix_handoff_seconds(play, self._upcoming)
+        if delta > 0.0 and duration - target <= handoff:
+            if self._ride_into_buffered_mix(span_start, duration, span_end):
+                return
+            self._notify("Near the end — mixing next")
+            self.controls.request_skip()
+            return
         if delta > 0.0:
             master = self.consumed_samples / self.sample_rate
             span_left = max(0.0, span_end - master - 0.05)
@@ -685,6 +694,26 @@ class LivePlayer:
             self._warn("seek past the buffered part is not available near a mix")
             return
         self._rebuild_from(play, span_start, target)
+
+    def _ride_into_buffered_mix(
+        self,
+        span_start: float,
+        duration: float,
+        span_end: float,
+    ) -> bool:
+        """If the planned join is already rendered, drop into it instead of rebuilding."""
+        master = self.consumed_samples / self.sample_rate
+        song_tail = span_start + duration
+        if span_end <= song_tail + 1.0:
+            return False
+        drop_to = min(span_end - 0.5, max(master, song_tail - 2.0))
+        drop_by = drop_to - master
+        if drop_by < 0.04:
+            return False
+        self.timeline.drop(drop_by)
+        self.consumed_samples += int(round(drop_by * self.sample_rate))
+        self._notify("Into the mix")
+        return True
 
     def _playhead_window(
         self,
@@ -1391,12 +1420,16 @@ class LivePlayer:
         if audio.ndim == 1:
             stereo[:, 0] = audio
             stereo[:, 1] = audio
-            return stereo
-        count = min(2, audio.shape[0])
-        for index in range(count):
-            stereo[:, index] = audio[index]
-        if count < 2:
-            stereo[:, count:] = 0
+        else:
+            count = min(2, audio.shape[0])
+            for index in range(count):
+                stereo[:, index] = audio[index]
+            if count < 2:
+                stereo[:, count:] = 0
+        # Mute after the playhead advances so silence is instant and unmute
+        # continues from the current song time (no rebuild, no pause).
+        if self.controls.muted:
+            stereo.fill(0.0)
         return stereo
 
     def _output_block(self, frames: int) -> np.ndarray:
@@ -1508,6 +1541,18 @@ def _seek_notice(position: float) -> str:
     minutes = int(position // 60)
     seconds = int(position % 60)
     return f"Seek {minutes:02d}:{seconds:02d}"
+
+
+def _mix_handoff_seconds(play: Play, upcoming: Play | None) -> float:
+    """How close to the window end a seek should become a normal mix."""
+    handoff = 22.0
+    for item in (play, upcoming):
+        if item is None:
+            continue
+        seconds = float(item.transition_seconds or 0.0)
+        if seconds > 0.0:
+            handoff = max(handoff, seconds + 6.0)
+    return handoff
 
 
 def _bpm(profile: SongProfile) -> float:
@@ -1646,7 +1691,12 @@ def main() -> None:
     raise_process_priority()
     parser = argparse.ArgumentParser(description="Play a planned set")
     parser.add_argument("--playlist", default="")
-    parser.add_argument("--seed", type=int, default=8)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="planner seed; omit for a fresh random set each launch",
+    )
     parser.add_argument("--join-policy", default="by_move", choices=["fixed_10_15", "by_move"])
     parser.add_argument("--device", type=int, default=None)
     parser.add_argument("--list-devices", action="store_true")
@@ -1659,8 +1709,11 @@ def main() -> None:
         return
     if not args.playlist:
         parser.error("--playlist is required")
+    import secrets
+
+    seed = args.seed if args.seed is not None else secrets.randbelow(2_147_483_647)
     library = library_from_playlist(args.playlist)
-    player = LivePlayer(library, seed=args.seed)
+    player = LivePlayer(library, seed=seed)
     player.set_join_policy(args.join_policy)
     player.playlist_path = args.playlist
     from aidj.logs.writer import emit, finish_run, start_run
@@ -1670,9 +1723,10 @@ def main() -> None:
     for song in library:
         key = song.status or "unknown"
         counts[key] = counts.get(key, 0) + 1
+    logger.info("set seed %s%s", seed, "" if args.seed is not None else " (random)")
     run = start_run(
         "live",
-        seed=args.seed,
+        seed=seed,
         playlist=args.playlist,
         song_counts=counts,
         mix_time=lambda: player.consumed_samples / player.sample_rate,

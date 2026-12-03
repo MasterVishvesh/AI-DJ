@@ -71,6 +71,9 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
 
     assert client.post("/pause").json()["paused"] is True
     assert client.post("/play").json()["paused"] is False
+    assert client.post("/mute", json={"enabled": True}).json()["muted"] is True
+    assert client.post("/mute", json={"enabled": False}).json()["muted"] is False
+    assert client.get("/state").json()["muted"] is False
     for _ in range(40):
         if client.get("/state").json().get("look_ahead", 0) >= 1.0:
             break

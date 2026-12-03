@@ -28,15 +28,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="AI Live DJ")
     parser.add_argument("--playlist", required=True)
     parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--seed", type=int, default=8)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="planner seed; omit for a fresh random set each launch",
+    )
     parser.add_argument("--join-policy", default="by_move", choices=["fixed_10_15", "by_move"])
     parser.add_argument("--device", type=int, default=None)
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--no-stems", action="store_true")
     parser.add_argument("--classic", action="store_true", help="use the older multi-move planner")
     args = parser.parse_args()
+    import secrets
+
+    seed = args.seed if args.seed is not None else secrets.randbelow(2_147_483_647)
     library = library_from_playlist(args.playlist)
-    player = LivePlayer(library, seed=args.seed)
+    player = LivePlayer(library, seed=seed)
     player.planner.simple_mode = not args.classic
     player.set_join_policy(args.join_policy)
     player.playlist_path = args.playlist
@@ -46,9 +54,10 @@ def main() -> None:
     for song in library:
         key = song.status or "unknown"
         counts[key] = counts.get(key, 0) + 1
+    logger.info("set seed %s%s", seed, "" if args.seed is not None else " (random)")
     run = start_run(
         "live",
-        seed=args.seed,
+        seed=seed,
         playlist=args.playlist,
         song_counts=counts,
         mix_time=lambda: player.consumed_samples / player.sample_rate,

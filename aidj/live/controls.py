@@ -11,11 +11,12 @@ logger = logging.getLogger(__name__)
 
 
 class Controls:
-    """Pause, skip, stop, loop, rate, and quit."""
+    """Pause, mute, skip, stop, loop, rate, and quit."""
 
     def __init__(self) -> None:
         """Start in play, with looping on."""
         self.paused = False
+        self.muted = False
         self.stopped = False
         self.quit = False
         self.loop = True
@@ -30,6 +31,9 @@ class Controls:
             if key == "p":
                 self.paused = not self.paused
                 logger.info("paused" if self.paused else "playing")
+            elif key == "m":
+                self.muted = not self.muted
+                logger.info("muted" if self.muted else "unmuted")
             elif key == "n":
                 self._mark_skip()
                 logger.info("skip")
@@ -83,6 +87,20 @@ class Controls:
         """Keep starting new rounds when ``enabled`` is true."""
         with self._lock:
             self.loop = enabled
+
+    def set_mute(self, enabled: bool) -> None:
+        """Silence the speakers while the set keeps advancing.
+
+        The flag is written without the control lock so the audio thread can
+        see it on the next block instead of waiting on pause/skip work.
+        """
+        self.muted = bool(enabled)
+
+    def toggle_mute(self) -> bool:
+        """Flip mute and return the new state."""
+        enabled = not self.muted
+        self.muted = enabled
+        return enabled
 
     def rate(self, score: int, tag: str = "") -> None:
         """Queue a 1–5 rating for the transition that just played."""

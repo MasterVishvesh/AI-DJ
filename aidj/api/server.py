@@ -40,6 +40,12 @@ class LoopBody(BaseModel):
     enabled: bool | None = None
 
 
+class MuteBody(BaseModel):
+    """Whether the speakers are silenced while the set keeps moving."""
+
+    enabled: bool | None = None
+
+
 class SongIdBody(BaseModel):
     """The song the listener wants to mix in now."""
 
@@ -151,6 +157,22 @@ def create_app(player: LivePlayer) -> FastAPI:
         player.controls.set_loop(enabled)
         _emit("user.action", action="loop", enabled=enabled)
         return player.snapshot()
+
+    @app.post("/mute")
+    def mute(body: MuteBody | None = None) -> dict[str, object]:
+        """Silence the speakers, or unmute. The set still advances.
+
+        Mute is applied before building the snapshot so the audio thread can
+        react without waiting on the queue payload.
+        """
+        if body is None or body.enabled is None:
+            enabled = player.controls.toggle_mute()
+        else:
+            enabled = body.enabled
+            player.controls.set_mute(enabled)
+        _emit("user.action", action="mute", enabled=enabled)
+        # Keep the response small so the page does not rebuild the whole queue.
+        return {"muted": enabled}
 
     @app.post("/join-policy")
     def join_policy(body: JoinPolicyBody) -> dict[str, object]:

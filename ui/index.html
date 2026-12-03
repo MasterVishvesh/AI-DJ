@@ -437,6 +437,9 @@
             <button class="rect" id="stop" type="button" title="Stop" aria-label="Stop">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
             </button>
+            <button class="rect" id="mute" type="button" title="Mute" aria-label="Mute">
+              <svg id="mute-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.74 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
             <button class="rect" id="loop" type="button" title="Loop" aria-label="Loop">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
             </button>
@@ -521,6 +524,7 @@
               <div class="stat"><div class="label">CPU load</div><div class="value" id="stat-cpu">—</div></div>
               <div class="stat"><div class="label">Stems</div><div class="value" id="stat-stems">—</div></div>
               <div class="stat"><div class="label">Last join</div><div class="value" id="stat-join">—</div></div>
+              <div class="stat"><div class="label">Set seed</div><div class="value" id="stat-seed">—</div></div>
             </div>
             <div class="health-note" id="health-note">Connecting…</div>
           </section>
@@ -686,6 +690,7 @@
       const badge = document.getElementById("now-badge");
       if (state.stopped) { badge.className = "badge muted"; badge.textContent = "STOPPED"; }
       else if (state.paused) { badge.className = "badge orange"; badge.textContent = "PAUSED"; }
+      else if (state.muted && state.playing) { badge.className = "badge orange"; badge.textContent = "MUTED"; }
       else if (state.skipping) { badge.className = "badge blue"; badge.textContent = "SKIPPING AT NEXT BEAT"; }
       else if (typeof state.beat_lock_ms === "number" && state.beat_lock_ms <= 20) {
         badge.className = "badge green"; badge.textContent = "BEAT LOCKED • PLAYING";
@@ -728,6 +733,7 @@
       }
       wave.classList.toggle("live", playing);
       document.getElementById("loop").classList.toggle("on", !!state.loop);
+      drawMuteUi(state);
       const policy = state.join_policy || "by_move";
       document.getElementById("join-fixed").classList.toggle("on", policy !== "by_move");
       document.getElementById("join-move").classList.toggle("on", policy === "by_move");
@@ -739,6 +745,7 @@
       const stemMode = state.stem_mode || "off";
       document.getElementById("stems-mode").value = stemMode === "auto" ? "paused" : stemMode;
       document.getElementById("stat-ahead").textContent = (state.look_ahead == null ? "—" : Number(state.look_ahead).toFixed(1) + " s");
+      document.getElementById("stat-seed").textContent = state.seed == null ? "—" : String(state.seed);
       document.getElementById("stat-cpu").textContent = (state.cpu_load == null ? "—" : Math.round(Number(state.cpu_load) * 100) + "%");
       const stems = state.stems || {};
       document.getElementById("stat-stems").textContent = stems.effective || stemMode;
@@ -816,6 +823,25 @@
       });
     }
 
+    function drawMuteUi(view) {
+      const muted = !!view.muted;
+      const muteBtn = document.getElementById("mute");
+      muteBtn.classList.toggle("on", muted);
+      muteBtn.title = muted ? "Unmute" : "Mute";
+      muteBtn.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+      document.getElementById("mute-icon").innerHTML = muted
+        ? '<path d="M16.5 12c0-1.77-1-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>'
+        : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.74 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+      const badge = document.getElementById("now-badge");
+      if (muted && view.playing && !view.paused && !view.stopped) {
+        badge.className = "badge orange";
+        badge.textContent = "MUTED";
+      } else if (!muted && badge.textContent === "MUTED") {
+        if (view.paused) { badge.className = "badge orange"; badge.textContent = "PAUSED"; }
+        else if (view.playing) { badge.className = "badge green"; badge.textContent = "PLAYING"; }
+      }
+    }
+
     function applyMessage(message) {
       if (message.full) state = message;
       else {
@@ -879,6 +905,32 @@
     };
     document.getElementById("skip").onclick = function () { post("/skip"); };
     document.getElementById("stop").onclick = function () { post("/stop"); };
+    document.getElementById("mute").onclick = function () {
+      const next = !state.muted;
+      state.muted = next;
+      drawMuteUi(state);
+      fetch("/mute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: next })
+      }).then(function (response) {
+        if (!response.ok) {
+          state.muted = !next;
+          drawMuteUi(state);
+          showToast("Mute failed (" + response.status + ")");
+          return null;
+        }
+        return response.json();
+      }).then(function (data) {
+        if (!data) return;
+        state.muted = !!data.muted;
+        drawMuteUi(state);
+      }).catch(function () {
+        state.muted = !next;
+        drawMuteUi(state);
+        showToast("Could not reach the player.");
+      });
+    };
     document.getElementById("seek-back-20").onclick = function () { post("/seek", { delta: -20 }); };
     document.getElementById("seek-back-10").onclick = function () { post("/seek", { delta: -10 }); };
     document.getElementById("seek-fwd-10").onclick = function () { post("/seek", { delta: 10 }); };
