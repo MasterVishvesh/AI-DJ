@@ -48,6 +48,19 @@ class VectorIndex:
             return
         self.vectors = np.vstack([self.vectors, stacked])
 
+    def remove(self, song_id: str) -> bool:
+        """Drop one song id. Return True when that id was in the index."""
+        if song_id not in self.ids:
+            return False
+        index = self.ids.index(song_id)
+        self.ids.pop(index)
+        if self.vectors is None or self.vectors.size == 0:
+            self.vectors = None
+            return True
+        kept = np.delete(self.vectors, index, axis=0)
+        self.vectors = None if kept.size == 0 else kept
+        return True
+
     def search(
         self,
         vector: np.ndarray,

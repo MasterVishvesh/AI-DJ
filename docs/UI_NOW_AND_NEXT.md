@@ -3,7 +3,8 @@
 Target look: the latest dark navy/purple **AI LIVE DJ** mockup — full-width Now/Up next + controls, Queue with Last Mix / System Health beside it only, green progress over light waveform, rectangular transport, `#` queue column, color-coded tags.
 
 Page: `http://127.0.0.1:8010`  
-File: `ui/index.html`
+File: `ui/index.html`  
+Living project plan: `docs/PLAN.md`
 
 ---
 
@@ -39,7 +40,7 @@ File: `ui/index.html`
 
 ### Sidebar
 - **Last mix**: star rating, tags, note box, Save Rating
-- **System health**: look-ahead, CPU, stems, last join, buffer / underflow note
+- **System health**: look-ahead, CPU, stems, last join, set seed, buffer / underflow note
 
 ### Footer
 - Playlist path

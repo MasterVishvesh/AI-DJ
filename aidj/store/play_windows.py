@@ -100,6 +100,12 @@ def save_window(
     )
 
 
+def delete_windows(song_id: str, database_path: Path | None = None) -> None:
+    """Remove every stored window for ``song_id``."""
+    with _connect(database_path) as connection:
+        connection.execute("DELETE FROM play_windows WHERE song_id = ?", (song_id,))
+
+
 def list_windows(
     song_id: str | None = None,
     database_path: Path | None = None,

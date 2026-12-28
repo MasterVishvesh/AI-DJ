@@ -45,6 +45,7 @@ from aidj.session.planner import SetPlanner, _mix_seconds
 from aidj.session.playlist import watch
 from aidj.session.render import load_song_audio, write_wav
 from aidj.session.stem_queue import SAFE_AHEAD_SECONDS, SAFE_RENDER_SPEED
+from aidj.store.cleanup import hash_still_in_playlist, profile_for_path, purge_song, same_path
 from aidj.store.database import get_profile_by_hash
 from aidj.store.transition_log import save_rating
 from aidj.timing import process_cpu_seconds, stage
@@ -119,6 +120,9 @@ class LivePlayer:
         self._ahead_window: list[float] = []
         self._stop_silenced = False
         self._flush_output = threading.Event()
+        self._purge_after: dict[str, SongProfile] = {}
+        self._seen_hashes: dict[str, str] = {}
+        self._session_paths: set[str] = set()
 
     def play_device(self, device: int | None = None) -> None:
         """Play through speakers until stop or quit."""
@@ -235,6 +239,7 @@ class LivePlayer:
 
     def close(self) -> None:
         """Stop the producer and flush the run log."""
+        self._flush_purged_songs()
         self._stop.set()
         try:
             from aidj.logs.writer import finish_run
@@ -525,6 +530,9 @@ class LivePlayer:
 
     def note_ready(self, profile: SongProfile) -> None:
         """Analysis finished. Mix this song in next."""
+        if profile.file_path and not Path(profile.file_path).is_file():
+            purge_song(profile.song_id, profile.file_hash)
+            return
         self.play_next(profile)
 
     def play_next(self, profile: SongProfile) -> None:
@@ -582,15 +590,19 @@ class LivePlayer:
             return
         profile = get_profile_by_hash(digest)
         if profile is None:
+            self._remember_session_path(path)
             self._remember_pending(path, "analyzing")
             if self.analysis_queue is not None:
                 self.analysis_queue.enqueue(path)
             self._warn(f"analyzing {path.name}; it will mix in next")
             return
+        if not same_path(profile.file_path, path):
+            profile = profile.model_copy(update={"file_path": str(path)})
+        self._remember_session_path(path)
         self.play_next(profile)
 
     def on_playlist_change(self, added: list[Path], removed: list[Path]) -> None:
-        """Files dropped into the playlist join next. Removed files are not chosen again."""
+        """Files dropped into the playlist join next. Missing files lose their stored data."""
         if added or removed:
             _emit(
                 "playlist.changed",
@@ -603,18 +615,28 @@ class LivePlayer:
             self.forget_file(path)
 
     def forget_file(self, path: Path) -> None:
-        """Drop a file that left the playlist. The window already playing finishes."""
-        key = str(path).casefold()
+        """Drop a file that left the playlist and delete its stored data when unused."""
         self.pending = [
-            item for item in self.pending if str(item.get("path", "")).casefold() != key
+            item for item in self.pending if not same_path(str(item.get("path", "")), path)
         ]
-        match = next(
-            (song for song in self.library.values() if song.file_path.casefold() == key),
-            None,
-        )
+        self._session_paths = {
+            item for item in self._session_paths if not same_path(item, path)
+        }
+        match = self._song_for_missing_path(path)
         if match is None:
             return
+        if hash_still_in_playlist(match.file_hash, self.playlist_path):
+            if self._current is None or self._current.song_id != match.song_id:
+                self.remove_song(match.song_id)
+            return
+        if self._current is not None and self._current.song_id == match.song_id:
+            self._purge_after[match.song_id] = match
+            self.planner.remove_song(match.song_id)
+            self.controls.request_skip()
+            self._warn(f"{path.name} was deleted; mixing next")
+            return
         self.remove_song(match.song_id)
+        purge_song(match.song_id, match.file_hash)
 
     def remove_song(self, song_id: str) -> None:
         """Stop choosing ``song_id``. The window already playing still finishes."""
@@ -632,6 +654,77 @@ class LivePlayer:
                 self._upcoming = self.planner.next_play()
             self.planner.remove_song(song_id)
 
+    def _flush_purged_songs(self) -> None:
+        """Delete stored data after a missing song is no longer playing or mixing."""
+        if not self._purge_after:
+            return
+        live = {
+            play.song_id
+            for play in (self._current, self._upcoming)
+            if play is not None
+        }
+        finished = [song_id for song_id in self._purge_after if song_id not in live]
+        for song_id in finished:
+            profile = self._purge_after.pop(song_id)
+            self.library.pop(song_id, None)
+            self.audio_for.pop(song_id, None)
+            purge_song(profile.song_id, profile.file_hash)
+
+    def _song_for_missing_path(self, path: Path) -> SongProfile | None:
+        """Find the song that lived at ``path``, using the hash remembered while it existed."""
+        keys = {str(path).casefold()}
+        try:
+            keys.add(str(path.resolve()).casefold())
+        except OSError:
+            pass
+        digest = next((self._seen_hashes[key] for key in keys if key in self._seen_hashes), "")
+        if digest:
+            found = self.library.get(digest) or get_profile_by_hash(digest)
+            if found is not None:
+                return found
+        return profile_for_path(path, list(self.library.values())) or profile_for_path(path)
+
+    def _remember_playlist_files(self) -> None:
+        """Remember the hash of every playlist file that is present now."""
+        from aidj.session.playlist import load_playlist
+
+        remembered: dict[str, str] = {}
+        files: list[Path] = []
+        if self.playlist_path:
+            files.extend(load_playlist(self.playlist_path))
+        files.extend(self.session_files())
+        for item in files:
+            try:
+                digest = compute_file_hash(item)
+            except OSError:
+                continue
+            remembered[str(item).casefold()] = digest
+            try:
+                remembered[str(item.resolve()).casefold()] = digest
+            except OSError:
+                pass
+        self._seen_hashes = remembered
+
+    def session_files(self) -> list[Path]:
+        """Subfolder songs added for this running session."""
+        return [Path(item) for item in sorted(self._session_paths)]
+
+    def _remember_session_path(self, path: Path) -> None:
+        """Keep a subfolder song in the session watch list."""
+        root = Path(self.playlist_path) if self.playlist_path else None
+        if root is None or not root.is_dir():
+            return
+        try:
+            resolved = path.resolve()
+            folder = root.resolve()
+        except OSError:
+            return
+        if resolved.parent == folder:
+            return
+        if folder not in resolved.parents:
+            return
+        self._session_paths.add(str(resolved))
+
     def _remember_pending(self, path: Path, status: str) -> None:
         """Show one queue row for a file that is not ready yet."""
         key = str(path)
@@ -643,7 +736,18 @@ class LivePlayer:
         if self._watching or not self.playlist_path:
             return
         self._watching = True
-        watch(self.playlist_path, self.on_playlist_change, stop=self._stop)
+        self._remember_playlist_files()
+        watch(
+            self.playlist_path,
+            self._on_watched_playlist,
+            stop=self._stop,
+            extra_paths=self.session_files,
+        )
+
+    def _on_watched_playlist(self, added: list[Path], removed: list[Path]) -> None:
+        """Handle one playlist poll, then remember the files that remain."""
+        self.on_playlist_change(added, removed)
+        self._remember_playlist_files()
 
     def set_mute(self, enabled: bool) -> None:
         """Mute or unmute immediately, flushing audio already queued to the device."""
@@ -843,8 +947,10 @@ class LivePlayer:
                 self._note_perf()
                 self._save_rating()
                 if self.controls.paused or self.controls.stopped:
+                    self._flush_purged_songs()
                     time.sleep(0.05)
                     continue
+                self._flush_purged_songs()
                 if self._consider_skip():
                     self._begin_skip()
                     continue
@@ -866,6 +972,7 @@ class LivePlayer:
                         self.played.append(chosen)
                         with self._plan_lock:
                             self._upcoming = follower
+                        self._flush_purged_songs()
                         continue
                 if self.timeline.seconds_ahead() >= 30.0:
                     time.sleep(0.02)
@@ -904,6 +1011,7 @@ class LivePlayer:
                 self._current = nxt
                 self.played.append(nxt)
                 self._prefetch(follower)
+                self._flush_purged_songs()
         except Exception:
             logger.exception("producer failed; holding the current song")
             self.fallbacks += 1
@@ -1297,6 +1405,7 @@ class LivePlayer:
             self.played.append(chosen)
             with self._plan_lock:
                 self._upcoming = follower
+            self._flush_purged_songs()
         finally:
             self._rendering = False
         if self._skip_again or self._queued_during_join():

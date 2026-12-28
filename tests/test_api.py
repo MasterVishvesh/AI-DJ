@@ -51,6 +51,7 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
     assert "Now playing" in page.text
     assert "Up next" in page.text
     assert "Add Tracks" in page.text
+    assert "Subfolders" in page.text
     assert "System health" in page.text
     assert "Save Rating" in page.text
     assert "By move" in page.text
@@ -127,3 +128,32 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
         payload = socket.receive_json()
         assert "now" in payload
         assert "queue" in payload
+
+
+def test_subfolder_songs_join_only_after_add(tmp_path: Path) -> None:
+    """A nested song stays out of the set until the page adds it for this session."""
+    import soundfile
+
+    folder = tmp_path / "playlist"
+    nested = folder / "haryanvi"
+    nested.mkdir(parents=True)
+    top = folder / "top.wav"
+    inner = nested / "inner.wav"
+    soundfile.write(top, np.zeros(800, dtype=np.float32), 8000)
+    soundfile.write(inner, np.ones(800, dtype=np.float32), 8000)
+    player = _player()
+    player.playlist_path = str(folder)
+    client = TestClient(create_app(player))
+    listed = client.get("/library/subfolders").json()
+    assert listed["folders"] == ["haryanvi"]
+    assert listed["songs"][0]["title"] == "inner.wav"
+    assert listed["songs"][0]["in_session"] is False
+    before = {item.get("title") for item in client.get("/state").json()["queue"]}
+    assert "inner.wav" not in before
+    added = client.post("/songs/add-session", json={"paths": [str(inner)]})
+    assert added.status_code == 200
+    titles = {item.get("title") for item in added.json()["queue"]}
+    assert "inner.wav" in titles or any(
+        item.get("status") == "analyzing" and "inner.wav" in str(item.get("title", ""))
+        for item in added.json()["queue"]
+    )

@@ -17,19 +17,17 @@ AUDIO_SUFFIXES = {".mp3", ".wav", ".flac", ".m4a", ".ogg", ".aac"}
 _HELPER_ENDINGS = (".beat-check.wav", ".grid-check.wav", ".instrumental.wav")
 
 
-def load_playlist(source: str | Path) -> list[Path]:
+def load_playlist(source: str | Path, *, recursive: bool = False) -> list[Path]:
     """Return audio paths from a folder, an m3u, or a text file.
 
-    Missing files are logged and skipped. The same hash, and songs already
-    grouped as near-duplicates, appear once.
+    A folder load uses only the files sitting in that folder. Subfolders stay
+    out of the automatic set unless ``recursive`` is true. Missing files are
+    logged and skipped. The same hash, and songs already grouped as
+    near-duplicates, appear once.
     """
     path = Path(source)
     if path.is_dir():
-        found = [
-            item
-            for item in path.rglob("*")
-            if item.suffix.lower() in AUDIO_SUFFIXES and not _is_helper(item)
-        ]
+        found = _audio_files(path, recursive=recursive)
     elif path.suffix.lower() in {".m3u", ".m3u8", ".txt"}:
         found = _read_list(path)
     elif path.suffix.lower() in AUDIO_SUFFIXES and path.is_file():
@@ -75,14 +73,19 @@ def watch(
     *,
     interval: float = 10.0,
     stop: threading.Event | None = None,
+    extra_paths: Callable[[], list[Path]] | None = None,
 ) -> threading.Thread:
-    """Poll ``source`` and report paths that appeared or disappeared."""
+    """Poll ``source`` and report paths that appeared or disappeared.
+
+    ``extra_paths`` are session files, such as songs added from a subfolder.
+    They are watched for deletion. A new top-level file is still reported as added.
+    """
     flag = stop or threading.Event()
-    seen = {item.resolve() for item in load_playlist(source)}
+    seen = _watched_paths(source, extra_paths)
 
     def _loop() -> None:
         while not flag.wait(interval):
-            current = {item.resolve() for item in load_playlist(source)}
+            current = _watched_paths(source, extra_paths)
             added = sorted(current - seen, key=str)
             removed = sorted(seen - current, key=str)
             seen.clear()
@@ -94,6 +97,64 @@ def watch(
     thread = threading.Thread(target=_loop, name="playlist-watch", daemon=True)
     thread.start()
     return thread
+
+
+def _watched_paths(
+    source: str | Path,
+    extra_paths: Callable[[], list[Path]] | None,
+) -> set[Path]:
+    """Top-level playlist files, plus any session files that still exist."""
+    found = {item.resolve() for item in load_playlist(source)}
+    if extra_paths is None:
+        return found
+    for item in extra_paths():
+        if item.is_file():
+            found.add(item.resolve())
+    return found
+
+
+def subfolder_songs(source: str | Path) -> list[dict[str, str]]:
+    """Songs in folders under ``source``, grouped by that subfolder name.
+
+    Top-level playlist files are left out. The same recording appears once.
+    """
+    root = Path(source)
+    if not root.is_dir():
+        return []
+    top = {path.resolve() for path in load_playlist(root)}
+    found: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for path in _dedupe(_audio_files(root, recursive=True)):
+        resolved = path.resolve()
+        if resolved in top or resolved.parent == root.resolve():
+            continue
+        try:
+            digest = compute_file_hash(path)
+        except OSError:
+            continue
+        if digest in seen:
+            continue
+        seen.add(digest)
+        folder = str(resolved.parent.relative_to(root.resolve())).replace("\\", "/")
+        found.append(
+            {
+                "path": str(path),
+                "title": path.name,
+                "folder": folder,
+                "song_id": digest,
+            }
+        )
+    return found
+
+
+def _audio_files(folder: Path, *, recursive: bool) -> list[Path]:
+    """Audio files in ``folder``, and in its subfolders when ``recursive`` is true."""
+    items = folder.rglob("*") if recursive else folder.iterdir()
+    return [
+        item
+        for item in items
+        if item.is_file() and item.suffix.lower() in AUDIO_SUFFIXES and not _is_helper(item)
+    ]
 
 
 def _read_list(path: Path) -> list[Path]:

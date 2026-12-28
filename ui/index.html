@@ -322,6 +322,18 @@
       width: min(480px, 100%); background: var(--panel); border: 1px solid var(--line);
       border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
     }
+    .modal.wide { width: min(720px, 100%); }
+    .library-list {
+      max-height: 420px; overflow: auto; display: grid; gap: 12px; margin-bottom: 14px;
+    }
+    .library-folder { display: grid; gap: 6px; }
+    .library-folder h4 { margin: 0; font-size: 0.82rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .library-row {
+      display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center;
+      padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #101024;
+    }
+    .library-row.in-session { opacity: 0.55; }
+    .library-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .modal h3 { margin: 0 0 8px; }
     .modal p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
     .modal input[type="text"] {
@@ -479,6 +491,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="#9aa0c7" stroke-width="1.8" stroke-linecap="round"/></svg>
               </button>
               <button class="primary" id="add-tracks" type="button">+ Add Tracks</button>
+              <button id="subfolders" type="button">Subfolders</button>
               <button id="load-playlist" type="button">Load Playlist</button>
             </div>
           </div>
@@ -556,6 +569,17 @@
       <div class="actions">
         <button type="button" id="playlist-cancel">Cancel</button>
         <button class="primary" type="button" id="playlist-confirm">Load</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="library-modal">
+    <div class="modal wide">
+      <h3>Subfolder songs</h3>
+      <p>These songs stay out of the set until you add them for this session.</p>
+      <div class="library-list" id="library-list"></div>
+      <div class="actions">
+        <button type="button" id="library-cancel">Cancel</button>
+        <button class="primary" type="button" id="library-add">Add to player</button>
       </div>
     </div>
   </div>
@@ -882,6 +906,57 @@
       applyMessage(Object.assign({ full: true }, await response.json()));
     }
 
+    async function openSubfolderLibrary() {
+      const response = await fetch("/library/subfolders");
+      if (!response.ok) { showToast("Could not read subfolder songs."); return; }
+      const payload = await response.json();
+      const list = document.getElementById("library-list");
+      list.innerHTML = "";
+      const songs = payload.songs || [];
+      if (!songs.length) {
+        list.innerHTML = "<p>No songs in subfolders.</p>";
+      } else {
+        const groups = {};
+        songs.forEach(function (song) {
+          const folder = song.folder || "subfolder";
+          if (!groups[folder]) groups[folder] = [];
+          groups[folder].push(song);
+        });
+        Object.keys(groups).sort().forEach(function (folder) {
+          const block = document.createElement("div");
+          block.className = "library-folder";
+          const title = document.createElement("h4");
+          title.textContent = folder;
+          block.appendChild(title);
+          groups[folder].forEach(function (song) {
+            const row = document.createElement("label");
+            row.className = "library-row" + (song.in_session ? " in-session" : "");
+            const box = document.createElement("input");
+            box.type = "checkbox";
+            box.value = song.path;
+            box.disabled = !!song.in_session;
+            const name = document.createElement("span");
+            name.textContent = song.title;
+            const mark = document.createElement("small");
+            mark.textContent = song.in_session ? "In session" : "";
+            row.append(box, name, mark);
+            block.appendChild(row);
+          });
+          list.appendChild(block);
+        });
+      }
+      document.getElementById("library-modal").classList.add("show");
+    }
+
+    async function addSelectedSubfolderSongs() {
+      const boxes = Array.from(document.querySelectorAll("#library-list input[type=checkbox]:checked"));
+      const paths = boxes.map(function (box) { return box.value; });
+      if (!paths.length) { showToast("Select a subfolder song first."); return; }
+      document.getElementById("library-modal").classList.remove("show");
+      await post("/songs/add-session", { paths: paths });
+      showToast(paths.length + " song(s) added to this session.");
+    }
+
     async function uploadSelectedSongs() {
       const input = document.getElementById("song-files");
       const files = Array.from(input.files || []);
@@ -998,6 +1073,11 @@
       post("/stems", { mode: event.target.value });
     };
     document.getElementById("add-tracks").onclick = function () { document.getElementById("song-files").click(); };
+    document.getElementById("subfolders").onclick = function () { openSubfolderLibrary(); };
+    document.getElementById("library-cancel").onclick = function () {
+      document.getElementById("library-modal").classList.remove("show");
+    };
+    document.getElementById("library-add").onclick = function () { addSelectedSubfolderSongs(); };
     document.getElementById("song-files").onchange = function () { uploadSelectedSongs(); };
     document.getElementById("load-playlist").onclick = function () {
       document.getElementById("playlist-modal").classList.add("show");

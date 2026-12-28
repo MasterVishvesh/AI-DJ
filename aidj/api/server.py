@@ -13,13 +13,19 @@ from pydantic import BaseModel, Field, model_validator
 from aidj.api.updates import diff_update
 from aidj.config import project_root
 from aidj.live.player import LivePlayer
-from aidj.session.playlist import AUDIO_SUFFIXES, load_playlist
+from aidj.session.playlist import AUDIO_SUFFIXES, load_playlist, subfolder_songs
 
 
 class PathBody(BaseModel):
     """A playlist or a song on disk."""
 
     path: str
+
+
+class PathsBody(BaseModel):
+    """One or more song files chosen from a subfolder."""
+
+    paths: list[str]
 
 
 class JoinPolicyBody(BaseModel):
@@ -98,6 +104,46 @@ def create_app(player: LivePlayer) -> FastAPI:
     @app.get("/state")
     def state() -> dict[str, object]:
         """Now playing, the next song, and the queue."""
+        return player.snapshot()
+
+    @app.get("/library/subfolders")
+    def library_subfolders() -> dict[str, object]:
+        """Songs in playlist subfolders. These stay out until the page adds them."""
+        source = Path(player.playlist_path) if player.playlist_path else Path()
+        songs = subfolder_songs(source) if source.is_dir() else []
+        active = {song.song_id for song in player.library.values()}
+        pending_paths = {str(item.get("path", "")).casefold() for item in player.pending}
+        rows = []
+        for song in songs:
+            rows.append(
+                {
+                    **song,
+                    "in_session": song["song_id"] in active
+                    or song["path"].casefold() in pending_paths,
+                }
+            )
+        folders = sorted({str(item["folder"]) for item in rows})
+        return {"folders": folders, "songs": rows}
+
+    @app.post("/songs/add-session")
+    def songs_add_session(body: PathsBody) -> dict[str, object]:
+        """Add chosen subfolder songs to this running session only."""
+        root = Path(player.playlist_path) if player.playlist_path else None
+        if root is None or not root.is_dir():
+            player._warn("open a playlist folder before adding subfolder songs")
+            return player.snapshot()
+        added = 0
+        for raw in body.paths:
+            path = Path(raw)
+            if not _inside_folder(path, root):
+                player._warn(f"skipped {path.name}: not inside the playlist folder")
+                continue
+            player.accept_file(path)
+            added += 1
+        if added:
+            _emit("user.action", action="add_session_songs", count=added)
+        elif not body.paths:
+            player._warn("no subfolder song was selected")
         return player.snapshot()
 
     @app.get("/devices")
@@ -205,6 +251,7 @@ def create_app(player: LivePlayer) -> FastAPI:
     def playlist(body: PathBody) -> dict[str, object]:
         """Load a folder or a list, and keep songs that are already ready."""
         player.playlist_path = body.path
+        player._session_paths.clear()
         source = Path(body.path)
         if not source.exists():
             player._warn(f"playlist not found: {body.path}")
@@ -316,6 +363,16 @@ def _output_devices() -> list[dict[str, object]]:
             name = f"{name} (default)"
         rows.append({"id": index, "name": name})
     return rows
+
+
+def _inside_folder(path: Path, root: Path) -> bool:
+    """True when ``path`` is a file inside ``root``."""
+    try:
+        resolved = path.resolve()
+        folder = root.resolve()
+    except OSError:
+        return False
+    return resolved.is_file() and (resolved == folder or folder in resolved.parents)
 
 
 def _drop_folder(player: LivePlayer) -> Path:

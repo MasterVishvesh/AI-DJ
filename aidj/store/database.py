@@ -135,3 +135,10 @@ def list_songs(database_path: Path | None = None) -> list[SongProfile]:
             "SELECT profile_json FROM songs ORDER BY song_id"
         ).fetchall()
     return [SongProfile.from_json(row["profile_json"]) for row in rows]
+
+
+def delete_profile(song_id: str, database_path: Path | None = None) -> None:
+    """Remove one song row. Missing ids are ignored."""
+    with _connect(database_path) as connection:
+        connection.execute("DELETE FROM songs WHERE song_id = ?", (song_id,))
+    logger.info("deleted profile %s", song_id)

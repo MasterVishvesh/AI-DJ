@@ -15,6 +15,7 @@ from aidj.live.player import LivePlayer
 from aidj.session.dryrun import library_from_playlist
 from aidj.session.queue import AnalysisQueue
 from aidj.session.stem_queue import StemQueue
+from aidj.store.cleanup import purge_missing_playlist_songs, refresh_playlist_paths
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +44,10 @@ def main() -> None:
     import secrets
 
     seed = args.seed if args.seed is not None else secrets.randbelow(2_147_483_647)
+    dropped = purge_missing_playlist_songs(args.playlist)
+    if dropped:
+        logger.info("removed stored data for %s missing playlist songs", len(dropped))
+    refresh_playlist_paths(args.playlist)
     library = library_from_playlist(args.playlist)
     player = LivePlayer(library, seed=seed)
     player.planner.simple_mode = not args.classic
@@ -85,7 +90,7 @@ def main() -> None:
         player.stem_queue.set_mode("off")
     else:
         player.stem_queue.set_mode("paused")
-        logger.info("stem job paused so this copy does not rewrite the shared stem folder")
+        logger.info("stem job paused")
     player.stem_queue.start()
     app = create_app(player)
     url = f"http://127.0.0.1:{args.port}"

@@ -164,6 +164,21 @@ def test_a_song_that_is_not_ready_is_never_chosen() -> None:
         assert play.song_id != waiting.song_id
 
 
+def test_playlist_folder_skips_subfolders(tmp_path: Path) -> None:
+    """The automatic folder load keeps subfolder songs out of the set."""
+    from aidj.session.playlist import subfolder_songs
+
+    nested = tmp_path / "haryanvi"
+    nested.mkdir()
+    soundfile.write(tmp_path / "top.wav", np.zeros(100, dtype=np.float32), 8000)
+    soundfile.write(nested / "inner.wav", np.ones(120, dtype=np.float32), 8000)
+    found = load_playlist(tmp_path)
+    assert [path.name for path in found] == ["top.wav"]
+    extra = subfolder_songs(tmp_path)
+    assert [item["title"] for item in extra] == ["inner.wav"]
+    assert extra[0]["folder"] == "haryanvi"
+
+
 def test_playlist_folder_and_watcher(tmp_path: Path) -> None:
     """A folder lists audio files. The watcher reports a file added after the first scan."""
     soundfile.write(tmp_path / "a.wav", np.zeros(100, dtype=np.float32), 8000)
