@@ -22,6 +22,9 @@ def pack_run(run_dir: Path) -> Path:
         "perf.csv",
         "summary.md",
         "report.md",
+        "chat.jsonl",
+        "chat.md",
+        "app.log",
     )
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name in names:

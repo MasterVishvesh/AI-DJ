@@ -39,6 +39,7 @@ Living project plan: `docs/PLAN.md`
 - Rows: handle, mini art, title, duration, status pill, **Play Next**, remove
 
 ### Sidebar
+- **Chat**: full chat view from the top bar, with a choice of Auto, Always model, or Quick commands only. Chat can read run logs, stored songs, ratings, and project files. It cannot edit code, and actions the model proposes wait for Confirm
 - **Last mix**: star rating, tags, note box, Save Rating
 - **System health**: look-ahead, CPU, stems, last join, set seed, buffer / underflow note
 

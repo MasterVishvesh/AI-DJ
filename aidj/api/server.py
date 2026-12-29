@@ -11,6 +11,9 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, model_validator
 
 from aidj.api.updates import diff_update
+from aidj.chat import pending
+from aidj.chat.history import chat_history
+from aidj.chat.service import chat_status, confirm_chat, handle_chat
 from aidj.config import project_root
 from aidj.live.player import LivePlayer
 from aidj.session.playlist import AUDIO_SUFFIXES, load_playlist, subfolder_songs
@@ -75,6 +78,21 @@ class RateBody(BaseModel):
 
     rating: int = Field(ge=1, le=5)
     tags: list[str] = Field(default_factory=list)
+    note: str = ""
+
+
+class ChatBody(BaseModel):
+    """One listener sentence for the local chat model."""
+
+    message: str
+    route: Literal["auto", "model", "keywords"] = "auto"
+
+
+class ConfirmBody(BaseModel):
+    """The listener's answer to an action the model proposed."""
+
+    id: str
+    approve: bool
 
 
 class SeekBody(BaseModel):
@@ -99,7 +117,7 @@ def create_app(player: LivePlayer) -> FastAPI:
     @app.get("/")
     def home() -> FileResponse:
         """The control page."""
-        return FileResponse(page)
+        return FileResponse(page, headers={"Cache-Control": "no-cache"})
 
     @app.get("/state")
     def state() -> dict[str, object]:
@@ -182,8 +200,10 @@ def create_app(player: LivePlayer) -> FastAPI:
         """Scrub inside the current song window, or jump by a few seconds."""
         if body.position is not None:
             player.seek_to(body.position)
+            _emit("user.action", action="seek", position=body.position)
         else:
             player.seek_by(float(body.delta or 0.0))
+            _emit("user.action", action="seek", delta=body.delta)
         return player.snapshot()
 
     @app.post("/stop")
@@ -258,6 +278,7 @@ def create_app(player: LivePlayer) -> FastAPI:
             return player.snapshot()
         for path in load_playlist(source):
             player.accept_file(path)
+        _emit("user.action", action="playlist", path=body.path)
         return player.snapshot()
 
     @app.post("/songs")
@@ -312,8 +333,28 @@ def create_app(player: LivePlayer) -> FastAPI:
     @app.post("/rate")
     def rate(body: RateBody) -> dict[str, object]:
         """Store a 1–5 rating and any tags for the last transition."""
-        player.submit_rating(body.rating, body.tags)
+        player.submit_rating(body.rating, body.tags, note=body.note)
         return player.snapshot()
+
+    @app.get("/chat/status")
+    def chat_model_status() -> dict[str, object]:
+        """Whether the local Ollama chat model is ready."""
+        return chat_status()
+
+    @app.get("/chat/history")
+    def chat_log() -> dict[str, object]:
+        """Chat turns from this running set."""
+        return {"history": chat_history(), "pending": pending.current()}
+
+    @app.post("/chat/confirm")
+    def chat_confirm(body: ConfirmBody) -> dict[str, object]:
+        """Run or drop the action the model proposed."""
+        return confirm_chat(player, body.id, body.approve)
+
+    @app.post("/chat")
+    def chat(body: ChatBody) -> dict[str, object]:
+        """Turn one sentence into a player command. Playback stays local."""
+        return handle_chat(player, body.message, route=body.route)
 
     @app.websocket("/ws")
     async def ws(socket: WebSocket) -> None:

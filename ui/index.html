@@ -334,6 +334,114 @@
     }
     .library-row.in-session { opacity: 0.55; }
     .library-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .view-tabs {
+      display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+      background: #0a0a18; border: 1px solid var(--line);
+    }
+    .view-tabs button {
+      border: 0; background: transparent; border-radius: 999px; padding: 7px 16px;
+      font-size: 0.84rem; font-weight: 650; color: var(--muted);
+    }
+    .view-tabs button.on { background: rgba(124, 92, 255, 0.35); color: white; }
+    .chat-preview {
+      margin: 0 0 12px; color: #d6d8f5; font-size: 0.88rem; line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .chat-view {
+      display: none; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px;
+      padding: 12px 22px; height: calc(100vh - 128px); min-height: 480px;
+    }
+    body.chat-open .app { grid-template-columns: minmax(0, 1fr); }
+    body.chat-open .shell { display: none; }
+    body.chat-open .chat-view { display: grid; }
+    .chat-main { display: flex; flex-direction: column; min-height: 0; padding: 0; overflow: hidden; }
+    .chat-head {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .chat-avatar {
+      width: 34px; height: 34px; flex: none; border-radius: 11px; display: grid; place-items: center;
+      font-size: 0.72rem; font-weight: 800; color: white;
+      background: linear-gradient(145deg, #9b87ff, #5b3dff);
+    }
+    .chat-head h2 { margin: 0; font-size: 1rem; }
+    .chat-status { margin: 3px 0 0; color: var(--muted); font-size: 0.78rem; display: flex; align-items: center; gap: 7px; }
+    .chat-log {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px;
+      display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin;
+    }
+    .chat-empty { margin: auto; max-width: 440px; text-align: center; color: var(--muted); line-height: 1.5; }
+    .chat-empty h3 { color: var(--ink); margin: 0 0 8px; }
+    .chat-msg { display: flex; gap: 10px; align-items: flex-start; max-width: min(760px, 88%); flex: none; }
+    .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .chat-msg.bot { align-self: flex-start; }
+    .chat-msg .chat-avatar { width: 28px; height: 28px; border-radius: 9px; font-size: 0.62rem; }
+    .chat-stack { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .chat-msg.user .chat-stack { align-items: flex-end; }
+    .chat-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 0.74rem; }
+    .chat-tag {
+      border-radius: 999px; padding: 2px 8px; font-weight: 700; font-size: 0.7rem;
+      background: rgba(148, 163, 184, 0.12); color: #cbd5e1;
+    }
+    .chat-tag.model { background: rgba(124, 92, 255, 0.22); color: #ddd6fe; }
+    .chat-tag.quick { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+    .chat-tag.fail { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+    .chat-bubble {
+      padding: 11px 15px; border-radius: 16px; line-height: 1.5; font-size: 0.94rem;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .chat-msg.user .chat-bubble {
+      background: linear-gradient(180deg, #7c5cff, #6446f0); color: white; border-bottom-right-radius: 5px;
+    }
+    .chat-msg.bot .chat-bubble {
+      background: #1d1d3c; border: 1px solid var(--line); color: #eceeff; border-bottom-left-radius: 5px;
+    }
+    .chat-msg.bot.error .chat-bubble { border-color: rgba(239, 68, 68, 0.4); }
+    .chat-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chat-tools button {
+      padding: 3px 9px; font-size: 0.72rem; border-radius: 999px; background: transparent; color: var(--muted);
+    }
+    .chat-tools button:hover { color: var(--ink); }
+    .chat-choice button { padding: 6px 14px; font-size: 0.82rem; color: var(--ink); }
+    .chat-choice button.primary { background: linear-gradient(180deg, #8b78ff, var(--purple)); color: white; }
+    .chat-raw { font-size: 0.78rem; color: var(--muted); max-width: 100%; }
+    .chat-raw summary { cursor: pointer; }
+    .chat-raw pre {
+      margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: #0a0a18;
+      border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; color: #c7cbea;
+      font-family: Consolas, "Cascadia Mono", monospace;
+    }
+    .chat-dots { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: middle; }
+    .chat-dots i { width: 6px; height: 6px; border-radius: 50%; background: #a5a0ff; animation: chatdot 1s infinite ease-in-out; }
+    .chat-dots i:nth-child(2) { animation-delay: 0.15s; }
+    .chat-dots i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes chatdot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+    .chat-compose { border-top: 1px solid var(--line); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .chat-suggest { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .chat-suggest button { flex: none; white-space: nowrap; padding: 5px 11px; font-size: 0.76rem; border-radius: 999px; background: #12122a; }
+    .chat-row {
+      display: flex; gap: 10px; align-items: flex-end; padding: 8px; border-radius: 16px;
+      border: 1px solid var(--line); background: #0a0a18;
+    }
+    .chat-row:focus-within { border-color: var(--purple); }
+    .chat-row textarea {
+      flex: 1; min-height: 40px; max-height: 140px; margin: 0; resize: none; border: 0;
+      background: transparent; padding: 9px 8px; line-height: 1.45;
+    }
+    .chat-hint { margin: 0; color: var(--muted); font-size: 0.74rem; }
+    .chat-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+    .chat-side .card { padding: 12px 14px; flex: none; }
+    .chat-side .card-head { margin-bottom: 8px; }
+    .chat-now { margin: 0 0 4px; font-weight: 700; line-height: 1.3; }
+    .chat-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 0.82rem; padding: 3px 0; color: var(--muted); }
+    .chat-kv span { white-space: nowrap; }
+    .chat-kv strong { color: var(--ink); font-weight: 650; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-routes { display: grid; gap: 6px; }
+    .chat-routes button { text-align: left; padding: 8px 11px; }
+    .chat-routes b { display: block; font-size: 0.88rem; }
+    .chat-routes span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.76rem; line-height: 1.35; }
+    .chat-help { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; line-height: 1.7; }
+    .chat-help code { color: #ddd6fe; }
     .modal h3 { margin: 0 0 8px; }
     .modal p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
     .modal input[type="text"] {
@@ -343,10 +451,15 @@
     .modal .actions { display: flex; gap: 8px; justify-content: flex-end; }
     @media (max-width: 1100px) {
       .lower { grid-template-columns: 1fr; }
+      .chat-view { grid-template-columns: minmax(0, 1fr); height: auto; }
+      .chat-main { height: 75vh; }
+      .topbar { flex-wrap: wrap; }
       .hero { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      .topbar, .footer, .shell { padding-left: 12px; padding-right: 12px; }
+      .topbar, .footer, .shell, .chat-view { padding-left: 12px; padding-right: 12px; }
+      .chat-msg { max-width: 100%; }
+      .chat-log { padding: 14px 12px; }
       .now-inner { grid-template-columns: 84px 1fr; }
       .art { width: 84px; height: 84px; }
       .track-title { font-size: 1.1rem; }
@@ -363,6 +476,10 @@
         </div>
         <span>AI LIVE DJ</span>
       </div>
+      <nav class="view-tabs" aria-label="View">
+        <button id="view-player" type="button" class="on">Player</button>
+        <button id="view-chat" type="button">Chat</button>
+      </nav>
       <div class="pill green-text"><strong id="round">ROUND 01</strong></div>
       <label class="pill" style="padding:4px 10px 4px 12px">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l10-2v12" stroke="#9aa0c7" stroke-width="1.8"/><circle cx="7" cy="18" r="2.2" fill="#9aa0c7"/><circle cx="17" cy="16" r="2.2" fill="#9aa0c7"/></svg>
@@ -520,6 +637,11 @@
 
         <aside class="side-col">
           <section class="card">
+            <div class="card-head">Chat</div>
+            <p class="chat-preview" id="chat-preview">Talk to the DJ to skip, change energy, or review the last mix.</p>
+            <button class="primary" id="chat-open" type="button" style="width:100%">Open chat</button>
+          </section>
+          <section class="card">
             <div class="card-head">
               <span class="ico gold"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.8 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg></span>
               Last mix
@@ -544,6 +666,67 @@
         </aside>
       </div>
     </div>
+
+    <main class="chat-view" id="chat-view" aria-label="Chat">
+      <section class="card chat-main">
+        <div class="chat-head">
+          <div class="chat-avatar" aria-hidden="true">DJ</div>
+          <div>
+            <h2>DJ Chat</h2>
+            <p class="chat-status"><span class="dot off" id="chat-dot"></span><span id="chat-status">Checking local chat model…</span></p>
+          </div>
+          <div class="top-spacer"></div>
+          <button class="mini" id="chat-refresh" type="button">Check model</button>
+        </div>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+        <div class="chat-compose">
+          <div class="chat-suggest" id="chat-suggest">
+            <button type="button">Explain the current mix</button>
+            <button type="button">List the past 10 songs</button>
+            <button type="button">Show the recent logs</button>
+            <button type="button">Keep it calmer</button>
+            <button type="button">More energy</button>
+            <button type="button">Skip</button>
+            <button type="button">The last mix had smooth beats</button>
+          </div>
+          <div class="chat-row">
+            <textarea id="chat-input" rows="1" aria-label="Message the DJ" placeholder="Message the DJ…"></textarea>
+            <button class="primary" id="chat-send" type="button">Send</button>
+          </div>
+          <p class="chat-hint" id="chat-hint">Enter sends. Shift+Enter adds a new line.</p>
+        </div>
+      </section>
+      <aside class="chat-side">
+        <section class="card">
+          <div class="card-head">Now playing</div>
+          <p class="chat-now" id="chat-now">Waiting to start</p>
+          <div class="chat-kv"><span>Up next</span><strong id="chat-next">—</strong></div>
+          <div class="chat-kv"><span>Energy</span><strong id="chat-energy">—</strong></div>
+          <div class="chat-kv"><span>Blend</span><strong id="chat-blend">—</strong></div>
+          <div class="chat-kv"><span>Playback</span><strong id="chat-play">—</strong></div>
+        </section>
+        <section class="card" style="order:-1">
+          <div class="card-head">Who answers</div>
+          <div class="chat-routes" id="chat-routes" role="radiogroup" aria-label="Who answers">
+            <button type="button" role="radio" data-route="auto" class="on" aria-checked="true"><b>Auto</b><span>Quick commands answer at once. Anything else goes to the model.</span></button>
+            <button type="button" role="radio" data-route="model" aria-checked="false"><b>Always model</b><span>Every message goes to the local model. Slower.</span></button>
+            <button type="button" role="radio" data-route="keywords" aria-checked="false"><b>Quick commands only</b><span>Never calls the model.</span></button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head">Quick commands</div>
+          <ul class="chat-help">
+            <li><code>skip</code>, <code>pause</code>, <code>play</code></li>
+            <li><code>mute</code>, <code>unmute</code></li>
+            <li><code>energy 0.6</code></li>
+            <li><code>play Gori Nache next</code></li>
+            <li><code>classic</code> or <code>simple mode</code></li>
+            <li><code>explain</code></li>
+            <li><code>rate 4</code>, <code>beats off</code></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
 
     <footer class="footer">
       <div class="path" id="playlist-path">Playlist: —</div>
@@ -599,6 +782,7 @@
     const chosen = new Set();
     let score = 0;
     let state = { queue: [] };
+    let seenNoticeId = 0;
     let filter = "all";
     let search = "";
     let scrubbing = false;
@@ -788,7 +972,11 @@
         note.className = "health-note";
         note.textContent = "Audio buffer stable · no underflows";
       }
-      if (state.notice) showToast(state.notice);
+      const noticeId = Number(state.notice_id || 0);
+      if (state.notice && noticeId && noticeId !== seenNoticeId) {
+        seenNoticeId = noticeId;
+        showToast(state.notice);
+      }
     }
 
     function filteredQueue() {
@@ -867,7 +1055,12 @@
       }
     }
 
+    let pageSeed = null;
     function applyMessage(message) {
+      if (message.seed != null) {
+        if (pageSeed != null && message.seed !== pageSeed) { location.reload(); return; }
+        pageSeed = message.seed;
+      }
       const holdMute = Date.now() < muteLockUntil ? state.muted : null;
       if (message.full) state = message;
       else {
@@ -894,6 +1087,7 @@
       if (holdMute !== null) state.muted = holdMute;
       drawNow(state);
       renderQueue();
+      if (document.body.classList.contains("chat-open")) drawChatContext(state);
     }
 
     async function post(path, body) {
@@ -1072,6 +1266,291 @@
     document.getElementById("stems-mode").onchange = function (event) {
       post("/stems", { mode: event.target.value });
     };
+    const chatLog = document.getElementById("chat-log");
+    const chatInput = document.getElementById("chat-input");
+    const chatSend = document.getElementById("chat-send");
+    const chatActions = {
+      skip: "Skipped song", pause: "Paused", play: "Playing", mute: "Muted", unmute: "Unmuted",
+      set_energy: "Energy changed", play_next: "Next song", set_blend: "Blend changed",
+      explain: "Explanation", rate: "Mix rating", reply: "Reply", answer: "Answer", confirm: "Needs your OK"
+    };
+    const routeHints = {
+      auto: "Auto: quick commands answer at once, other messages go to the model.",
+      model: "Always model: every message goes to the model.",
+      keywords: "Quick commands only: the model is not called."
+    };
+    let chatTurns = [];
+    let chatPending = "";
+    let chatBusy = false;
+    let chatModel = "qwen2.5:3b";
+    let chatRoute = localStorage.getItem("aidj-chat-route") || "auto";
+    if (!routeHints[chatRoute]) chatRoute = "auto";
+
+    function chatEl(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function chatTime(ts) {
+      const when = ts ? new Date(ts) : new Date();
+      return isNaN(when) ? "" : when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    function chatTool(label, handler) {
+      const button = chatEl("button", "", label);
+      button.type = "button";
+      button.onclick = handler;
+      return button;
+    }
+    function chatMessage(kind) {
+      const row = chatEl("div", "chat-msg " + kind);
+      if (kind === "bot") row.appendChild(chatEl("div", "chat-avatar", "DJ"));
+      const stack = chatEl("div", "chat-stack");
+      const meta = chatEl("div", "chat-meta");
+      stack.appendChild(meta);
+      row.appendChild(stack);
+      chatLog.appendChild(row);
+      return { row: row, stack: stack, meta: meta };
+    }
+    function addUserMessage(text, ts, saved) {
+      const msg = chatMessage("user");
+      msg.meta.appendChild(chatEl("span", "", "You · " + chatTime(ts)));
+      msg.stack.appendChild(chatEl("div", "chat-bubble", text));
+      if (saved) {
+        const tools = chatEl("div", "chat-tools");
+        tools.appendChild(chatTool("Edit & resend", function () { fillChat(text); }));
+        msg.stack.appendChild(tools);
+      }
+      return msg;
+    }
+    function addBotMessage(turn) {
+      const msg = chatMessage("bot");
+      const fromModel = turn.source === "model";
+      if (turn.error) msg.row.classList.add("error");
+      let label = fromModel ? ("Model · " + (turn.model || chatModel)) : "Quick command";
+      if (turn.source === "none") label = "Not delivered";
+      else if (turn.source === "confirmed") label = "Your decision";
+      else if (!fromModel && turn.sources && turn.sources.length) label = "Logs";
+      else if (!fromModel && turn.intent === "question") label = "Player info";
+      msg.meta.appendChild(chatEl("span", "chat-tag " + (turn.error ? "fail" : (fromModel ? "model" : "quick")), label));
+      msg.meta.appendChild(chatEl("span", "chat-tag", chatActions[turn.action] || turn.action || "Reply"));
+      const seconds = Number(turn.seconds || 0);
+      msg.meta.appendChild(chatEl("span", "", chatTime(turn.ts) + (seconds >= 1 ? " · " + Math.round(seconds) + "s" : "")));
+      msg.stack.appendChild(chatEl("div", "chat-bubble", turn.reply || "Done."));
+      if (turn.error) msg.stack.appendChild(chatEl("div", "chat-raw", "Problem: " + turn.error));
+      if (turn.sources && turn.sources.length) {
+        msg.stack.appendChild(chatEl("div", "chat-raw", "Read from: " + turn.sources.join(", ")));
+      }
+      if (turn.pending && turn.pending === chatPending) {
+        const choice = chatEl("div", "chat-tools chat-choice");
+        const yes = chatTool("Confirm", function () { confirmChat(turn.pending, true); });
+        yes.className = "primary";
+        choice.append(yes, chatTool("Cancel", function () { confirmChat(turn.pending, false); }));
+        msg.stack.appendChild(choice);
+      }
+      if (turn.raw) {
+        const details = chatEl("details", "chat-raw");
+        details.appendChild(chatEl("summary", "", "Show raw model output"));
+        let pretty = turn.raw;
+        try { pretty = JSON.stringify(JSON.parse(turn.raw), null, 2); } catch (error) { pretty = turn.raw; }
+        details.appendChild(chatEl("pre", "", pretty));
+        msg.stack.appendChild(details);
+      }
+      const tools = chatEl("div", "chat-tools");
+      tools.appendChild(chatTool("Copy", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(turn.reply || "").then(function () { showToast("Copied."); });
+      }));
+      if (turn.source === "keywords" && turn.message) {
+        tools.appendChild(chatTool("Ask the model instead", function () { sendChat(turn.message, "model"); }));
+      }
+      msg.stack.appendChild(tools);
+    }
+    function renderChatHistory(turns) {
+      chatTurns = turns || [];
+      chatLog.innerHTML = "";
+      const preview = document.getElementById("chat-preview");
+      if (!chatTurns.length) {
+        const empty = chatEl("div", "chat-empty");
+        empty.appendChild(chatEl("h3", "", "Talk to your DJ"));
+        empty.appendChild(chatEl("div", "", "Ask for a song, change the energy, or tell the DJ what you thought of the last mix."));
+        chatLog.appendChild(empty);
+        preview.textContent = "Talk to the DJ to skip, change energy, or review the last mix.";
+        return;
+      }
+      chatTurns.forEach(function (turn) {
+        addUserMessage(turn.message || "", turn.ts, true);
+        addBotMessage(turn);
+      });
+      preview.textContent = chatTurns[chatTurns.length - 1].reply || "";
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function sizeChatInput() {
+      chatInput.style.height = "auto";
+      chatInput.style.height = Math.min(140, chatInput.scrollHeight) + "px";
+    }
+    function fillChat(text) {
+      chatInput.value = text;
+      sizeChatInput();
+      chatInput.focus();
+      chatInput.setSelectionRange(text.length, text.length);
+    }
+    function setChatRoute(route) {
+      chatRoute = route;
+      localStorage.setItem("aidj-chat-route", route);
+      document.querySelectorAll("#chat-routes button").forEach(function (button) {
+        const on = button.dataset.route === route;
+        button.classList.toggle("on", on);
+        button.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      document.getElementById("chat-hint").textContent = routeHints[route] + " Enter sends, Shift+Enter adds a line.";
+    }
+    function drawChatContext(current) {
+      const now = current.now;
+      const next = current.next;
+      document.getElementById("chat-now").textContent = now ? splitTrack(now.title).title : "Waiting to start";
+      document.getElementById("chat-next").textContent = next ? splitTrack(next.title).title : "—";
+      document.getElementById("chat-energy").textContent = Math.round(Number(current.energy == null ? 0.5 : current.energy) * 100) + " / 100";
+      document.getElementById("chat-blend").textContent = current.simple_mode === false ? "Classic moves" : "Simple blends";
+      document.getElementById("chat-play").textContent = current.stopped ? "Stopped" : (current.paused ? "Paused" : (current.muted ? "Muted" : (now ? "Playing" : "Ready")));
+    }
+    function showView(name) {
+      const chat = name === "chat";
+      document.body.classList.toggle("chat-open", chat);
+      document.getElementById("view-chat").classList.toggle("on", chat);
+      document.getElementById("view-player").classList.toggle("on", !chat);
+      history.replaceState(null, "", location.pathname + location.search + (chat ? "#chat" : ""));
+      if (chat) {
+        drawChatContext(state);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        chatInput.focus();
+      }
+    }
+    async function loadChatHistory() {
+      try {
+        const response = await fetch("/chat/history");
+        if (!response.ok) throw new Error("history");
+        const payload = await response.json();
+        if (!chatBusy) {
+          chatPending = payload.pending || "";
+          renderChatHistory(payload.history || []);
+        }
+      } catch (error) {
+        if (!chatBusy) renderChatHistory(chatTurns);
+      }
+    }
+    async function refreshChatStatus() {
+      const label = document.getElementById("chat-status");
+      const dot = document.getElementById("chat-dot");
+      try {
+        const response = await fetch("/chat/status");
+        const payload = await response.json();
+        chatModel = payload.model || chatModel;
+        dot.classList.toggle("off", !payload.available);
+        label.textContent = payload.available
+          ? ("Local model ready: " + chatModel)
+          : "Chat model offline. Quick commands still work.";
+      } catch (error) {
+        dot.classList.add("off");
+        label.textContent = "Chat status unavailable.";
+      }
+    }
+    async function sendChat(preset, presetRoute) {
+      if (chatBusy) { showToast("Wait for the current reply first."); return; }
+      const text = String(preset || chatInput.value || "").trim();
+      if (!text) { showToast("Type a chat message first."); return; }
+      const route = presetRoute || chatRoute;
+      chatBusy = true;
+      chatSend.disabled = true;
+      if (!preset) { chatInput.value = ""; sizeChatInput(); }
+      if (!chatTurns.length) chatLog.innerHTML = "";
+      addUserMessage(text, null, false);
+      const waiting = chatMessage("bot");
+      waiting.meta.appendChild(chatEl("span", "", route === "model" ? ("Asking " + chatModel) : "DJ"));
+      const bubble = chatEl("div", "chat-bubble");
+      const dots = chatEl("span", "chat-dots");
+      dots.innerHTML = "<i></i><i></i><i></i>";
+      const waitText = chatEl("span", "", "Waiting for the reply…");
+      bubble.append(dots, waitText);
+      waiting.stack.appendChild(bubble);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      const started = Date.now();
+      const timer = setInterval(function () {
+        const spent = Math.round((Date.now() - started) / 1000);
+        waitText.textContent = "Waiting for the reply… " + spent + "s" + (spent > 5 ? " (the local model runs on your CPU)" : "");
+      }, 1000);
+      let failure = "";
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, route: route })
+        });
+        if (!response.ok) failure = "Chat request failed (" + response.status + ").";
+        else {
+          const payload = await response.json();
+          chatPending = payload.pending || "";
+          renderChatHistory(payload.history || chatTurns.concat([Object.assign({ message: text }, payload)]));
+          if (payload.state) applyMessage(Object.assign({ full: true }, payload.state));
+        }
+      } catch (error) {
+        failure = "Could not reach the player.";
+      } finally {
+        clearInterval(timer);
+        chatBusy = false;
+        chatSend.disabled = false;
+      }
+      if (failure) {
+        renderChatHistory(chatTurns.concat([{ message: text, reply: failure, action: "reply", source: "none", error: failure }]));
+      }
+      if (document.body.classList.contains("chat-open")) chatInput.focus();
+    }
+
+    async function confirmChat(id, approve) {
+      if (chatBusy) return;
+      chatBusy = true;
+      chatPending = "";
+      try {
+        const response = await fetch("/chat/confirm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: id, approve: approve })
+        });
+        if (!response.ok) throw new Error("confirm");
+        const payload = await response.json();
+        chatPending = payload.pending || "";
+        renderChatHistory(payload.history || chatTurns);
+        if (payload.state) applyMessage(Object.assign({ full: true }, payload.state));
+      } catch (error) {
+        chatPending = id;
+        showToast("Could not send your choice.");
+      } finally {
+        chatBusy = false;
+      }
+    }
+
+    chatSend.onclick = function () { sendChat(); };
+    chatInput.oninput = sizeChatInput;
+    chatInput.onkeydown = function (event) {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        sendChat();
+      }
+    };
+    document.querySelectorAll("#chat-suggest button").forEach(function (button) {
+      button.onclick = function () { fillChat(button.textContent); };
+    });
+    document.querySelectorAll("#chat-routes button").forEach(function (button) {
+      button.onclick = function () { setChatRoute(button.dataset.route); };
+    });
+    document.getElementById("view-player").onclick = function () { showView("player"); };
+    document.getElementById("view-chat").onclick = function () { showView("chat"); };
+    document.getElementById("chat-open").onclick = function () { showView("chat"); };
+    document.getElementById("chat-refresh").onclick = refreshChatStatus;
+    setChatRoute(chatRoute);
+    renderChatHistory([]);
+    if (location.hash === "#chat") showView("chat");
+    refreshChatStatus();
+    loadChatHistory();
     document.getElementById("add-tracks").onclick = function () { document.getElementById("song-files").click(); };
     document.getElementById("subfolders").onclick = function () { openSubfolderLibrary(); };
     document.getElementById("library-cancel").onclick = function () {
@@ -1131,7 +1610,11 @@
     }
     document.getElementById("save-rating").onclick = function () {
       if (!score) { showToast("Pick a score from 1 to 5, then press Save rating."); return; }
-      post("/rate", { rating: score, tags: Array.from(chosen) });
+      post("/rate", {
+        rating: score,
+        tags: Array.from(chosen),
+        note: document.getElementById("rating-note-box").value
+      });
     };
     const tagRow = document.getElementById("tags");
     tagMeta.forEach(function (tag) {

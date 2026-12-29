@@ -69,8 +69,9 @@ Example:
 | play.ended | play, solo_seconds, audible_seconds |
 | round.started | round, postponed |
 | round.ended | round, plays, postponed |
-| user.action | action (`play`, `pause`, `resume`, `skip`, `play_next`, `stop`, `loop`, `mood`, `add_song`) and the value that action changed |
-| user.rating | rating, tags |
+| user.action | action (`play`, `pause`, `resume`, `continue`, `skip`, `play_next`, `stop`, `loop`, `mute`, `mood`, `seek`, `playlist`, `add_song`, `add_session_songs`, `remove_song`) and the value that action changed |
+| user.rating | rating, tags, note |
+| user.chat | message, reply, action, source (`keywords` or `model`), route (`auto`, `model`, or `keywords`), intent (`question`, `command`, `confirm`, or `code`), sources read, model, seconds, error |
 | player.underrun | duration (how many new underruns), underruns |
 | player.fallback | reason, action |
 | player.lookahead | minimum and median look-ahead, in seconds, over the last interval |
@@ -111,6 +112,14 @@ One row about every 5 seconds, written by the producer:
 
 `cpu_load` is recent process CPU seconds divided by wall seconds. `look_ahead` and `last_join_seconds` are seconds. `memory_mb` is the working set.
 
+## app.log
+
+Process logging from the live set: startup, chat model calls, warnings, and other library messages. This is the same text that also appears on the console.
+
+## chat.jsonl and chat.md
+
+One JSON object per chat turn in `chat.jsonl`: time, listener message, DJ reply, action, source, chosen route, intent, the records read, the prompt sent to the model, model name, raw model text, seconds, and error. `chat.md` is the same conversation in readable form. The page reads this history from `/chat/history` while the set is running.
+
 ## summary.md
 
 Written when the run ends or is stopped. It records the mode, seed, start, end, stop reason, play count, join count, and whether the writer hit an error.
@@ -125,6 +134,6 @@ python -m aidj.logs.join RUN_ID JOIN_ID
 
 `report` writes `report.md`: the timeline, every join, risky joins, fallbacks and warnings, analysis and stem jobs, and the settings snapshot. A risky join is a non-drop blend longer than 4 seconds, unknown vocals on a blend longer than 4 seconds, a beat-lock error over 10 ms, a downgraded join, or a join outside a reliable stretch.
 
-`pack` writes `RUN_ID.zip` next to the run folder with the manifest, events, both csv files, the join dossiers, perf, summary, and the report. It does not include audio.
+`pack` writes `RUN_ID.zip` next to the run folder with the manifest, events, both csv files, the join dossiers, perf, chat log, process log, summary, and the report. It does not include audio.
 
 `join` prints one dossier. When both songs are in the database and their audio is on disk, it also writes the 40 second context clip with the click overlay.

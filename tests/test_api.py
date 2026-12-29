@@ -58,6 +58,10 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
     assert "10—15s" in page.text
     assert "Search in queue" in page.text
     assert "Last mix" in page.text
+    assert "Chat" in page.text
+    assert "Waiting for the reply" in page.text or "chat-log" in page.text
+    assert "notice_id" in page.text
+    assert "seenNoticeId" in page.text
 
     started = client.post("/play")
     assert started.status_code == 200

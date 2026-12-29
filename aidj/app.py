@@ -68,6 +68,7 @@ def main() -> None:
         mix_time=lambda: player.consumed_samples / player.sample_rate,
     )
     emit("playlist.loaded", path=args.playlist, count=len(library), skipped=[])
+    _attach_run_log(run)
     player.analysis_queue = AnalysisQueue(on_ready=player.note_ready)
     player.analysis_queue.start()
     from aidj.session.playlist import profiles_in_file_order
@@ -112,6 +113,17 @@ def main() -> None:
             from aidj.logs.report import write_report
 
             write_report(root)
+
+
+def _attach_run_log(run: object | None) -> None:
+    """Copy process logs into the open run folder as ``app.log``."""
+    root = getattr(run, "root", None)
+    if root is None:
+        return
+    handler = logging.FileHandler(root / "app.log", encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+    logging.getLogger().addHandler(handler)
+    logger.info("process log %s", root / "app.log")
 
 
 def _open(url: str) -> None:

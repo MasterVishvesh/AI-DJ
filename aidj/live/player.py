@@ -881,7 +881,7 @@ class LivePlayer:
                     self._upcoming = self.planner.next_play()
         self._notify(_seek_notice(target))
 
-    def submit_rating(self, score: int, tags: list[str]) -> None:
+    def submit_rating(self, score: int, tags: list[str], note: str = "") -> None:
         """Save a rating for the latest transition and surface a warning if it is too early."""
         if len(self.played) < 2:
             self._notify("Not saved yet. Let two songs play, then rate the mix.")
@@ -892,10 +892,11 @@ class LivePlayer:
             {"from_song": previous.song_id, "to_song": current.song_id, "move": current.move},
             tags=tags,
             rating=score,
+            note=note,
         )
         names = ", ".join(tag.replace("_", " ") for tag in tags) or "no tags"
         self._notify(f"Saved. Rating {score} ({names}).")
-        _emit("user.rating", rating=score, tags=tags)
+        _emit("user.rating", rating=score, tags=tags, note=note)
 
     def _notify(self, message: str) -> None:
         """A short confirmation the page can show once."""

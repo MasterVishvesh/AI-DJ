@@ -65,10 +65,10 @@ A local AI Live DJ that:
 - True analysis percent from the backend.
 - Full Help / Settings panels.
 
-### Next AI work (not started)
-- Chat panel that maps talk to existing controls: energy, skip, play next, blend mode, explain the last choice.
-- Local LLM such as Ollama is optional. The DJ must still play when chat is missing.
+### Next AI work
+- Chat panel is in: skip, pause, energy, play next, blend mode, explain, and mix comments become rating tags. Default model is local Ollama `qwen2.5:3b`. The DJ still plays when chat is missing.
 - Automatic log of every heard transition with technical scores. This is the training data, not hours of manual ratings.
+- Reproduce and score the annotated reel joins in `data/reference_mixes`.
 - `learned_v1` stays unused until that log exists. Ratings from one listener must not be the only teacher.
 - Cloud API is optional later for richer chat. It must stay out of the speaker path.
 
@@ -111,7 +111,7 @@ A local AI Live DJ that:
 
 | Tool | Intended job |
 |---|---|
-| Ollama or another local LLM | Chat control only. No training of the mix engine |
+| Ollama `qwen2.5:3b` | Chat control and feedback labels. No training of the mix engine |
 | scikit-learn | Small later model for mix/song choice, after automatic logs exist |
 | Optional cloud chat API | Richer conversation for published users who do not install Ollama |
 

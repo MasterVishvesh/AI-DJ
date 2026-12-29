@@ -19,6 +19,7 @@ Requires Python 3.11 or newer. This machine uses Python 3.12, Windows, CPU only.
 - Mute silences the speakers immediately and flushes the device buffer. The set keeps advancing. Stop fades out; Continue / Start resumes.
 - Upload, remove, Play next, energy slider, join length, ratings, and live WebSocket updates are on the page.
 - **Subfolders** lists songs in folders under the playlist. Selected songs join the running session and mix the same way as other added songs.
+- **Chat** on the page talks to a local Ollama model (`qwen2.5:3b` by default). It can skip, pause, change energy, play a named song next, explain the current choice, and turn a mix comment into a rating. The set still plays if Ollama is closed.
 - If a song file is deleted from the playlist folder, the player drops that song. A song that is playing mixes to the next song, then its database row, embedding, cache, and stems are removed. The page Remove button only takes the song out of the current set.
 
 ## Setup
@@ -90,7 +91,8 @@ Missing files are skipped and logged. The same recording appears once. Names wit
 - Blend mode: Simple blends / Classic moves
 - Join length: 10–15s / By move
 - Set energy slider
-- Queue search, filters, Add Tracks, Load Playlist, Play next, remove
+- Queue search, filters, Add Tracks, Subfolders, Load Playlist, Play next, remove
+- Chat: skip, energy, play next, explain, and mix feedback
 - Last mix: stars, tags, note, Save rating
 - System health: look-ahead, CPU, stems, last join, set seed
 
@@ -127,6 +129,7 @@ Stems run later in the background and must never delay a mix.
 | Rubber Band / pyrubberband | Tempo change during a mix |
 | sounddevice | Live speaker playback |
 | FastAPI / uvicorn / websockets | Control API and live page updates |
+| Ollama + `qwen2.5:3b` | Optional local chat. Maps talk onto existing controls |
 | SQLite | Song profiles, ratings, play windows |
 | pytest / ruff | Tests and lint |
 
@@ -153,7 +156,8 @@ Older `docs/CURSOR_*.md` files are historical build prompts. The living plan is 
 - Key detection is a soft score, not a hard gate.
 - Previous-track is disabled. Device switching still needs a restart. Cover art is generated, not read from the file. Queue drag-reorder is not built yet.
 - The learned decision engine (`learned_v1`) is a stub. The live planner still uses soft rules.
-- No chatbot yet.
+- Chat needs Ollama for free-form sentences. Short commands such as skip still work without it.
+- Mix-choice learning from ratings and reel joins is not trained yet.
 
 ## Checks
 
