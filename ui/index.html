@@ -323,17 +323,6 @@
       border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
     }
     .modal.wide { width: min(720px, 100%); }
-    .library-list {
-      max-height: 420px; overflow: auto; display: grid; gap: 12px; margin-bottom: 14px;
-    }
-    .library-folder { display: grid; gap: 6px; }
-    .library-folder h4 { margin: 0; font-size: 0.82rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-    .library-row {
-      display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center;
-      padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #101024;
-    }
-    .library-row.in-session { opacity: 0.55; }
-    .library-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .view-tabs {
       display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
       background: #0a0a18; border: 1px solid var(--line);
@@ -548,7 +537,7 @@
             </div>
           </div>
         </article>
-      </section>
+    </section>
 
       <section class="card" id="controls-card">
         <div class="controls-row">
@@ -572,14 +561,14 @@
             <button class="rect" id="loop" type="button" title="Loop" aria-label="Loop">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
             </button>
-          </div>
+      </div>
           <div class="params">
             <div class="param">
               <label>Join length</label>
               <div class="join-group">
                 <button id="join-fixed" type="button">10—15s</button>
-                <button id="join-move" type="button">By move</button>
-              </div>
+        <button id="join-move" type="button">By move</button>
+      </div>
             </div>
             <div class="param">
               <label for="energy">Set energy</label>
@@ -590,7 +579,7 @@
             </div>
           </div>
         </div>
-      </section>
+    </section>
 
       <div class="lower">
         <section class="card" id="queue-card">
@@ -598,7 +587,7 @@
             <div class="card-head" id="queue-heading">
               <span class="ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               Queue (0 tracks)
-            </div>
+      </div>
             <div class="queue-tools">
               <label class="search">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="#9aa0c7" stroke-width="1.8"/><path d="M16.5 16.5 20 20" stroke="#9aa0c7" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -608,7 +597,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="#9aa0c7" stroke-width="1.8" stroke-linecap="round"/></svg>
               </button>
               <button class="primary" id="add-tracks" type="button">+ Add Tracks</button>
-              <button id="subfolders" type="button">Subfolders</button>
+              <button id="add-songs" type="button" title="Add songs from any folder to this list">Add Songs</button>
               <button id="load-playlist" type="button">Load Playlist</button>
             </div>
           </div>
@@ -623,9 +612,10 @@
               <thead>
                 <tr>
                   <th style="width: 8%">#</th>
-                  <th style="width: 42%">Track</th>
+                  <th style="width: 36%">Track</th>
+                  <th style="width: 10%">Score</th>
                   <th style="width: 12%">Duration</th>
-                  <th style="width: 20%">Status</th>
+                  <th style="width: 16%">Status</th>
                   <th style="width: 18%; text-align: right">Action</th>
                 </tr>
               </thead>
@@ -633,25 +623,25 @@
             </table>
           </div>
           <input id="song-files" class="hidden-file" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aac" multiple>
-        </section>
+    </section>
 
         <aside class="side-col">
           <section class="card">
             <div class="card-head">Chat</div>
             <p class="chat-preview" id="chat-preview">Talk to the DJ to skip, change energy, or review the last mix.</p>
             <button class="primary" id="chat-open" type="button" style="width:100%">Open chat</button>
-          </section>
+      </section>
           <section class="card">
             <div class="card-head">
               <span class="ico gold"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.8 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg></span>
               Last mix
-            </div>
+        </div>
             <div class="stars" id="scores"></div>
             <div class="tags" id="tags"></div>
             <textarea id="rating-note-box" placeholder="Add a note (optional)"></textarea>
             <button class="primary save-gold" id="save-rating" type="button" style="width:100%">Save Rating</button>
             <p class="track-sub" id="rating-note" style="margin-top:10px">Pick a score, then Save rating.</p>
-          </section>
+      </section>
           <section class="card">
             <div class="card-head">System health</div>
             <div class="health-grid">
@@ -660,9 +650,9 @@
               <div class="stat"><div class="label">Stems</div><div class="value" id="stat-stems">—</div></div>
               <div class="stat"><div class="label">Last join</div><div class="value" id="stat-join">—</div></div>
               <div class="stat"><div class="label">Set seed</div><div class="value" id="stat-seed">—</div></div>
-            </div>
+    </div>
             <div class="health-note" id="health-note">Connecting…</div>
-          </section>
+    </section>
         </aside>
       </div>
     </div>
@@ -695,7 +685,7 @@
           </div>
           <p class="chat-hint" id="chat-hint">Enter sends. Shift+Enter adds a new line.</p>
         </div>
-      </section>
+    </section>
       <aside class="chat-side">
         <section class="card">
           <div class="card-head">Now playing</div>
@@ -704,7 +694,7 @@
           <div class="chat-kv"><span>Energy</span><strong id="chat-energy">—</strong></div>
           <div class="chat-kv"><span>Blend</span><strong id="chat-blend">—</strong></div>
           <div class="chat-kv"><span>Playback</span><strong id="chat-play">—</strong></div>
-        </section>
+    </section>
         <section class="card" style="order:-1">
           <div class="card-head">Who answers</div>
           <div class="chat-routes" id="chat-routes" role="radiogroup" aria-label="Who answers">
@@ -726,7 +716,7 @@
           </ul>
         </section>
       </aside>
-    </main>
+  </main>
 
     <footer class="footer">
       <div class="path" id="playlist-path">Playlist: —</div>
@@ -747,22 +737,11 @@
   <div class="modal-backdrop" id="playlist-modal">
     <div class="modal">
       <h3>Load playlist</h3>
-      <p>Paste a folder, m3u, or text list path on this computer.</p>
-      <input id="playlist-input" type="text" placeholder="data\new songe">
+      <p>Choose a folder or a playlist file. It replaces the current list, and the song now playing finishes first.</p>
       <div class="actions">
         <button type="button" id="playlist-cancel">Cancel</button>
-        <button class="primary" type="button" id="playlist-confirm">Load</button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-backdrop" id="library-modal">
-    <div class="modal wide">
-      <h3>Subfolder songs</h3>
-      <p>These songs stay out of the set until you add them for this session.</p>
-      <div class="library-list" id="library-list"></div>
-      <div class="actions">
-        <button type="button" id="library-cancel">Cancel</button>
-        <button class="primary" type="button" id="library-add">Add to player</button>
+        <button type="button" id="playlist-file">Choose playlist file</button>
+        <button class="primary" type="button" id="playlist-folder">Choose folder</button>
       </div>
     </div>
   </div>
@@ -950,7 +929,6 @@
       document.getElementById("energy").value = String(energy);
       document.getElementById("energy-val").textContent = energy + " / 100";
       document.getElementById("playlist-path").textContent = "Playlist: " + (state.playlist || "—");
-      document.getElementById("playlist-input").value = state.playlist || document.getElementById("playlist-input").value;
       const stemMode = state.stem_mode || "off";
       document.getElementById("stems-mode").value = stemMode === "auto" ? "paused" : stemMode;
       document.getElementById("stat-ahead").textContent = (state.look_ahead == null ? "—" : Number(state.look_ahead).toFixed(1) + " s");
@@ -1005,7 +983,7 @@
         const parts = splitTrack(item.title);
         const actions = document.createElement("div");
         actions.className = "row-actions";
-        if (item.song_id && ready && !playing) {
+      if (item.song_id && ready && !playing) {
           const playNext = document.createElement("button");
           playNext.type = "button";
           playNext.className = "mini";
@@ -1025,6 +1003,7 @@
         tr.innerHTML =
           "<td>" + String(index + 1).padStart(2, "0") + "</td>" +
           '<td><div class="track-cell"><div class="mini-art"></div><div class="name-wrap"><div class="name"></div><div class="sub"></div></div></div></td>' +
+          "<td>" + (item.score == null ? "—" : Number(item.score).toFixed(2)) + "</td>" +
           "<td>" + (item.duration ? clock(item.duration) : "—") + "</td>" +
           "<td>" + statusBadge(item) + "</td>" +
           '<td class="actions-cell"></td>';
@@ -1064,21 +1043,21 @@
       const holdMute = Date.now() < muteLockUntil ? state.muted : null;
       if (message.full) state = message;
       else {
-        Object.keys(message).forEach(function (key) {
-          if (key === "full" || key === "queue_upserts" || key === "queue_removed") return;
-          state[key] = message[key];
-        });
+      Object.keys(message).forEach(function (key) {
+        if (key === "full" || key === "queue_upserts" || key === "queue_removed") return;
+        state[key] = message[key];
+      });
         const upserts = message.queue_upserts || [];
         const removed = message.queue_removed || [];
-        upserts.forEach(function (item) {
+      upserts.forEach(function (item) {
           const key = item.song_id || item.title || "";
           const index = (state.queue || []).findIndex(function (row) {
             return (row.song_id || row.title || "") === key;
           });
-          if (index >= 0) state.queue[index] = item;
-          else state.queue.push(item);
-        });
-        if (removed.length) {
+        if (index >= 0) state.queue[index] = item;
+        else state.queue.push(item);
+      });
+      if (removed.length) {
           state.queue = (state.queue || []).filter(function (row) {
             return removed.indexOf(row.song_id || row.title || "") < 0;
           });
@@ -1100,55 +1079,16 @@
       applyMessage(Object.assign({ full: true }, await response.json()));
     }
 
-    async function openSubfolderLibrary() {
-      const response = await fetch("/library/subfolders");
-      if (!response.ok) { showToast("Could not read subfolder songs."); return; }
-      const payload = await response.json();
-      const list = document.getElementById("library-list");
-      list.innerHTML = "";
-      const songs = payload.songs || [];
-      if (!songs.length) {
-        list.innerHTML = "<p>No songs in subfolders.</p>";
-      } else {
-        const groups = {};
-        songs.forEach(function (song) {
-          const folder = song.folder || "subfolder";
-          if (!groups[folder]) groups[folder] = [];
-          groups[folder].push(song);
-        });
-        Object.keys(groups).sort().forEach(function (folder) {
-          const block = document.createElement("div");
-          block.className = "library-folder";
-          const title = document.createElement("h4");
-          title.textContent = folder;
-          block.appendChild(title);
-          groups[folder].forEach(function (song) {
-            const row = document.createElement("label");
-            row.className = "library-row" + (song.in_session ? " in-session" : "");
-            const box = document.createElement("input");
-            box.type = "checkbox";
-            box.value = song.path;
-            box.disabled = !!song.in_session;
-            const name = document.createElement("span");
-            name.textContent = song.title;
-            const mark = document.createElement("small");
-            mark.textContent = song.in_session ? "In session" : "";
-            row.append(box, name, mark);
-            block.appendChild(row);
-          });
-          list.appendChild(block);
-        });
-      }
-      document.getElementById("library-modal").classList.add("show");
-    }
-
-    async function addSelectedSubfolderSongs() {
-      const boxes = Array.from(document.querySelectorAll("#library-list input[type=checkbox]:checked"));
-      const paths = boxes.map(function (box) { return box.value; });
-      if (!paths.length) { showToast("Select a subfolder song first."); return; }
-      document.getElementById("library-modal").classList.remove("show");
-      await post("/songs/add-session", { paths: paths });
-      showToast(paths.length + " song(s) added to this session.");
+    let picking = false;
+    async function pickFromDisk(path, body, button) {
+      if (picking) { showToast("A file dialog is already open."); return; }
+      picking = true;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Choosing…";
+      try { await post(path, body); }
+      catch (error) { showToast("Could not reach the player. Restart it, then try again."); }
+      finally { picking = false; button.disabled = false; button.textContent = label; }
     }
 
     async function uploadSelectedSongs() {
@@ -1552,24 +1492,18 @@
     refreshChatStatus();
     loadChatHistory();
     document.getElementById("add-tracks").onclick = function () { document.getElementById("song-files").click(); };
-    document.getElementById("subfolders").onclick = function () { openSubfolderLibrary(); };
-    document.getElementById("library-cancel").onclick = function () {
-      document.getElementById("library-modal").classList.remove("show");
-    };
-    document.getElementById("library-add").onclick = function () { addSelectedSubfolderSongs(); };
+    document.getElementById("add-songs").onclick = function () { pickFromDisk("/songs/pick", null, this); };
     document.getElementById("song-files").onchange = function () { uploadSelectedSongs(); };
-    document.getElementById("load-playlist").onclick = function () {
-      document.getElementById("playlist-modal").classList.add("show");
-      document.getElementById("playlist-input").focus();
-    };
-    document.getElementById("playlist-cancel").onclick = function () {
-      document.getElementById("playlist-modal").classList.remove("show");
-    };
-    document.getElementById("playlist-confirm").onclick = function () {
-      const path = document.getElementById("playlist-input").value;
-      document.getElementById("playlist-modal").classList.remove("show");
-      post("/playlist", { path: path });
-    };
+    const playlistModal = document.getElementById("playlist-modal");
+    const loadPlaylist = document.getElementById("load-playlist");
+    loadPlaylist.onclick = function () { playlistModal.classList.add("show"); };
+    document.getElementById("playlist-cancel").onclick = function () { playlistModal.classList.remove("show"); };
+    [["playlist-folder", "folder"], ["playlist-file", "playlist"]].forEach(function (pair) {
+      document.getElementById(pair[0]).onclick = function () {
+        playlistModal.classList.remove("show");
+        pickFromDisk("/playlist/pick", { kind: pair[1] }, loadPlaylist);
+      };
+    });
     document.getElementById("queue-search").oninput = function (event) {
       search = String(event.target.value || "").toLowerCase().trim();
       renderQueue();

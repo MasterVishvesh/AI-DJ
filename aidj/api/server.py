@@ -10,13 +10,14 @@ from fastapi import FastAPI, File, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, model_validator
 
+from aidj.api import picker
 from aidj.api.updates import diff_update
 from aidj.chat import pending
 from aidj.chat.history import chat_history
 from aidj.chat.service import chat_status, confirm_chat, handle_chat
 from aidj.config import project_root
 from aidj.live.player import LivePlayer
-from aidj.session.playlist import AUDIO_SUFFIXES, load_playlist, subfolder_songs
+from aidj.session.playlist import AUDIO_SUFFIXES, subfolder_songs
 
 
 class PathBody(BaseModel):
@@ -29,6 +30,12 @@ class PathsBody(BaseModel):
     """One or more song files chosen from a subfolder."""
 
     paths: list[str]
+
+
+class PlaylistPickBody(BaseModel):
+    """Whether the playlist dialog should choose a folder or a playlist file."""
+
+    kind: Literal["folder", "playlist"] = "folder"
 
 
 class JoinPolicyBody(BaseModel):
@@ -129,7 +136,7 @@ def create_app(player: LivePlayer) -> FastAPI:
         """Songs in playlist subfolders. These stay out until the page adds them."""
         source = Path(player.playlist_path) if player.playlist_path else Path()
         songs = subfolder_songs(source) if source.is_dir() else []
-        active = {song.song_id for song in player.library.values()}
+        active = {song.song_id for song in player.library.values()} - player._retired
         pending_paths = {str(item.get("path", "")).casefold() for item in player.pending}
         rows = []
         for song in songs:
@@ -269,16 +276,43 @@ def create_app(player: LivePlayer) -> FastAPI:
 
     @app.post("/playlist")
     def playlist(body: PathBody) -> dict[str, object]:
-        """Load a folder or a list, and keep songs that are already ready."""
-        player.playlist_path = body.path
-        player._session_paths.clear()
-        source = Path(body.path)
-        if not source.exists():
-            player._warn(f"playlist not found: {body.path}")
+        """Replace the queue with the songs in a folder or a list."""
+        old = player.playlist_path
+        replaced = player.replace_playlist(body.path)
+        _emit("user.action", action="playlist", path=body.path, old=old, replaced=replaced)
+        return player.snapshot()
+
+    @app.post("/playlist/pick")
+    def playlist_pick(body: PlaylistPickBody | None = None) -> dict[str, object]:
+        """Choose a playlist in a system dialog and replace the queue with it."""
+        kind = "folder" if body is None else body.kind
+        chosen = _choose(player, kind)
+        if not chosen:
             return player.snapshot()
-        for path in load_playlist(source):
+        return playlist(PathBody(path=chosen[0]))
+
+    @app.post("/songs/pick")
+    def songs_pick() -> dict[str, object]:
+        """Choose songs from anywhere on this computer and add them to the queue."""
+        chosen = _choose(player, "songs")
+        if not chosen:
+            return player.snapshot()
+        return songs_add(PathsBody(paths=chosen))
+
+    @app.post("/songs/add")
+    def songs_add(body: PathsBody) -> dict[str, object]:
+        """Add song files from any folder to this session without copying them."""
+        added = 0
+        for raw in body.paths:
+            path = Path(raw)
+            if path.suffix.lower() not in AUDIO_SUFFIXES:
+                player._warn(f"skipped {path.name}: not an audio file")
+                continue
             player.accept_file(path)
-        _emit("user.action", action="playlist", path=body.path)
+            _emit("user.action", action="add_song", path=str(path))
+            added += 1
+        if added:
+            player._notify(f"Added {added} song{'s' if added != 1 else ''}.")
         return player.snapshot()
 
     @app.post("/songs")
@@ -414,6 +448,22 @@ def _inside_folder(path: Path, root: Path) -> bool:
     except OSError:
         return False
     return resolved.is_file() and (resolved == folder or folder in resolved.parents)
+
+
+def _choose(player: LivePlayer, kind: str) -> list[str]:
+    """Open the system file dialog. Errors are reported on the page."""
+    try:
+        chosen = picker.pick(kind, player.playlist_path)
+    except picker.PickerBusy:
+        player._notify("A file dialog is already open.")
+        return []
+    except Exception as exc:
+        player._warn(f"file dialog failed: {exc}")
+        player._notify("Could not open the file dialog.")
+        return []
+    if not chosen:
+        _emit("user.action", action="pick_cancelled", kind=kind)
+    return chosen
 
 
 def _drop_folder(player: LivePlayer) -> Path:

@@ -35,7 +35,8 @@ Living project plan: `docs/PLAN.md`
 - Search
 - Filters: All / Ready / Analyzing / Failed
 - **+ Add Tracks** (browse upload)
-- **Load Playlist** (path modal)
+- **Add Songs** (system file dialog, songs from any folder join the queue)
+- **Load Playlist** (system folder or playlist-file dialog, replaces the queue)
 - Rows: handle, mini art, title, duration, status pill, **Play Next**, remove
 
 ### Sidebar

@@ -71,6 +71,11 @@ class AnalysisQueue:
         self._wake.set()
         return "queued"
 
+    def clear(self) -> None:
+        """Forget files still waiting. The song being analyzed finishes."""
+        with self._lock:
+            self._paths.clear()
+
     def _run(self) -> None:
         """Pull one path at a time. Retry a stalled song once."""
         while not self._stop.is_set():

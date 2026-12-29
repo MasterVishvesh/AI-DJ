@@ -25,6 +25,13 @@ def load_playlist(source: str | Path, *, recursive: bool = False) -> list[Path]:
     logged and skipped. The same hash, and songs already grouped as
     near-duplicates, appear once.
     """
+    return [item for item, _digest in load_playlist_hashes(source, recursive=recursive)]
+
+
+def load_playlist_hashes(
+    source: str | Path, *, recursive: bool = False
+) -> list[tuple[Path, str]]:
+    """The same songs as ``load_playlist``, each paired with its file hash."""
     path = Path(source)
     if path.is_dir():
         found = _audio_files(path, recursive=recursive)
@@ -35,7 +42,9 @@ def load_playlist(source: str | Path, *, recursive: bool = False) -> list[Path]:
     else:
         logger.warning("playlist %s is not a folder or a list", path)
         return []
-    return _dedupe(found)
+    hashes: dict[Path, str] = {}
+    kept = _dedupe(found, hashes)
+    return [(item, hashes[item]) for item in kept]
 
 
 def paths_in_file_order(source: str | Path) -> list[Path]:
@@ -178,7 +187,7 @@ def _read_list(path: Path) -> list[Path]:
     return found
 
 
-def _dedupe(paths: list[Path]) -> list[Path]:
+def _dedupe(paths: list[Path], found: dict[Path, str] | None = None) -> list[Path]:
     """Keep the first file for each hash and each stored duplicate group."""
     kept: list[Path] = []
     hashes: set[str] = set()
@@ -202,6 +211,8 @@ def _dedupe(paths: list[Path]) -> list[Path]:
         if group:
             groups.add(group)
         kept.append(path)
+        if found is not None:
+            found[path] = digest
     return kept
 
 

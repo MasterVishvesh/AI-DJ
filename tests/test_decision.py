@@ -55,6 +55,19 @@ def test_picks_the_closest_song_and_reports_the_score() -> None:
     assert plan.stems_pending is True
 
 
+def test_tempo_score_falls_to_zero_at_sixteen_percent() -> None:
+    """A tempo gap of 16 percent scores 0. A closer tempo stays above 0."""
+    from aidj.decision.rules_v0 import _tempo
+
+    current = _song("now", 100.0, "8A", [1.0, 0.0])
+    close = _song("close", 108.0, "8A", [1.0, 0.0])
+    far = _song("far", 116.0, "8A", [1.0, 0.0])
+    close_score, _ratio, _strategy = _tempo(current, close)
+    far_score, _ratio, _strategy = _tempo(current, far)
+    assert abs(close_score - 0.5) < 1e-9
+    assert far_score < 1e-9
+
+
 def test_half_time_is_a_plan_not_a_rejection() -> None:
     """95 against 190 lands on half-time. The song is still mixed."""
     current = _song("slow", 95.0, "8A", [1.0, 0.0])

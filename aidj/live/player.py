@@ -123,6 +123,11 @@ class LivePlayer:
         self._purge_after: dict[str, SongProfile] = {}
         self._seen_hashes: dict[str, str] = {}
         self._session_paths: set[str] = set()
+        self._retired: set[str] = set()
+        self._playlist_lock = threading.Lock()
+        self._watch_stop = threading.Event()
+        self._rewatching = False
+        self._wanted: set[str] | None = None
 
     def play_device(self, device: int | None = None) -> None:
         """Play through speakers until stop or quit."""
@@ -241,6 +246,7 @@ class LivePlayer:
         """Stop the producer and flush the run log."""
         self._flush_purged_songs()
         self._stop.set()
+        self._watch_stop.set()
         try:
             from aidj.logs.writer import finish_run
 
@@ -293,17 +299,7 @@ class LivePlayer:
             "now": _play_view(self, current, duration, elapsed),
             "next": _play_view(self, upcoming, 0.0, 0.0),
             "simple_mode": self.planner.simple_mode,
-            "queue": [
-                {
-                    "title": _title(song),
-                    "status": song.status or "ready_fast",
-                    "song_id": song.song_id,
-                    "start_label": _start_label(song),
-                    "duration": round(float(song.duration or 0.0), 2),
-                }
-                for song in self.library.values()
-            ]
-            + list(self.pending),
+            "queue": self._queue_rows(current),
             "warnings": list(self.warnings[-6:]),
             "notice": self.notice,
             "notice_id": self.notice_id,
@@ -533,6 +529,11 @@ class LivePlayer:
         if profile.file_path and not Path(profile.file_path).is_file():
             purge_song(profile.song_id, profile.file_hash)
             return
+        if self._wanted is not None:
+            digest = profile.file_hash or profile.song_id
+            if digest not in self._wanted:
+                logger.info("%s finished analysis after its playlist was replaced", _title(profile))
+                return
         self.play_next(profile)
 
     def play_next(self, profile: SongProfile) -> None:
@@ -540,7 +541,12 @@ class LivePlayer:
         if not profile.status:
             profile = profile.model_copy(update={"status": "ready_fast"})
         self.library[profile.song_id] = profile
-        self.pending = [item for item in self.pending if item.get("path") != profile.file_path]
+        self._retired.discard(profile.song_id)
+        self.pending = [
+            item
+            for item in self.pending
+            if not (profile.file_path and same_path(item.get("path", ""), profile.file_path))
+        ]
         with self._plan_lock:
             playing = self._current.song_id if self._current is not None else ""
             if self._current is None or playing == profile.song_id:
@@ -560,7 +566,7 @@ class LivePlayer:
 
     def play_now(self, song_id: str) -> None:
         """Start the smooth mix into ``song_id`` at the playhead, not at the planned exit."""
-        profile = self.library.get(song_id)
+        profile = None if song_id in self._retired else self.library.get(song_id)
         if profile is None:
             self._warn("that song is not ready to mix")
             return
@@ -588,6 +594,8 @@ class LivePlayer:
             self._warn(f"could not read {path.name}: {exc}")
             self._remember_pending(path, "failed")
             return
+        if self._wanted is not None:
+            self._wanted.add(digest)
         profile = get_profile_by_hash(digest)
         if profile is None:
             self._remember_session_path(path)
@@ -600,6 +608,135 @@ class LivePlayer:
             profile = profile.model_copy(update={"file_path": str(path)})
         self._remember_session_path(path)
         self.play_next(profile)
+
+    def replace_playlist(self, source: str | Path) -> bool:
+        """Swap the queue for the songs in ``source``. The playing song finishes first."""
+        from aidj.decision.rules_v0 import _ready
+        from aidj.session.playlist import load_playlist_hashes
+
+        with self._playlist_lock:
+            folder = Path(source)
+            if not folder.exists():
+                self._warn(f"playlist not found: {source}")
+                self._notify(f"Playlist not found: {source}")
+                return False
+            files = load_playlist_hashes(folder)
+            if not files:
+                self._warn(f"no songs found in {source}")
+                self._notify(f"No songs found in {folder.name}. The current list stays.")
+                return False
+            ready: list[SongProfile] = []
+            waiting: list[Path] = []
+            wanted: set[str] = set()
+            for path, digest in files:
+                wanted.add(digest)
+                profile = get_profile_by_hash(digest)
+                if profile is None or not _ready(profile):
+                    waiting.append(path)
+                    continue
+                if not same_path(profile.file_path, path):
+                    profile = profile.model_copy(update={"file_path": str(path)})
+                if not profile.status:
+                    profile = profile.model_copy(update={"status": "ready_fast"})
+                ready.append(profile)
+            was_watching = self._watching or self._rewatching
+            self._watch_stop.set()
+            self._watching = False
+            self.playlist_path = str(folder)
+            self._session_paths.clear()
+            self._wanted = wanted
+            if self.analysis_queue is not None:
+                self.analysis_queue.clear()
+            keep = {song.song_id for song in ready}
+            with self._plan_lock:
+                self._retired = {song_id for song_id in self.library if song_id not in keep}
+                for song in ready:
+                    self.library[song.song_id] = song
+                self.pending = []
+                self._force_next = None
+                self._mix_now = False
+                had_upcoming = self._upcoming is not None
+                if self._upcoming is not None:
+                    self.planner.release_last(self._upcoming.song_id)
+                    self._upcoming = None
+                self.planner.replace_library(ready)
+                if had_upcoming:
+                    self._upcoming = self.planner.next_play()
+            for path in waiting:
+                self._remember_pending(path, "analyzing")
+                if self.analysis_queue is not None:
+                    self.analysis_queue.enqueue(path)
+            self._drop_retired_audio()
+            logger.info(
+                "playlist replaced with %s: %s ready, %s analyzing",
+                folder,
+                len(ready),
+                len(waiting),
+            )
+            message = f"Loaded {folder.name}: {len(ready) + len(waiting)} songs."
+            if waiting:
+                message += f" {len(waiting)} are being analyzed."
+            self._notify(message)
+            if was_watching:
+                self._rewatching = True
+                threading.Thread(
+                    target=self._rewatch, args=(str(folder),), name="playlist-rewatch", daemon=True
+                ).start()
+            return True
+
+    def _rewatch(self, source: str) -> None:
+        """Start watching a newly loaded playlist without holding up the page."""
+        with self._playlist_lock:
+            if self.playlist_path == source and not self._stop.is_set():
+                self._watch_playlist()
+                self._rewatching = False
+
+    def _queue_rows(self, current: Play | None) -> list[dict[str, object]]:
+        """Queue rows with this round's remaining songs first, best match at the top."""
+        profile = None if current is None else self.library.get(current.song_id)
+        upcoming_id = "" if self._upcoming is None else self._upcoming.song_id
+        rows: list[dict[str, object]] = []
+        for song in list(self.library.values()):
+            if song.song_id in self._retired:
+                continue
+            score = None
+            if profile is not None and song.song_id != profile.song_id:
+                score = self.planner._adjusted(profile, song)
+            waiting = song.song_id in self.planner._unplayed or song.song_id == upcoming_id
+            rows.append(
+                {
+                    "title": _title(song),
+                    "status": song.status or "ready_fast",
+                    "song_id": song.song_id,
+                    "start_label": _start_label(song),
+                    "duration": round(float(song.duration or 0.0), 2),
+                    "score": None if score is None else round(float(score), 3),
+                    "waiting": waiting,
+                }
+            )
+        rows.sort(
+            key=lambda row: (
+                0 if row["waiting"] else 1,
+                -(row["score"] or 0.0),
+                str(row["title"]),
+            )
+        )
+        return rows + list(self.pending)
+
+    def _still_listed(self, play: Play | None) -> Play | None:
+        """Replace a follower planned before the playlist was swapped. Hold ``_plan_lock``."""
+        if play is None or play.song_id not in self._retired:
+            return play
+        self.planner.release_last(play.song_id)
+        return self.planner.next_play()
+
+    def _drop_retired_audio(self) -> None:
+        """Free decoded audio of songs that left the playlist and are not in use."""
+        live = {play.song_id for play in (self._current, self._upcoming) if play is not None}
+        live.update(span[2].song_id for span in self._spans[-3:])
+        for song_id in list(self._retired):
+            if song_id not in live:
+                self.audio_for.pop(song_id, None)
 
     def on_playlist_change(self, added: list[Path], removed: list[Path]) -> None:
         """Files dropped into the playlist join next. Missing files lose their stored data."""
@@ -737,10 +874,20 @@ class LivePlayer:
             return
         self._watching = True
         self._remember_playlist_files()
+        flag = threading.Event()
+        self._watch_stop = flag
+
+        def _changed(added: list[Path], removed: list[Path]) -> None:
+            """Ignore a poll that finished after this playlist was replaced."""
+            with self._playlist_lock:
+                if flag.is_set():
+                    return
+                self._on_watched_playlist(added, removed)
+
         watch(
             self.playlist_path,
-            self._on_watched_playlist,
-            stop=self._stop,
+            _changed,
+            stop=flag,
             extra_paths=self.session_files,
         )
 
@@ -972,7 +1119,7 @@ class LivePlayer:
                         self._current = chosen
                         self.played.append(chosen)
                         with self._plan_lock:
-                            self._upcoming = follower
+                            self._upcoming = self._still_listed(follower)
                         self._flush_purged_songs()
                         continue
                 if self.timeline.seconds_ahead() >= 30.0:
@@ -1405,7 +1552,7 @@ class LivePlayer:
             self._current = chosen
             self.played.append(chosen)
             with self._plan_lock:
-                self._upcoming = follower
+                self._upcoming = self._still_listed(follower)
             self._flush_purged_songs()
         finally:
             self._rendering = False

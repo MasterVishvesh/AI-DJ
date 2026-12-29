@@ -51,7 +51,8 @@ def test_controls_and_the_page(tmp_path: Path) -> None:
     assert "Now playing" in page.text
     assert "Up next" in page.text
     assert "Add Tracks" in page.text
-    assert "Subfolders" in page.text
+    assert "Add Songs" in page.text
+    assert "playlist-input" not in page.text
     assert "System health" in page.text
     assert "Save Rating" in page.text
     assert "By move" in page.text
@@ -161,3 +162,86 @@ def test_subfolder_songs_join_only_after_add(tmp_path: Path) -> None:
         item.get("status") == "analyzing" and "inner.wav" in str(item.get("title", ""))
         for item in added.json()["queue"]
     )
+
+
+def _write_song(path: Path, level: float) -> Path:
+    """A tiny distinct audio file."""
+    import soundfile
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    soundfile.write(path, np.full(800, level, dtype=np.float32), 8000)
+    return path
+
+
+def test_loading_a_playlist_replaces_the_queue(tmp_path: Path, monkeypatch) -> None:
+    """The chosen folder becomes the whole queue and supplies the next song."""
+    from aidj.api import picker
+    from aidj.ingest.loader import compute_file_hash
+    from aidj.live import player as player_module
+
+    folder = tmp_path / "fresh"
+    first = _write_song(folder / "one.wav", 0.1)
+    second = _write_song(folder / "two.wav", 0.2)
+    _write_song(folder / "three.wav", 0.3)
+    known = {}
+    for index, path in ((4, first), (5, second)):
+        digest = compute_file_hash(path)
+        known[digest] = _song(index).model_copy(
+            update={"file_path": str(path), "file_hash": digest}
+        )
+    monkeypatch.setattr(player_module, "get_profile_by_hash", known.get)
+    monkeypatch.setattr(picker, "pick", lambda kind, start="": [str(folder)])
+
+    player = _player()
+    player.playlist_path = str(tmp_path)
+    player._current = player.planner.next_play()
+    player._upcoming = player.planner.next_play()
+    playing = player._current.song_id
+    client = TestClient(create_app(player))
+
+    state = client.post("/playlist/pick", json={"kind": "folder"}).json()
+    assert state["playlist"] == str(folder)
+    assert {item["title"] for item in state["queue"]} == {"one.wav", "two.wav", "three.wav"}
+    assert player._current.song_id == playing
+    assert playing in player.library
+    assert player._upcoming is not None
+    assert player._upcoming.song_id in {"api-4", "api-5"}
+    assert {song.song_id for song in player.planner.library} == {"api-4", "api-5"}
+    for _ in range(6):
+        assert player.planner.next_play().song_id in {"api-4", "api-5"}
+
+    player.note_ready(_song(6).model_copy(update={"file_path": str(first)}))
+    assert "api-6" not in {item["song_id"] for item in player.snapshot()["queue"]}
+
+
+def test_empty_or_cancelled_playlist_keeps_the_queue(tmp_path: Path, monkeypatch) -> None:
+    """An empty folder or a cancelled dialog leaves the current list alone."""
+    from aidj.api import picker
+
+    player = _player()
+    player.playlist_path = "before"
+    client = TestClient(create_app(player))
+    monkeypatch.setattr(picker, "pick", lambda kind, start="": [])
+    assert client.post("/playlist/pick", json={"kind": "folder"}).json()["playlist"] == "before"
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    state = client.post("/playlist", json={"path": str(empty)}).json()
+    assert state["playlist"] == "before"
+    assert len(state["queue"]) == 2
+
+
+def test_add_songs_takes_files_from_any_folder(tmp_path: Path, monkeypatch) -> None:
+    """Songs picked outside the playlist folder join the queue in place."""
+    from aidj.api import picker
+
+    folder = tmp_path / "playlist"
+    folder.mkdir()
+    elsewhere = _write_song(tmp_path / "other" / "far.wav", 0.4)
+    monkeypatch.setattr(picker, "pick", lambda kind, start="": [str(elsewhere)])
+    player = _player()
+    player.playlist_path = str(folder)
+    client = TestClient(create_app(player))
+    state = client.post("/songs/pick").json()
+    titles = {item["title"] for item in state["queue"]}
+    assert {"api-0.wav", "api-1.wav", "far.wav"} <= titles
+    assert not list(folder.iterdir())

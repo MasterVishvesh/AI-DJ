@@ -173,7 +173,10 @@ def _tempo(
     current: SongProfile,
     candidate: SongProfile,
 ) -> tuple[float, float, TempoStrategy]:
-    """Best of match, half-time, and double-time. The score is 1 when they agree."""
+    """Best of match, half-time, and double-time.
+
+    The score is 1 when the tempos agree, and 0 once the closer ratio is 16% away.
+    """
     outgoing = _bpm(current)
     incoming = _bpm(candidate)
     best: tuple[float, float, TempoStrategy] | None = None
@@ -188,7 +191,7 @@ def _tempo(
             best = (distance, ratio, strategy)
     assert best is not None
     distance, ratio, strategy = best
-    return max(0.0, 1.0 - distance), ratio, strategy
+    return max(0.0, 1.0 - distance / 0.16), ratio, strategy
 
 
 def _strategy_factor(strategy: TempoStrategy) -> float:

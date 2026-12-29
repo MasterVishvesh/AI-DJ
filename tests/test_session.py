@@ -72,7 +72,7 @@ def test_the_opener_starts_at_zero_and_the_exit_waits_for_a_beat() -> None:
 
 
 def test_every_song_plays_within_three_rounds_and_order_changes() -> None:
-    """A poor match can wait, and every song is back within three rounds."""
+    """Every song plays once in a round, and the next round can take a new order."""
     library = [_song(index) for index in range(8)]
     planner = SetPlanner(library, seed=3, simple_mode=False)
     for _ in range(24):
@@ -98,40 +98,30 @@ def test_the_same_seed_builds_the_same_set() -> None:
         assert first.next_play().song_id == second.next_play().song_id
 
 
-def test_a_poor_match_is_postponed_and_returns_within_three_rounds() -> None:
-    """A song under the floor waits, and it is back on the third round."""
-    library = [_song(index) for index in range(3)]
-    planner = SetPlanner(library, seed=1)
-    kept, forced = planner._eligible([(0.8, library[0]), (0.1, library[1])])
-    assert forced is False
-    assert [song.song_id for _score, song in kept] == [library[0].song_id]
-    assert library[1].song_id not in planner._postponed
-    empty, forced = planner._eligible([(0.1, library[1])])
-    assert forced is False
-    assert empty == []
-    assert library[1].song_id in planner._postponed
-    planner.round_index = 2
-    planner._unplayed = {song.song_id for song in library}
-    planner._apply_postponements()
-    assert library[1].song_id not in planner._unplayed
-    planner.round_index = 3
-    planner._unplayed = {song.song_id for song in library}
-    planner._apply_postponements()
-    assert library[1].song_id in planner._unplayed
-    assert library[1].song_id not in planner._postponed
-
-
-def test_nothing_above_the_floor_uses_a_drop() -> None:
-    """When every match is poor, the join is a drop instead of a blend."""
+def test_a_played_song_waits_until_the_next_round() -> None:
+    """Each song plays once in a round. The next round can choose it again."""
     library = [_song(index) for index in range(4)]
-    planner = SetPlanner(library, seed=2, simple_mode=False)
-    planner.match_floor = 2.0
-    plays = [planner.next_play() for _ in range(4)]
-    assert all(play is not None for play in plays)
-    assert plays[1] is not None and plays[1].move in {
-        "echo_cut_drop",
-        "filter_sweep_bass_kill_drop",
-    }
+    planner = SetPlanner(library, seed=1)
+    first_round = [planner.next_play() for _ in range(4)]
+    assert all(play is not None for play in first_round)
+    ids = [play.song_id for play in first_round if play is not None]
+    assert len(set(ids)) == 4
+    again = planner.next_play()
+    assert again is not None
+    assert again.round_index == 2
+    assert again.song_id in set(ids)
+
+
+def test_a_low_score_uses_the_same_mix_choice() -> None:
+    """A score under the floor does not force a cut. The move chooser decides."""
+    library = [_song(index) for index in range(4)]
+    normal = SetPlanner(library, seed=2, simple_mode=False)
+    forced = SetPlanner(library, seed=2, simple_mode=False)
+    forced.match_floor = 2.0
+    normal_moves = [play.move for play in (normal.next_play() for _ in range(4)) if play]
+    floor_moves = [play.move for play in (forced.next_play() for _ in range(4)) if play]
+    assert floor_moves == normal_moves
+    assert floor_moves[1]
 
 
 def test_plan_rounds_stops_when_the_last_round_is_complete() -> None:

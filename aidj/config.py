@@ -31,8 +31,8 @@ class Settings:
     usable_grid_quality: float = 0.6
     holdout_fraction: float = 0.25
     holdout_seed: int = 6
-    weight_tempo: float = 0.40
-    weight_key: float = 0.15
+    weight_tempo: float = 0.35
+    weight_key: float = 0.20
     weight_vibe: float = 0.30
     weight_energy: float = 0.15
     instrumental_break_seconds: float = 8.0

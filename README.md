@@ -18,7 +18,8 @@ Requires Python 3.11 or newer. This machine uses Python 3.12, Windows, CPU only.
 - Skip mixes the planned next song at the next beat. Seek (`±10s`, `±20s`, or drag the progress bar) jumps inside the current window. Near the exit, seek hands off to the normal mix.
 - Mute silences the speakers immediately and flushes the device buffer. The set keeps advancing. Stop fades out; Continue / Start resumes.
 - Upload, remove, Play next, energy slider, join length, ratings, and live WebSocket updates are on the page.
-- **Subfolders** lists songs in folders under the playlist. Selected songs join the running session and mix the same way as other added songs.
+- **Add Songs** opens a system file dialog. Songs from any folder join the running session where they are stored and mix the same way as other added songs.
+- **Load Playlist** opens a system dialog for a folder or a playlist file and replaces the queue. The song already playing finishes, then the set continues from the new playlist.
 - **Chat** on the page talks to a local Ollama model (`qwen2.5:3b` by default). It can skip, pause, change energy, play a named song next, explain the current choice, and turn a mix comment into a rating. The set still plays if Ollama is closed.
 - If a song file is deleted from the playlist folder, the player drops that song. A song that is playing mixes to the next song, then its database row, embedding, cache, and stems are removed. The page Remove button only takes the song out of the current set.
 
@@ -78,7 +79,7 @@ A plan with no audio:
 
 ## Playlist formats
 
-- A folder. Only the audio files sitting in that folder start the set. Songs in subfolders stay available on the page under **Subfolders**, and join this session only after **Add to player**.
+- A folder. Only the audio files sitting in that folder start the set. Songs in subfolders or anywhere else can join this session with **Add Songs**.
 - An `.m3u` or `.m3u8` file.
 - A `.txt` file with one path per line.
 
@@ -91,7 +92,7 @@ Missing files are skipped and logged. The same recording appears once. Names wit
 - Blend mode: Simple blends / Classic moves
 - Join length: 10–15s / By move
 - Set energy slider
-- Queue search, filters, Add Tracks, Subfolders, Load Playlist, Play next, remove
+- Queue search, filters, Add Tracks, Add Songs, Load Playlist, Play next, remove
 - Chat: skip, energy, play next, explain, and mix feedback
 - Last mix: stars, tags, note, Save rating
 - System health: look-ahead, CPU, stems, last join, set seed

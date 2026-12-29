@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import math
 import random
 from pathlib import Path
 
@@ -31,7 +30,6 @@ from aidj.schemas import Play, SongProfile, TransitionType, WindowOption
 
 logger = logging.getLogger(__name__)
 
-_TEMPERATURE = 0.15
 _BEATMATCHED = {
     TransitionType.lowcut_layer_bass_swap.value,
     TransitionType.filter_sweep_bass_kill_drop.value,
@@ -68,6 +66,7 @@ class SetPlanner:
         self.tempo_mode = settings.tempo_mode
         self.length_mode = settings.length_mode
         self.match_floor = settings.match_floor
+        self._retired: dict[str, SongProfile] = {}
         self._postponed: dict[str, int] = {}
         self._postponed_log: list[tuple[int, str]] = []
         self._choice_scores: list[float] = []
@@ -152,6 +151,20 @@ class SetPlanner:
         self._unplayed.discard(song_id)
         self.library = [song for song in self.library if song.song_id != song_id]
 
+    def replace_library(self, songs: list[SongProfile]) -> None:
+        """Choose only from ``songs`` from now on. The playing song stays the mix source."""
+        for song in self.library:
+            self._retired[song.song_id] = song
+        self.library = [song for song in songs if _ready(song)]
+        self._unplayed = {song.song_id for song in self.library}
+        if self.history and len(self._unplayed) > 1:
+            self._unplayed.discard(self.history[-1].song_id)
+        self._postponed.clear()
+        self._must_play.clear()
+        self._round_pairs = []
+        self._recent_pairs = []
+        logger.info("planner now chooses from %s songs", len(self.library))
+
     def next_play(self) -> Play | None:
         """The next play, or None when the library has no ready song."""
         if not self.library:
@@ -160,7 +173,7 @@ class SetPlanner:
         if not self._unplayed:
             self._start_round()
         chosen = self._choose(current)
-        if chosen is None and not self._unplayed:
+        if chosen is None and self.library:
             self._start_round()
             chosen = self._choose(current)
         if chosen is None:
@@ -193,39 +206,32 @@ class SetPlanner:
                 self._unplayed = {self.history[-1].song_id}
         self._recent_pairs = self._recent_pairs[-2 * max(1, len(self.library)) :]
         self._round_pairs = []
-        self._apply_postponements()
+        self._postponed.clear()
+        self._must_play.clear()
         logger.info("round %s", self.round_index)
 
     def _choose(self, current: SongProfile | None) -> SongProfile | None:
-        """Top matches, then a weighted pick. A recent pair loses when others exist."""
+        """The unplayed song with the highest match score."""
+        ranked = self.ranked(current)
+        if not ranked:
+            return None
+        score, chosen = ranked[0]
+        self._last_score = score
+        self._force_drop = False
+        return chosen
+
+    def ranked(self, current: SongProfile | None) -> list[tuple[float, SongProfile]]:
+        """Unplayed songs for this round, best match first."""
         pool = [song for song in self.library if song.song_id in self._unplayed]
         if current is not None:
             others = [song for song in pool if song.song_id != current.song_id]
             if others:
                 pool = others
-        if not pool:
-            return None
         if current is None:
-            self._last_score = 1.0
-            self._force_drop = False
-            return self._rng.choice(pool)
+            return [(1.0, song) for song in pool]
         scored = [(self._adjusted(current, song), song) for song in pool]
-        scored.sort(key=lambda item: item[0], reverse=True)
-        blocked = self._blocked_ids(current)
-        open_pool = [(score, song) for score, song in scored if song.song_id not in blocked]
-        if open_pool:
-            scored = open_pool
-        eligible, forced = self._eligible(scored)
-        if not eligible:
-            self._force_drop = False
-            return None
-        self._force_drop = forced
-        self._last_score = eligible[0][0]
-        top = eligible[:3]
-        weights = [math.exp(score / _TEMPERATURE) for score, _song in top]
-        pick = self._rng.choices([song for _score, song in top], weights=weights, k=1)[0]
-        self._last_score = next(score for score, song in eligible if song.song_id == pick.song_id)
-        return pick
+        scored.sort(key=lambda item: (-item[0], item[1].song_id))
+        return scored
 
     def _is_due(self, song_id: str) -> bool:
         """True when a postponed song has already waited two rounds."""
@@ -335,15 +341,6 @@ class SetPlanner:
                 recent_moves=[play.move for play in self.history if play.move],
             )
             move = self._gated_move(current, chosen, kind.value)
-            before_floor = move
-            if self._force_drop and move not in {
-                TransitionType.echo_cut_drop.value,
-                TransitionType.filter_sweep_bass_kill_drop.value,
-            }:
-                move = TransitionType.echo_cut_drop.value
-                downgraded_from = before_floor
-                downgrade_reason = "quality floor"
-                logger.info("match below %.2f, drop without a blend", self.match_floor)
             outgoing_end = main
             if self.history:
                 previous = self.history[-1]
@@ -728,7 +725,7 @@ class SetPlanner:
         for song in self.library:
             if song.song_id == song_id:
                 return song
-        return None
+        return self._retired.get(song_id)
 
 
 def choose_solo_end(
