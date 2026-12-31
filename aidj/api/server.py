@@ -126,6 +126,25 @@ def create_app(player: LivePlayer) -> FastAPI:
         """The control page."""
         return FileResponse(page, headers={"Cache-Control": "no-cache"})
 
+    @app.get("/mix-samples")
+    def mix_samples() -> dict[str, object]:
+        """Listening clips for the mixes the logs used."""
+        from aidj.session.mix_samples import list_samples
+
+        return {"samples": list_samples()}
+
+    @app.get("/mix-samples/{sample_id}")
+    def mix_sample_audio(sample_id: str) -> FileResponse:
+        """One mix sample as a wav file."""
+        from aidj.session.mix_samples import list_samples, sample_dir
+
+        match = next((row for row in list_samples() if row["id"] == sample_id), None)
+        if match is None:
+            from fastapi import HTTPException
+
+            raise HTTPException(status_code=404, detail="sample not found")
+        return FileResponse(sample_dir() / match["file"], media_type="audio/wav")
+
     @app.get("/state")
     def state() -> dict[str, object]:
         """Now playing, the next song, and the queue."""

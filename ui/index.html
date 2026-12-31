@@ -318,6 +318,9 @@
       display: none; place-items: center; z-index: 30; padding: 20px;
     }
     .modal-backdrop.show { display: grid; }
+    .mix-sample { display: grid; gap: 4px; margin: 0 0 12px; }
+    .mix-sample small { color: var(--muted); }
+    .mix-sample audio { width: 100%; height: 32px; }
     .modal {
       width: min(480px, 100%); background: var(--panel); border: 1px solid var(--line);
       border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
@@ -631,6 +634,11 @@
             <p class="chat-preview" id="chat-preview">Talk to the DJ to skip, change energy, or review the last mix.</p>
             <button class="primary" id="chat-open" type="button" style="width:100%">Open chat</button>
       </section>
+          <section class="card" id="mix-samples-card">
+            <div class="card-head">Mix samples</div>
+            <p class="chat-preview">Short clips of each mix. The join sits in the middle.</p>
+            <div id="mix-samples"></div>
+          </section>
           <section class="card">
             <div class="card-head">
               <span class="ico gold"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.8 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg></span>
@@ -1491,6 +1499,7 @@
     if (location.hash === "#chat") showView("chat");
     refreshChatStatus();
     loadChatHistory();
+    loadMixSamples();
     document.getElementById("add-tracks").onclick = function () { document.getElementById("song-files").click(); };
     document.getElementById("add-songs").onclick = function () { pickFromDisk("/songs/pick", null, this); };
     document.getElementById("song-files").onchange = function () { uploadSelectedSongs(); };
@@ -1590,6 +1599,32 @@
     document.getElementById("audio-device").onchange = function () {
       showToast("Device list is ready. Restart the player to switch output.");
     };
+    async function loadMixSamples() {
+      const box = document.getElementById("mix-samples");
+      if (!box) return;
+      let payload;
+      try { payload = await (await fetch("/mix-samples")).json(); }
+      catch (error) { box.textContent = "Could not load the mix samples."; return; }
+      const samples = payload.samples || [];
+      box.innerHTML = "";
+      samples.forEach(function (sample) {
+        const row = document.createElement("div");
+        row.className = "mix-sample";
+        const title = document.createElement("strong");
+        title.textContent = sample.title;
+        const songs = document.createElement("small");
+        songs.textContent = sample.songs;
+        const note = document.createElement("small");
+        note.textContent = sample.note;
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = "/mix-samples/" + sample.id;
+        row.append(title, songs, note, audio);
+        box.append(row);
+      });
+    }
+
     function connect() {
       const socket = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
       socket.onopen = function () { setLive(true); };
